@@ -167,13 +167,39 @@ function query(){
   $('localBox').innerHTML=renderLocal(w,local);
   if(!local&&window.WordSentence){var made=window.WordSentence.makeExamples(w,'');if(made&&made.length)$('localBox').innerHTML+='<div class="sec"><div class="sec-t">自动例句</div>'+made.map(function(x){return item(x.en,x.zh)}).join('')+'</div>'}
   loadShard(w).then(function(ok){if(ok&&window.JC_DICT&&window.JC_DICT[w.toLowerCase()])$('localBox').innerHTML=renderLocal(w,findLocal(w))});
-  fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
+  // 在线栏：ECDICT 中文详解打底 + 开放词典 API 英文补充
+  var key=w.toLowerCase();
+  var eh='<div class="card"><h2>中文详解 <span class="badge">ECDICT</span></h2><div id="ecBox"></div></div>';
+  $('oxBox').innerHTML=eh+'<div class="card"><h2>在线词典 <span class="badge online">联网详细</span></h2><div id="apiBox"><div class="state">联网读取…</div></div></div>';
+  // ECDICT 分片加载
+  var n=0;for(var i=0;i<key.length;i++)n=(n*31+key.charCodeAt(i))&0x7fffffff;
+  var sn=n%8;
+  var s=document.createElement('script');s.src='ecdetail/part'+sn+'.js';
+  s.onload=function(){
+    var o=window.EC_DETAIL&&window.EC_DETAIL[key];
+    if(!o){document.getElementById('ecBox').innerHTML='<div class="state">该词暂无中文详解</div>';return;}
+    var h='';
+    if(o.p)h+='<div class="phon">/'+esc(o.p)+' <button class="say" data-say="'+esc(key)+'">🔊</button></div>';
+    if(o.t)h+='<div class="sec"><div class="sec-t">中文释义</div>'+String(o.t).split('\n').filter(function(x){return x.trim()}).map(function(x){return item(x.trim())}).join('')+'</div>';
+    if(o.d)h+='<div class="sec"><div class="sec-t">英英释义</div>'+String(o.d).split('\n').filter(function(x){return x.trim()}).map(function(x){return item(x.trim())}).join('')+'</div>';
+    var info=[];
+    if(o.g)info.push('考试标签：'+String(o.g).toUpperCase().replace(/\s+/g,' · '));
+    if(o.c)info.push('柯林斯星级：'+o.c);
+    if(o.f)info.push('词频排名：'+o.f);
+    if(info.length)h+='<div class="sec"><div class="sec-t">词汇信息</div>'+info.map(function(x){return item(x)}).join('')+'</div>';
+    if(o.x){var L={p:'过去式',d:'过去分词',i:'现在分词','3':'第三人称单数',r:'比较级',t:'最高级',s:'复数'};var ps=String(o.x).split('/').map(function(x){var a=x.split(':');return a.length===2&&L[a[0]]?item(a[1],L[a[0]]):''}).filter(Boolean);if(ps.length)h+='<div class="sec"><div class="sec-t">词形变化</div>'+ps.join('')+'</div>';}
+    document.getElementById('ecBox').innerHTML=h||'<div class="state">该词暂无中文详解</div>';
+  };
+  s.onerror=function(){document.getElementById('ecBox').innerHTML='<div class="state err">中文详解加载失败</div>'};
+  document.head.appendChild(s);
+  fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(key))
     .then(function(r){return r.ok?r.json():null})
     .then(function(list){
-      $('oxBox').innerHTML=renderFreeDict(list,w);
-      if(list&&list.length)loadRelated(w.toLowerCase());
+      var api=document.getElementById('apiBox');if(!api)return;
+      api.innerHTML=renderFreeDict(list,w);
+      if(list&&list.length)loadRelated(key);
     })
-    .catch(function(){ $('oxBox').innerHTML='<div class="state err">联网失败，请检查网络<br>本地词库模块仍可使用</div>'; });
+    .catch(function(){var api=document.getElementById('apiBox');if(api)api.innerHTML='<div class="state err">联网失败，中文详解仍可查看</div>';});
 }
 document.addEventListener('click',function(e){
   var au=e.target.closest('[data-audio]');if(au){say('',au.getAttribute('data-audio'));return;}

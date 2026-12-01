@@ -1987,20 +1987,92 @@
         .then(function(){ if(++done===rels.length) box.innerHTML='<div class="dp-sec-title">关联词汇（Datamuse）</div>'+(parts.length?parts.join(''):'<div class="dp-note">该词暂无关联词数据</div>'); });
     });
   }
-  function appendOnlineDict(word){
+  // ECDICT 中文详解分片（8 片，按词 hash 加载，站点同源）
+  var EC_SHARDS={};
+  function ecShard(w){ var s=String(w||'').toLowerCase().trim(),h=0; for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))&0x7fffffff; return h%8; }
+  function loadEcShard(w){
+    var n=ecShard(w);
+    if(window.EC_DETAIL && window.EC_DETAIL['__s'+n]) return Promise.resolve(true);
+    if(EC_SHARDS[n]) return EC_SHARDS[n];
+    EC_SHARDS[n]=new Promise(function(resolve){
+      var s=document.createElement('script');
+      s.src='ecdetail/part'+n+'.js';
+      s.onload=function(){ window.EC_DETAIL=window.EC_DETAIL||{}; window.EC_DETAIL['__s'+n]=1; resolve(true); };
+      s.onerror=function(){ EC_SHARDS[n]=null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return EC_SHARDS[n];
+  }
+  // ECDICT 详解渲染：{t:中文翻译,d:英英释义,p:音标,x:词形,g:考试标签,c:柯林斯星级,f:词频}
+  function ecDetailHtml(o,w){
+    if(!o) return '';
+    var html='<div class="dp-sec-title" style="margin-top:26px">中文详解 · ECDICT</div>';
+    if(o.p)html+='<div class="dp-phons"><span class="dp-phon">/'+escapeHtml(String(o.p).replace(/^\//,'').replace(/\/$/,''))+'/<button type="button" data-say="'+escapeHtml(w)+'">🔊</button></span></div>';
+    var tr=String(o.t||'').split('\n').filter(function(x){return x.trim();});
+    if(tr.length){
+      html+='<div class="dp-sec-title">中文释义</div>'+tr.map(function(x){
+        return '<div class="dp-pair"><div class="dp-pair-body"><span class="dp-pair-en">'+escapeHtml(x.trim())+'</span></div></div>';
+      }).join('');
+    }
+    var defs=String(o.d||'').split('\n').filter(function(x){return x.trim();});
+    if(defs.length)html+=dpSection('英英释义',defs.map(function(x){return '<div class="dp-pair"><div class="dp-pair-body"><span class="dp-pair-en">'+escapeHtml(x.trim())+'</span></div></div>';}).join(''));
+    var tags=String(o.g||'').split(/\s+/).filter(function(x){return x;});
+    var freq=String(o.f||'');
+    if(tags.length||freq||o.c){
+      var meta='';
+      if(tags.length)meta+='<div class="dp-note">考试标签：'+escapeHtml(tags.join(' · ').toUpperCase())+'</div>';
+      if(o.c)meta+='<div class="dp-note">柯林斯星级：'+escapeHtml(String(o.c))+'</div>';
+      if(freq)meta+='<div class="dp-note">词频排名：'+escapeHtml(freq)+'</div>';
+      html+=dpSection('词汇信息',meta);
+    }
+    var ex=String(o.x||'');
+    if(ex){
+      var L={p:'过去式',d:'过去分词',i:'现在分词','3':'第三人称单数',r:'比较级',t:'最高级',s:'复数'};
+      var pairs=ex.split('/').map(function(x){var p=x.split(':');return p.length===2&&L[p[0]]?{pos:L[p[0]],en:p[1]}:null;}).filter(Boolean);
+      if(pairs.length)html+=dpSection('词形变化',dpPairs(pairs));
+    }
+    return html;
+  }
+  function appendOnlineBlock(html){
     var scroll=$('dpScroll');
-    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(String(word).toLowerCase()))
-      .then(function(r){return r.ok?r.json():null})
-      .then(function(list){
-        if(dictWord!==word || !scroll) return; // 已关闭或切词，丢弃
-        if(!scroll.querySelector('#dpOnlineBlock')){
-          var holder=document.createElement('div'); holder.id='dpOnlineBlock';
-          holder.innerHTML=onlineEntryHtml(list,word);
-          scroll.appendChild(holder);
-        }
-        if(list&&list.length) loadOnlineRelated(String(word).toLowerCase());
-      })
-      .catch(function(){ /* 断网静默降级：本地模块仍完整显示 */ });
+    if(!scroll || scroll.querySelector('#dpOnlineBlock')) return false;
+    var holder=document.createElement('div'); holder.id='dpOnlineBlock';
+    holder.innerHTML=html; scroll.appendChild(holder); return true;
+  }
+  function appendOnlineDict(word){
+    var w=String(word).toLowerCase();
+    // 数据源优先级：金山词霸详解（少量已抓）> ECDICT 中文详解（全词覆盖）> 开放词典 API（英文实时）
+    // 先渲染一块容器，各来源陆续填充，互不覆盖；断网时 ECDICT 分片仍可用
+    var scroll=$('dpScroll');
+    if(!scroll || scroll.querySelector('#dpOnlineBlock')) return;
+    var holder=document.createElement('div'); holder.id='dpOnlineBlock';
+    holder.innerHTML='<div class="dp-sec-title" style="margin-top:26px">在线词典</div><div class="dp-note">联网读取详细释义…</div>';
+    scroll.appendChild(holder);
+    function put(html,first){
+      if(dictWord!==word || !holder.parentNode) return;
+      var inner=holder.querySelector('.dp-sec-title');
+      if(first) holder.innerHTML=html;
+      else holder.insertAdjacentHTML('beforeend',html);
+    }
+    // 1) ECDICT 中文详解（分片，覆盖全词，最快最稳）
+    loadEcShard(w).then(function(){
+      if(dictWord!==word) return;
+      var arr=window.EC_DETAIL && window.EC_DETAIL[w];
+      put(arr?ecDetailHtml(arr,w):'', true);
+      return true;
+    }).then(function(){
+      // 2) 开放词典 API 英文释义 + datamuse 关联词（实时补充）
+      return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w))
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(list){
+          if(dictWord!==word) return;
+          var h=onlineEntryHtml(list,w);
+          // onlineEntryHtml 含自己的标题，去掉重复
+          h=h.replace('<div class="dp-sec-title" style="margin-top:26px">在线词典 · 开放词典 API</div>','<div class="dp-sec-title" style="margin-top:18px">英文释义 · 开放词典</div>');
+          put(h,false);
+          if(list&&list.length) loadOnlineRelated(w);
+        }).catch(function(){});
+    }).catch(function(){});
   }
   function openDictPanel(word){
     word=String(word||'').trim();
