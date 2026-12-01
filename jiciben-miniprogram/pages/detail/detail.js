@@ -93,6 +93,20 @@ function builtinEntry(word, local, shardData) {
     }
     return ''
   }
+  // 本地例句兜底：不依赖传入的 local（从搜索/分类卡进入时 idx 可能对不上），
+  // 直接按单词在词库里找，保证任何入口都能显示带中文的朗文例句。
+  if (!base.examples || !base.examples.length) {
+    const W = wd.derived().W
+    for (let i = 0; i < W.length; i++) {
+      if (W[i] && String(W[i][0]).toLowerCase() === key) {
+        const ex = W[i][5]
+        if (ex && ex.en) base.examples = [{ en: String(ex.en), zh: String(ex.zh || '') }]
+        if (!base.phonetic && W[i][1]) base.phonetic = String(W[i][1])
+        if (!base.defs || !base.defs.length) base.defs = [{ pos: '', zh: String(W[i][2] || '') }]
+        break
+      }
+    }
+  }
   const enDefs = (d.e || []).map(function (x) {
     const m = String(x).match(/^([a-z]+\.)\s*([\s\S]*)$/i)
     return { pos: m ? m[1] : '', en: m ? m[2] : String(x), zh: '' }
@@ -105,9 +119,12 @@ function builtinEntry(word, local, shardData) {
     const p = x.split(':')
     if (p.length === 2 && FORM_LABEL[p[0]]) forms.push({ pos: FORM_LABEL[p[0]], en: p[1], zh: '' })
   })
+  // 词根：数据格式 "词根｜中文"。中文过长时只取第一句
   const roots = (d.r || []).map(function (x) {
     const p = String(x).split('｜')
-    return { en: p[0] || '', zh: p[1] || '' }
+    let zh = String(p[1] || '')
+    if (zh.length > 40) zh = zh.split(/[。！？]/)[0] + (zh.match(/[。！？]/) ? '。' : '')
+    return { en: p[0] || '', zh: zh.slice(0, 50) }
   })
   const gpt = {}
   String(d.n || '').split('‖').forEach(function (seg) {
@@ -127,9 +144,17 @@ function builtinEntry(word, local, shardData) {
   ;(d.j || []).forEach(function (x) {
     const en = String(x[0] || ''), zh = String(x[1] || '')
     const k = en.toLowerCase().replace(/\s+/g, ' ').slice(0, 40)
-    if (en && !seenEx[k]) { examples.push({ en: en, zh: zh }); seenEx[k] = 1 }
+    if (en && !seenEx[k]) {
+      // 原始 GPT 约 13% 例句无中文：能补则补，补不到就跳过
+      const fixedZh = zh || zhOf(en)
+      if (fixedZh || base.examples.length) { examples.push({ en: en, zh: fixedZh }); seenEx[k] = 1 }
+    }
   })
-  const derivatives = (d.dw || []).map(function (x) { return { en: String(x), zh: zhOf(String(x)) } })
+  // 派生词：v3 数据为 [英文, 中文]，兼容旧版纯字符串
+  const derivatives = (d.dw || []).map(function (x) {
+    if (Array.isArray(x)) return { en: String(x[0] || ''), zh: String(x[1] || '') || zhOf(String(x[0] || '')) }
+    return { en: String(x), zh: zhOf(String(x)) }
+  })
   const phonetic = base.phonetic || (d.ph ? '/' + String(d.ph).replace(/^\//, '').replace(/\/$/, '') + '/' : '')
   return {
     word: base.word, phonetic: phonetic, uk: base.uk || '', us: base.us || '',

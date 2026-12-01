@@ -1818,6 +1818,9 @@
   // 把内置数据解析为统一词条结构；中文核心释义仍来自本地朗文词库
   function builtinEntry(word, local){
     var d=builtinFind(word);
+    // 本地例句兜底：不依赖传入的 local（从搜索/分类卡进入时可能对不上），
+    // 直接按单词查本地词库，保证任何入口都能显示带中文的朗文例句。
+    if(!local){ var hit=dictLocalFind(word); if(hit) local=hit; }
     var base=local?localEntry(local):{word:String(word||''),uk:'',us:'',phonetic:'',defs:[],examples:[],local:false};
     if(!d) return null;
     var zhOf=function(en){ var l=dictLocalFind(en); return l?String(l.w[2]||'').replace(/^([a-z]+\.)\s*/i,''):''; };
@@ -1827,7 +1830,12 @@
     var ants=(d.a||[]).map(function(x){ return {en:String(x),zh:zhOf(x)}; });
     var forms=[];
     String(d.x||'').split('/').forEach(function(x){ var p=x.split(':'); if(p.length===2 && FORM_LABEL[p[0]]) forms.push({pos:FORM_LABEL[p[0]],en:p[1],zh:''}); });
-    var roots=(d.r||[]).map(function(x){ var p=String(x).split('｜'); return {en:p[0]||'',zh:p[1]||''}; });
+    // 词根：数据格式 "词根｜中文"。中文过长时只取第一句，避免整段分析塞进一行
+    var roots=(d.r||[]).map(function(x){
+      var p=String(x).split('｜'); var zh=String(p[1]||'');
+      if(zh.length>40) zh=zh.split(/[。！？]/)[0]+(zh.match(/[。！？]/)?'。':'');
+      return {en:p[0]||'',zh:zh.slice(0,50)};
+    });
     var gpt={};
     String(d.n||'').split('‖').forEach(function(seg){
       var p=seg.split('｜'); if(p.length>=2) gpt[p[0].trim()]=p.slice(1).join('｜').trim();
@@ -1839,11 +1847,18 @@
     (d.j||[]).forEach(function(x){
       var en=String(x[0]||''), zh=String(x[1]||'');
       var k=en.toLowerCase().replace(/\s+/g,' ').slice(0,40);
-      if(en && !seenEx[k]){ examples.push({en:en,zh:zh}); seenEx[k]=1; }
+      if(en && !seenEx[k]){
+        // 原始 GPT 有约 13% 例句无中文：能补则补，补不到就跳过（不留半截例句）
+        if(!zh) zh=zhOf(en);
+        if(zh || base.examples.length){ examples.push({en:en,zh:zh}); seenEx[k]=1; }
+      }
     });
     examples=examples.slice(0,6);
-    // 派生词（同根词）
-    var derivatives=(d.dw||[]).map(function(x){ return {en:String(x),zh:zhOf(String(x))}; });
+    // 派生词（同根词）：v3 数据为 [英文, 中文]，兼容旧版纯字符串
+    var derivatives=(d.dw||[]).map(function(x){
+      if(Array.isArray(x)) return {en:String(x[0]||''),zh:String(x[1]||'')||zhOf(String(x[0]||''))};
+      return {en:String(x),zh:zhOf(String(x))};
+    });
     // 音标兜底：本地没有则用 ECDICT 音标
     var phonetic=base.phonetic || (d.ph?'/'+String(d.ph).replace(/^\//,'').replace(/\/$/,'')+'/':'');
     return {
