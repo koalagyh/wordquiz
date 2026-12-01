@@ -1,0 +1,5 @@
+// 正式签名配置（密钥库位于 apk-build 根目录）
+ext.RELEASE_STORE_FILE = '../../wordquiz-release.keystore'
+ext.RELEASE_STORE_PASSWORD = 'WordQuiz2026'
+ext.RELEASE_KEY_ALIAS = 'wordquiz'
+ext.RELEASE_KEY_PASSWORD = 'WordQuiz2026'

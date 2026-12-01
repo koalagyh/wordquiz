@@ -1,0 +1,18 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">加载中…</view>
+  <block wx:else>
+    <view class="wb-summary">
+      <view><text class="n">{{count}}</text><text class="l">待巩固单词</text></view>
+      <view><text class="n">{{times}}</text><text class="l">累计答错次数</text></view>
+    </view>
+    <button class="wb-practice {{count?'':'disabled'}}" bindtap="practice">开始错题重练</button>
+    <view class="wb-list">
+      <view class="wb-item" wx:for="{{list}}" wx:key="i" data-i="{{item.i}}" bindtap="openDetail">
+        <view class="we">{{item.en}}<view class="wph">{{item.phonetic}}</view></view>
+        <view class="wz">{{item.zh}}<view class="wcnt">错 {{item.w}} 次</view></view>
+      </view>
+    </view>
+    <view wx:if="{{!count}}" class="empty-state"><text class="big">🎉</text>错题本空空如也，继续保持！</view>
+    <button wx:if="{{count}}" class="clear-btn" bindtap="clearAll">清空错题本</button>
+  </block>
+</view>

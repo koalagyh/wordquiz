@@ -1,0 +1,17 @@
+{
+  "name": "记词本 · 单词学习",
+  "short_name": "记词本",
+  "description": "百词斩式单词学习：分类词汇卡、中英互测、错题重练，进度跟随账号跨设备同步。",
+  "start_url": "./?sharecode=SY2MONYEEF",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fa",
+  "theme_color": "#4f6ef7",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

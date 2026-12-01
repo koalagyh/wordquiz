@@ -1,0 +1,137 @@
+<view class="page">
+  <!-- 蓝色头部：用户栏在最上方，标题在下 -->
+  <view class="home-head">
+    <view class="user-bar">
+      <block wx:if="{{loggedIn}}">
+        <view class="sync-dot {{syncDot}}"></view>
+        <text class="u-name">{{userName}}</text>
+        <button class="ub" size="mini" bindtap="goSync">同步</button>
+        <button class="ub" size="mini" bindtap="doLogout">退出</button>
+      </block>
+      <block wx:else>
+        <text class="u-name">未登录 · 记录保存在本机</text>
+        <button class="ub ub-main" size="mini" bindtap="goLogin">登录 / 注册</button>
+      </block>
+    </view>
+    <h1 class="title">记词本</h1>
+    <p class="sub">测测你的掌握程度</p>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">正在加载词库…</view>
+
+  <block wx:else>
+    <!-- 统计行 -->
+    <view class="stat-row">
+      <view class="stat"><view class="num">{{stats.totalWords}}</view><view class="lbl">词库总量</view></view>
+      <view class="stat"><view class="num">{{stats.done}}</view><view class="lbl">已测试</view></view>
+      <view class="stat"><view class="num">{{stats.rate}}%</view><view class="lbl">总正确率</view></view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="entry-grid">
+      <view class="entry-card" bindtap="openWrongBook">
+        <view class="entry-ico ico-red">📕</view>
+        <view class="entry-txt"><text class="et-b">错题本</text><text class="et-s">{{stats.wrongCount ? (stats.wrongCount + ' 个待巩固') : '暂无错题'}}</text></view>
+        <view class="entry-arrow">›</view>
+      </view>
+      <view class="entry-card" bindtap="openBrowse">
+        <view class="entry-ico ico-blue">📚</view>
+        <view class="entry-txt"><text class="et-b">分类词汇卡</text><text class="et-s">按大类浏览 · 遮罩背词</text></view>
+        <view class="entry-arrow">›</view>
+      </view>
+      <view class="io-entry-card">
+        <view class="io-half" bindtap="importExcel">
+          <view class="entry-ico ico-green">📥</view>
+          <view class="entry-txt"><text class="et-b">导入</text><text class="et-s">{{importMsg || '从微信聊天选 Excel 并入词库'}}</text></view>
+        </view>
+        <view class="io-divider"></view>
+        <view class="io-half" bindtap="openExport">
+          <view class="entry-ico ico-blue">📤</view>
+          <view class="entry-txt"><text class="et-b">导出</text><text class="et-s">{{exportMsg || '选择单词本导出 Excel'}}</text></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 导出单词本弹层 -->
+    <view class="exp-modal" wx:if="{{exportOpen}}" catchtap="closeExport">
+      <view class="exp-panel" catchtap="noop">
+        <view class="exp-head"><text class="exp-title">导出单词本</text><text class="exp-close" catchtap="closeExport">✕</text></view>
+        <view class="exp-tip">勾选要导出的单词本，生成与导入格式一致的 Excel（每本一个工作表）。</view>
+        <view class="exp-actions">
+          <view class="exp-act" catchtap="expAll">☑ 全选</view>
+          <view class="exp-act" catchtap="expNone">☐ 全不选</view>
+        </view>
+        <scroll-view scroll-y class="exp-list">
+          <view class="exp-item" wx:for="{{exportBooksList}}" wx:key="name" catchtap="toggleExportBook" data-name="{{item.name}}">
+            <view class="exp-check {{item.on?'on':''}}">{{item.on?'✓':''}}</view>
+            <text class="exp-name">{{item.name}}</text>
+            <text class="exp-cnt">{{item.count}} 词</text>
+          </view>
+        </scroll-view>
+        <view class="exp-go" catchtap="doExport">导出所选单词本</view>
+      </view>
+    </view>
+
+    <!-- 测验方向 -->
+    <view class="section">
+      <view class="sec-title">测验方向</view>
+      <view class="seg">
+        <view class="seg-item {{cfg.dir==='en2zh'?'on':''}}" data-v="en2zh" bindtap="setDir">看英文选中文</view>
+        <view class="seg-item {{cfg.dir==='zh2en'?'on':''}}" data-v="zh2en" bindtap="setDir">看中文选英文</view>
+        <view class="seg-item {{cfg.dir==='mix'?'on':''}}" data-v="mix" bindtap="setDir">混合</view>
+      </view>
+    </view>
+
+    <!-- 题目范围 -->
+    <view class="section">
+      <view class="sec-title">题目范围</view>
+      <view class="chip-wrap">
+        <view class="chip {{cfg.scope==='all'?'on':''}}" data-v="all" bindtap="setScope">全部单词</view>
+        <view class="chip {{cfg.scope==='cat'?'on':''}}" data-v="cat" bindtap="setScope">单词书</view>
+        <view class="chip {{cfg.scope==='wrong'?'on':''}}" data-v="wrong" bindtap="setScope">错题重练</view>
+      </view>
+      <view wx:if="{{cfg.scope==='cat'}}" class="scope-box">
+        <view class="scope-book">
+          <text class="scope-book-lbl">单词书</text>
+          <picker mode="selector" range="{{bookNames}}" value="{{cfg.book}}" bindchange="onBookChange">
+            <view class="book-select">{{bookNames[cfg.book]}} · {{bookCounts[cfg.book]}} 词 ▾</view>
+          </picker>
+        </view>
+        <view class="scope-actions">
+          <view class="chip small" bindtap="selAllCat">{{allCatSelected?'取消全选':'全选'}}</view>
+          <view class="chip small" bindtap="selClearCat">清空</view>
+          <text class="scope-count">已选 {{cfg.scopeVals.length}} / {{scopeCats.length}} 个大类</text>
+        </view>
+        <view class="scope-list">
+          <view class="scope-item {{cfg.scopeVals.indexOf(item.ci)>=0?'on':''}}"
+                wx:for="{{scopeCats}}" wx:key="ci" data-v="{{item.ci}}" bindtap="toggleCat">
+            <text>{{item.name}}</text><text class="chip-num">{{item.count}}</text>
+          </view>
+        </view>
+        <view wx:if="{{linkMods.length}}" class="link-wrap">
+          <view class="scope-link-title">关联模块（随所选大类自动更新）<text class="scope-count">已选 {{cfg.linkMods.length}} / {{linkMods.length}} 个模块</text></view>
+          <view class="scope-actions">
+            <view class="chip small" bindtap="selAllMod">{{allModSelected?'取消全选':'全选'}}</view>
+            <view class="chip small" bindtap="selClearMod">清空</view>
+          </view>
+          <view class="scope-list">
+            <view class="scope-item {{cfg.linkMods.indexOf(item.mi)>=0?'on':''}}"
+                  wx:for="{{linkMods}}" wx:key="mi" data-v="{{item.mi}}" bindtap="toggleMod">
+              <text>{{item.name}}</text><text class="chip-num">{{item.count}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 本轮题数 -->
+    <view class="section">
+      <view class="sec-title">本轮题数</view>
+      <view class="chip-wrap">
+        <view class="chip {{cfg.count===item.v?'on':''}}" wx:for="{{countOptions}}" wx:key="v" data-v="{{item.v}}" bindtap="setCount">{{item.label}}</view>
+      </view>
+    </view>
+
+    <button class="btn-main" bindtap="startQuiz">开始测验</button>
+  </block>
+</view>

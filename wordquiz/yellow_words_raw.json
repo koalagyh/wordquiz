@@ -1,0 +1,4241 @@
+{
+ "sheet": "黄色词汇",
+ "yellow_mark": "word单元格 solid FFFFF2CC 黄色底纹",
+ "columns": [
+  "排名",
+  "单词",
+  "音标",
+  "释义"
+ ],
+ "count": 604,
+ "words": [
+  {
+   "rank": 1,
+   "en": "infringement",
+   "ph": "/ɪnˈfrɪndʒmənt/",
+   "zh": "n. 侵犯，违反；侵权行为",
+   "row": 2
+  },
+  {
+   "rank": 2,
+   "en": "undermine",
+   "ph": "/ˌʌndəˈmaɪn/",
+   "zh": "vt. 暗中破坏；逐渐削弱；挖掘…的地基",
+   "row": 2
+  },
+  {
+   "rank": 3,
+   "en": "indefinite",
+   "ph": "/ɪnˈdefɪnət/",
+   "zh": "adj. 无限期的；模糊的，不确定的",
+   "row": 3
+  },
+  {
+   "rank": 4,
+   "en": "longevity",
+   "ph": "/lɒnˈdʒevəti/",
+   "zh": "n. 长寿；寿命",
+   "row": 3
+  },
+  {
+   "rank": 5,
+   "en": "jelly",
+   "ph": "/ˈdʒeli/",
+   "zh": "n. 果冻；胶状物；肉冻",
+   "row": 4
+  },
+  {
+   "rank": 6,
+   "en": "interim",
+   "ph": "/ˈɪntərɪm/",
+   "zh": "adj. 临时的，过渡的 n. 间歇，过渡期",
+   "row": 4
+  },
+  {
+   "rank": 7,
+   "en": "problematic",
+   "ph": "/ˌprɒbləˈmætɪk/",
+   "zh": "adj. 有问题的，难处理的",
+   "row": 5
+  },
+  {
+   "rank": 8,
+   "en": "unleash",
+   "ph": "/ʌnˈliːʃ/",
+   "zh": "vt. 释放；发泄；放开",
+   "row": 5
+  },
+  {
+   "rank": 9,
+   "en": "hop",
+   "ph": "/hɒp/",
+   "zh": "v. 单足跳跃；短途搭乘 n. 跳跃；短途旅行",
+   "row": 6
+  },
+  {
+   "rank": 10,
+   "en": "incumbent",
+   "ph": "/ɪnˈkʌmbənt/",
+   "zh": "adj. 现任的；有义务的 n. 在职者",
+   "row": 6
+  },
+  {
+   "rank": 11,
+   "en": "substantial",
+   "ph": "/səbˈstænʃl/",
+   "zh": "adj. 大量的；实质的；坚固的",
+   "row": 7
+  },
+  {
+   "rank": 12,
+   "en": "vague",
+   "ph": "/veɪɡ/",
+   "zh": "adj. 模糊的；含糊的；不明确的",
+   "row": 7
+  },
+  {
+   "rank": 13,
+   "en": "acupuncture",
+   "ph": "/ˈækjupʌŋktʃə(r)/",
+   "zh": "n. 针灸，针刺疗法",
+   "row": 8
+  },
+  {
+   "rank": 14,
+   "en": "intricate",
+   "ph": "/ˈɪntrɪkət/",
+   "zh": "adj. 错综复杂的；精巧复杂的",
+   "row": 8
+  },
+  {
+   "rank": 15,
+   "en": "intimidation",
+   "ph": "/ɪnˌtɪmɪˈdeɪʃn/",
+   "zh": "n. 恐吓，威胁",
+   "row": 9
+  },
+  {
+   "rank": 16,
+   "en": "persistent",
+   "ph": "/pəˈsɪstənt/",
+   "zh": "adj. 坚持不懈的；持续存在的",
+   "row": 9
+  },
+  {
+   "rank": 17,
+   "en": "infliction",
+   "ph": "/ɪnˈflɪkʃn/",
+   "zh": "n. 施加；伤害，处罚",
+   "row": 10
+  },
+  {
+   "rank": 18,
+   "en": "dioxide",
+   "ph": "/daɪˈɒksaɪd/",
+   "zh": "n. 二氧化物",
+   "row": 10
+  },
+  {
+   "rank": 19,
+   "en": "sanctuary",
+   "ph": "/ˈsæŋktʃuəri/",
+   "zh": "n. 避难所；圣地；保护区",
+   "row": 11
+  },
+  {
+   "rank": 20,
+   "en": "verge",
+   "ph": "/vɜːdʒ/",
+   "zh": "n. 边缘，边界 vi. 濒临，接近",
+   "row": 11
+  },
+  {
+   "rank": 21,
+   "en": "inflict",
+   "ph": "/ɪnˈflɪkt/",
+   "zh": "vt. 使遭受（打击、伤害）；施加",
+   "row": 12
+  },
+  {
+   "rank": 22,
+   "en": "odds",
+   "ph": "/ɒdz/",
+   "zh": "n. 可能性，概率；赔率；不利条件",
+   "row": 12
+  },
+  {
+   "rank": 23,
+   "en": "inmate",
+   "ph": "/ˈɪnmeɪt/",
+   "zh": "n. 囚犯；住院者，同室者",
+   "row": 13
+  },
+  {
+   "rank": 24,
+   "en": "indulgence",
+   "ph": "/ɪnˈdʌldʒəns/",
+   "zh": "n. 放纵；沉溺；纵容",
+   "row": 13
+  },
+  {
+   "rank": 25,
+   "en": "advent",
+   "ph": "/ˈædvent/",
+   "zh": "n. 出现，到来",
+   "row": 14
+  },
+  {
+   "rank": 26,
+   "en": "chronic",
+   "ph": "/ˈkrɒnɪk/",
+   "zh": "adj. 慢性的；长期的；顽固的",
+   "row": 14
+  },
+  {
+   "rank": 27,
+   "en": "isle",
+   "ph": "/aɪl/",
+   "zh": "n. 小岛，岛屿",
+   "row": 15
+  },
+  {
+   "rank": 28,
+   "en": "monopolize",
+   "ph": "/məˈnɒpəlaɪz/",
+   "zh": "vt. 垄断；独占，专营",
+   "row": 15
+  },
+  {
+   "rank": 29,
+   "en": "adolescence",
+   "ph": "/ˌædəˈlesns/",
+   "zh": "n. 青春期，青少年时期",
+   "row": 16
+  },
+  {
+   "rank": 30,
+   "en": "stunning",
+   "ph": "/ˈstʌnɪŋ/",
+   "zh": "adj. 极美的；令人震惊的",
+   "row": 16
+  },
+  {
+   "rank": 31,
+   "en": "insulation",
+   "ph": "/ˌɪnsjuˈleɪʃn/",
+   "zh": "n. 绝缘；隔热；隔离",
+   "row": 17
+  },
+  {
+   "rank": 32,
+   "en": "segment",
+   "ph": "/ˈseɡmənt/",
+   "zh": "n. 部分，片段 v. 分割",
+   "row": 17
+  },
+  {
+   "rank": 33,
+   "en": "indulgent",
+   "ph": "/ɪnˈdʌldʒənt/",
+   "zh": "adj. 纵容的，放纵的；宽容的",
+   "row": 18
+  },
+  {
+   "rank": 34,
+   "en": "orbit",
+   "ph": "/ˈɔːbɪt/",
+   "zh": "n. 轨道 v. 沿轨道运行",
+   "row": 18
+  },
+  {
+   "rank": 35,
+   "en": "incorporation",
+   "ph": "/ɪnˌkɔːpəˈreɪʃn/",
+   "zh": "n. 合并；组建公司；纳入",
+   "row": 19
+  },
+  {
+   "rank": 36,
+   "en": "havoc",
+   "ph": "/ˈhævək/",
+   "zh": "n. 浩劫，大破坏",
+   "row": 19
+  },
+  {
+   "rank": 37,
+   "en": "inhibit",
+   "ph": "/ɪnˈhɪbɪt/",
+   "zh": "v. 抑制，阻止",
+   "row": 20
+  },
+  {
+   "rank": 38,
+   "en": "impromptu",
+   "ph": "/ɪmˈprɒmptjuː/",
+   "zh": "adj.&adv. 即兴的（地），即席的（地）",
+   "row": 20
+  },
+  {
+   "rank": 39,
+   "en": "harmonious",
+   "ph": "/hɑːˈməʊniəs/",
+   "zh": "adj. 和谐的；融洽的",
+   "row": 21
+  },
+  {
+   "rank": 40,
+   "en": "inertia",
+   "ph": "/ɪˈnɜːʃə/",
+   "zh": "n. 惯性；惰性",
+   "row": 21
+  },
+  {
+   "rank": 41,
+   "en": "brake",
+   "ph": "/breɪk/",
+   "zh": "n. 刹车，制动器 v. 刹车",
+   "row": 22
+  },
+  {
+   "rank": 42,
+   "en": "fortification",
+   "ph": "/ˌfɔːtɪfɪˈkeɪʃn/",
+   "zh": "n. 防御工事；筑垒设防",
+   "row": 22
+  },
+  {
+   "rank": 43,
+   "en": "inaugurate",
+   "ph": "/ɪnˈɔːɡjəreɪt/",
+   "zh": "v. 为……举行就职典礼；开创，开启",
+   "row": 23
+  },
+  {
+   "rank": 44,
+   "en": "hibernation",
+   "ph": "/ˌhaɪbəˈneɪʃn/",
+   "zh": "n. 冬眠",
+   "row": 23
+  },
+  {
+   "rank": 45,
+   "en": "utter",
+   "ph": "/ˈʌtə(r)/",
+   "zh": "v.说出，发出；adj.完全的，彻底的",
+   "row": 24
+  },
+  {
+   "rank": 46,
+   "en": "intention",
+   "ph": "/ɪnˈtenʃn/",
+   "zh": "n.意图，意向，目的",
+   "row": 24
+  },
+  {
+   "rank": 47,
+   "en": "dump",
+   "ph": "/dʌmp/",
+   "zh": "v.倾倒；丢弃；倾销 n.垃圾场",
+   "row": 25
+  },
+  {
+   "rank": 48,
+   "en": "converge",
+   "ph": "/kənˈvɜːdʒ/",
+   "zh": "v.汇集，收敛；达成一致",
+   "row": 25
+  },
+  {
+   "rank": 49,
+   "en": "slam",
+   "ph": "/slæm/",
+   "zh": "v.砰地关上；猛烈抨击 n.猛击",
+   "row": 26
+  },
+  {
+   "rank": 50,
+   "en": "bolster",
+   "ph": "/ˈbəʊlstə(r)/",
+   "zh": "v.支持，增强 n.垫枕",
+   "row": 26
+  },
+  {
+   "rank": 51,
+   "en": "indict",
+   "ph": "/ɪnˈdaɪt/",
+   "zh": "v.起诉，控告，指控",
+   "row": 27
+  },
+  {
+   "rank": 52,
+   "en": "dose",
+   "ph": "/dəʊs/",
+   "zh": "n.剂量，一剂 v.给药",
+   "row": 27
+  },
+  {
+   "rank": 53,
+   "en": "hurdle",
+   "ph": "/ˈhɜːdl/",
+   "zh": "n.障碍；跨栏 v.克服，跨越",
+   "row": 28
+  },
+  {
+   "rank": 54,
+   "en": "catastrophe",
+   "ph": "/kəˈtæstrəfi/",
+   "zh": "n.大灾难，灾祸",
+   "row": 28
+  },
+  {
+   "rank": 55,
+   "en": "illumination",
+   "ph": "/ɪˌluːmɪˈneɪʃn/",
+   "zh": "n.照明；阐释，启发",
+   "row": 29
+  },
+  {
+   "rank": 56,
+   "en": "rehearsal",
+   "ph": "/rɪˈhɜːsl/",
+   "zh": "n.排练，预演；复述",
+   "row": 29
+  },
+  {
+   "rank": 57,
+   "en": "adverse",
+   "ph": "/ˈædvɜːs/",
+   "zh": "adj.不利的，有害的，相反的",
+   "row": 30
+  },
+  {
+   "rank": 58,
+   "en": "inherent",
+   "ph": "/ɪnˈhɪərənt/",
+   "zh": "adj.固有的，内在的，天生的",
+   "row": 30
+  },
+  {
+   "rank": 59,
+   "en": "atlas",
+   "ph": "/ˈætləs/",
+   "zh": "n.地图集；图谱",
+   "row": 31
+  },
+  {
+   "rank": 60,
+   "en": "illiterate",
+   "ph": "/ɪˈlɪtərət/",
+   "zh": "adj.文盲的，不识字的 n.文盲",
+   "row": 31
+  },
+  {
+   "rank": 61,
+   "en": "sensible",
+   "ph": "/ˈsensəbl/",
+   "zh": "adj.明智的；合理的；可感知的",
+   "row": 32
+  },
+  {
+   "rank": 62,
+   "en": "hypocrite",
+   "ph": "/ˈhɪpəkrɪt/",
+   "zh": "n.伪君子，虚伪的人",
+   "row": 32
+  },
+  {
+   "rank": 63,
+   "en": "fringe",
+   "ph": "/frɪndʒ/",
+   "zh": "n.边缘；刘海 adj.边缘的，次要的",
+   "row": 33
+  },
+  {
+   "rank": 64,
+   "en": "ideological",
+   "ph": "/ˌaɪdiəˈlɒdʒɪkl/",
+   "zh": "adj. 思想上的；意识形态的",
+   "row": 33
+  },
+  {
+   "rank": 65,
+   "en": "hibernate",
+   "ph": "/ˈhaɪbəneɪt/",
+   "zh": "v. 冬眠；蛰伏",
+   "row": 34
+  },
+  {
+   "rank": 66,
+   "en": "wardrobe",
+   "ph": "/ˈwɔːrdroʊb/",
+   "zh": "n. 衣柜；（个人）全部服装",
+   "row": 34
+  },
+  {
+   "rank": 67,
+   "en": "haven",
+   "ph": "/ˈheɪvn/",
+   "zh": "n. 避难所，安全的地方",
+   "row": 35
+  },
+  {
+   "rank": 68,
+   "en": "wrapping",
+   "ph": "/ˈræpɪŋ/",
+   "zh": "n. 包装材料，包装纸 v. wrap 现在分词，包裹",
+   "row": 35
+  },
+  {
+   "rank": 69,
+   "en": "huddle",
+   "ph": "/ˈhʌdl/",
+   "zh": "v. 挤在一起；蜷缩 n. 拥挤的人群",
+   "row": 36
+  },
+  {
+   "rank": 70,
+   "en": "cognitive",
+   "ph": "/ˈkɑːɡnətɪv/",
+   "zh": "adj. 认知的，感知的",
+   "row": 36
+  },
+  {
+   "rank": 71,
+   "en": "hysterical",
+   "ph": "/hɪˈsterɪkl/",
+   "zh": "adj. 歇斯底里的；极度狂笑的",
+   "row": 37
+  },
+  {
+   "rank": 72,
+   "en": "outfit",
+   "ph": "/ˈaʊtfɪt/",
+   "zh": "n. 全套服装；团队，机构 v. 装备，配备",
+   "row": 37
+  },
+  {
+   "rank": 73,
+   "en": "suffice",
+   "ph": "/səˈfaɪs/",
+   "zh": "v. 足够；满足…需要",
+   "row": 38
+  },
+  {
+   "rank": 74,
+   "en": "hound",
+   "ph": "/haʊnd/",
+   "zh": "n. 猎犬 v. 纠缠，不断骚扰；追逐",
+   "row": 38
+  },
+  {
+   "rank": 75,
+   "en": "tract",
+   "ph": "/trækt/",
+   "zh": "n. 大片土地；（人体）道、束；小册子",
+   "row": 39
+  },
+  {
+   "rank": 76,
+   "en": "hypocrisy",
+   "ph": "/hɪˈpɑːkrəsi/",
+   "zh": "n. 虚伪，伪善",
+   "row": 39
+  },
+  {
+   "rank": 77,
+   "en": "emulation",
+   "ph": "/ˌemjuˈleɪʃn/",
+   "zh": "n. 竞争，效仿；【计】仿真，模拟",
+   "row": 40
+  },
+  {
+   "rank": 78,
+   "en": "dictate",
+   "ph": "/dɪkˈteɪt/",
+   "zh": "v. 口述，使听写；命令，规定；支配，摆布",
+   "row": 40
+  },
+  {
+   "rank": 79,
+   "en": "grease",
+   "ph": "/ɡriːs/",
+   "zh": "n. 油脂，润滑脂；（头发、皮肤的）油 v. 给……涂油，润滑",
+   "row": 41
+  },
+  {
+   "rank": 80,
+   "en": "rigorous",
+   "ph": "/ˈrɪɡərəs/",
+   "zh": "adj. 严格的，严密的；缜密的，精确的；严酷的，艰苦的",
+   "row": 41
+  },
+  {
+   "rank": 81,
+   "en": "subtle",
+   "ph": "/ˈsʌtl/",
+   "zh": "adj. 微妙的，细微的；巧妙的，精细的；敏锐的，敏感的",
+   "row": 42
+  },
+  {
+   "rank": 82,
+   "en": "gland",
+   "ph": "/ɡlænd/",
+   "zh": "n. 【解】腺，腺体",
+   "row": 42
+  },
+  {
+   "rank": 83,
+   "en": "discrepancy",
+   "ph": "/dɪˈskrepənsi/",
+   "zh": "n. 差异，不一致；矛盾，出入",
+   "row": 43
+  },
+  {
+   "rank": 84,
+   "en": "simply",
+   "ph": "/ˈsɪmpli/",
+   "zh": "adv. 简单地，朴素地；仅仅，只不过；简直，完全",
+   "row": 43
+  },
+  {
+   "rank": 85,
+   "en": "mortgage",
+   "ph": "/ˈmɔːɡɪdʒ/",
+   "zh": "n. 抵押贷款，按揭 v. 抵押（房产等）以借款",
+   "row": 44
+  },
+  {
+   "rank": 86,
+   "en": "glacier",
+   "ph": "/ˈɡlæsiə/",
+   "zh": "n. 冰川，冰河",
+   "row": 44
+  },
+  {
+   "rank": 87,
+   "en": "rubber",
+   "ph": "/ˈrʌbə/",
+   "zh": "n. 橡胶，合成橡胶；橡皮擦；橡胶制品",
+   "row": 45
+  },
+  {
+   "rank": 88,
+   "en": "dispute",
+   "ph": "/dɪˈspjuːt/",
+   "zh": "n. 争论，争端，纠纷 v. 争论，对……提出质疑；抗辩",
+   "row": 45
+  },
+  {
+   "rank": 89,
+   "en": "genre",
+   "ph": "/ˈʒɒnrə/",
+   "zh": "n. （文学、艺术等的）类型，体裁，流派",
+   "row": 46
+  },
+  {
+   "rank": 90,
+   "en": "harassment",
+   "ph": "/ˈhærəsmənt/",
+   "zh": "n. 骚扰，侵扰；烦恼，折磨",
+   "row": 46
+  },
+  {
+   "rank": 91,
+   "en": "gleam",
+   "ph": "/ɡliːm/",
+   "zh": "n. 微光，闪光；（情感的）闪现，一丝 v. 闪烁，隐约闪现",
+   "row": 47
+  },
+  {
+   "rank": 92,
+   "en": "conventional",
+   "ph": "/kənˈvenʃənl/",
+   "zh": "adj. 传统的，惯例的；常规的；因循守旧的，缺乏创意的",
+   "row": 47
+  },
+  {
+   "rank": 93,
+   "en": "evaporate",
+   "ph": "/ɪˈvæpəreɪt/",
+   "zh": "v. （使）蒸发，挥发；（逐渐）消失，消散",
+   "row": 48
+  },
+  {
+   "rank": 94,
+   "en": "marine",
+   "ph": "/məˈriːn/",
+   "zh": "adj. 海洋的，海生的；海事的，航海的 n. 海军陆战队士兵",
+   "row": 48
+  },
+  {
+   "rank": 95,
+   "en": "considerable",
+   "ph": "/kənˈsɪdərəbl/",
+   "zh": "adj. 相当多（大）的，可观的；重要的，值得考虑的",
+   "row": 49
+  },
+  {
+   "rank": 96,
+   "en": "furious",
+   "ph": "/ˈfjʊəriəs/",
+   "zh": "adj. 狂怒的，暴怒的；猛烈的，剧烈的",
+   "row": 49
+  },
+  {
+   "rank": 97,
+   "en": "indigenous",
+   "ph": "/ɪnˈdɪdʒənəs/",
+   "zh": "adj. 本土的，土生土长的；土著的；固有的，与生俱来的",
+   "row": 50
+  },
+  {
+   "rank": 98,
+   "en": "conclusive",
+   "ph": "/kənˈkluːsɪv/",
+   "zh": "adj. 决定性的，确凿的；无可置疑的，令人信服的",
+   "row": 50
+  },
+  {
+   "rank": 99,
+   "en": "gorge",
+   "ph": "/ɡɔːdʒ/",
+   "zh": "n. 峡谷，山峡 v. 狼吞虎咽，大吃",
+   "row": 51
+  },
+  {
+   "rank": 100,
+   "en": "fraudulent",
+   "ph": "/ˈfrɔːdjələnt/",
+   "zh": "adj. 欺诈的，骗人的；不诚实的",
+   "row": 51
+  },
+  {
+   "rank": 101,
+   "en": "brew",
+   "ph": "/bruː/",
+   "zh": "v. 酿造（啤酒），冲泡（茶等）；酝酿，即将发生 n. 酿造的饮料",
+   "row": 52
+  },
+  {
+   "rank": 102,
+   "en": "glare",
+   "ph": "/ɡleə/",
+   "zh": "n. 刺眼的强光；怒视 v. 怒目而视；发出刺眼的光",
+   "row": 52
+  },
+  {
+   "rank": 103,
+   "en": "embark",
+   "ph": "/ɪmˈbɑːk/",
+   "zh": "v. 上船（飞机）；（on/upon）着手，从事，开始",
+   "row": 53
+  },
+  {
+   "rank": 104,
+   "en": "collide",
+   "ph": "/kəˈlaɪd/",
+   "zh": "v. 碰撞，相撞；（利益、意见等）冲突，抵触",
+   "row": 53
+  },
+  {
+   "rank": 105,
+   "en": "fossil",
+   "ph": "/ˈfɒsl/",
+   "zh": "n. 化石；顽固守旧的人（物） adj. 化石的，陈腐的",
+   "row": 54
+  },
+  {
+   "rank": 106,
+   "en": "deprivation",
+   "ph": "/ˌdeprɪˈveɪʃn/",
+   "zh": "n. 剥夺，丧失；匮乏，缺乏；贫困",
+   "row": 54
+  },
+  {
+   "rank": 107,
+   "en": "hoist",
+   "ph": "/hɔɪst/",
+   "zh": "v. 升起，吊起，举起 n. 起重机，升降机；提升",
+   "row": 55
+  },
+  {
+   "rank": 108,
+   "en": "plain",
+   "ph": "/pleɪn/",
+   "zh": "adj. 清楚的，明白的；朴素的，简单的；坦率的 n. 平原",
+   "row": 55
+  },
+  {
+   "rank": 109,
+   "en": "glamor",
+   "ph": "/ˈɡlæmə/",
+   "zh": "n. 魅力，吸引力；迷人的美，诱惑力（=glamour）",
+   "row": 56
+  },
+  {
+   "rank": 110,
+   "en": "introductory",
+   "ph": "/ˌɪntrəˈdʌktəri/",
+   "zh": "adj. 入门的，初级的；介绍的，序言的；（价格）优惠的",
+   "row": 56
+  },
+  {
+   "rank": 111,
+   "en": "fragrant",
+   "ph": "/ˈfreɪɡrənt/",
+   "zh": "adj. 芳香的，香的；（回忆等）美好的",
+   "row": 57
+  },
+  {
+   "rank": 112,
+   "en": "benign",
+   "ph": "/bɪˈnaɪn/",
+   "zh": "adj. 【医】良性的；和蔼的，慈祥的；温和的，无害的",
+   "row": 57
+  },
+  {
+   "rank": 113,
+   "en": "cease",
+   "ph": "/siːs/",
+   "zh": "v. 停止，终止；结束，中断",
+   "row": 58
+  },
+  {
+   "rank": 114,
+   "en": "temptation",
+   "ph": "/tempˈteɪʃn/",
+   "zh": "n. 诱惑，引诱；诱惑物，令人向往的事物",
+   "row": 58
+  },
+  {
+   "rank": 115,
+   "en": "prime",
+   "ph": "/praɪm/",
+   "zh": "adj. 首要的，主要的；最好的，一流的 n. 全盛时期 v. 使准备好",
+   "row": 59
+  },
+  {
+   "rank": 116,
+   "en": "accord",
+   "ph": "/əˈkɔːd/",
+   "zh": "n. 协议，条约；一致，符合 v. 给予；一致，相符",
+   "row": 59
+  },
+  {
+   "rank": 117,
+   "en": "emission",
+   "ph": "/ɪˈmɪʃn/",
+   "zh": "n. 排放，散发；排放物，废气；（光、热等的）发射",
+   "row": 60
+  },
+  {
+   "rank": 118,
+   "en": "violate",
+   "ph": "/ˈvaɪəleɪt/",
+   "zh": "v. 违反，违背；侵犯，妨碍；亵渎，破坏",
+   "row": 60
+  },
+  {
+   "rank": 119,
+   "en": "revive",
+   "ph": "/rɪˈvaɪv/",
+   "zh": "v. （使）复苏，苏醒；（使）复兴，重新流行",
+   "row": 61
+  },
+  {
+   "rank": 120,
+   "en": "prestige",
+   "ph": "/preˈstiːʒ/",
+   "zh": "n. 声望，威望，威信 adj. 令人敬仰的，有威望的",
+   "row": 61
+  },
+  {
+   "rank": 121,
+   "en": "intrude",
+   "ph": "/ɪnˈtruːd/",
+   "zh": "v. 闯入，侵入；打扰，干涉；强加",
+   "row": 62
+  },
+  {
+   "rank": 122,
+   "en": "homogeneous",
+   "ph": "/ˌhɒməˈdʒiːniəs/",
+   "zh": "adj. 同质的，同类的；均匀的，成分单一的",
+   "row": 62
+  },
+  {
+   "rank": 123,
+   "en": "hive",
+   "ph": "/haɪv/",
+   "zh": "n. 蜂巢，蜂箱；喧闹繁忙之地 v. 使（蜂）入巢；群居",
+   "row": 63
+  },
+  {
+   "rank": 124,
+   "en": "sneak",
+   "ph": "/sniːk/",
+   "zh": "v. 偷偷地走，潜行；偷偷携带 n. 告密者 adj. 秘密的，突然的",
+   "row": 63
+  },
+  {
+   "rank": 125,
+   "en": "potent",
+   "ph": "/ˈpəʊtnt/",
+   "zh": "adj. 强有力的，有效力的；（药、酒）烈性的；有说服力的",
+   "row": 64
+  },
+  {
+   "rank": 126,
+   "en": "hockey",
+   "ph": "/ˈhɒki/",
+   "zh": "n. 曲棍球；（美）冰球",
+   "row": 64
+  },
+  {
+   "rank": 127,
+   "en": "futility",
+   "ph": "/fjuːˈtɪləti/",
+   "zh": "n. 徒劳，无用；无益之事，琐事",
+   "row": 65
+  },
+  {
+   "rank": 128,
+   "en": "notorious",
+   "ph": "/nəʊˈtɔːriəs/",
+   "zh": "adj. 臭名昭著的，声名狼藉的",
+   "row": 65
+  },
+  {
+   "rank": 129,
+   "en": "fusion",
+   "ph": "/ˈfjuːʒn/",
+   "zh": "n. 融合，结合；【物】核聚变；熔合，熔化",
+   "row": 66
+  },
+  {
+   "rank": 130,
+   "en": "debris",
+   "ph": "/ˈdebriː/",
+   "zh": "n. 碎片，残骸；瓦砾，废墟；【地】岩屑",
+   "row": 66
+  },
+  {
+   "rank": 131,
+   "en": "residential",
+   "ph": "/ˌrezɪˈdenʃl/",
+   "zh": "adj. 住宅的，居住的；提供住宿的，寄宿的",
+   "row": 67
+  },
+  {
+   "rank": 132,
+   "en": "legacy",
+   "ph": "/ˈleɡəsi/",
+   "zh": "n. 遗产，遗赠物；遗留问题（影响） adj. 遗留的，过时的",
+   "row": 67
+  },
+  {
+   "rank": 133,
+   "en": "obscure",
+   "ph": "/əbˈskjʊə/",
+   "zh": "adj. 模糊的，晦涩的；无名的，鲜为人知的 v. 使模糊，遮掩",
+   "row": 68
+  },
+  {
+   "rank": 134,
+   "en": "frown",
+   "ph": "/fraʊn/",
+   "zh": "v. 皱眉；（on/upon）不赞成，反对 n. 皱眉，蹙额",
+   "row": 68
+  },
+  {
+   "rank": 135,
+   "en": "convey",
+   "ph": "/kənˈveɪ/",
+   "zh": "v. 传达，表达；运送，输送；转让（财产）",
+   "row": 69
+  },
+  {
+   "rank": 136,
+   "en": "culmination",
+   "ph": "/ˌkʌlmɪˈneɪʃn/",
+   "zh": "n. 顶点，高潮；（努力等的）最终结果，巅峰",
+   "row": 69
+  },
+  {
+   "rank": 137,
+   "en": "dwell",
+   "ph": "/dwel/",
+   "zh": "v. 居住，栖身；（on/upon）细想，详述，老是想着",
+   "row": 70
+  },
+  {
+   "rank": 138,
+   "en": "commitment",
+   "ph": "/kəˈmɪtmənt/",
+   "zh": "n. 承诺，保证；投入，献身；（时间、金钱的）花费；责任，义务",
+   "row": 70
+  },
+  {
+   "rank": 139,
+   "en": "breed",
+   "ph": "/briːd/",
+   "zh": "v. 繁殖，饲养；培育，养育；孕育，酿成 n. 品种，种类，血统",
+   "row": 71
+  },
+  {
+   "rank": 140,
+   "en": "indignant",
+   "ph": "/ɪnˈdɪɡnənt/",
+   "zh": "adj. 愤慨的，愤愤不平的",
+   "row": 71
+  },
+  {
+   "rank": 141,
+   "en": "cite",
+   "ph": "/saɪt/",
+   "zh": "v. 引用，引证；举例说明；【法】传唤，传讯；表彰",
+   "row": 72
+  },
+  {
+   "rank": 142,
+   "en": "conception",
+   "ph": "/kənˈsepʃn/",
+   "zh": "n. 概念，观念；构想，设想；怀孕，受孕",
+   "row": 72
+  },
+  {
+   "rank": 143,
+   "en": "grim",
+   "ph": "/ɡrɪm/",
+   "zh": "adj. 严峻的，残酷的；冷酷的，阴郁的；令人不快的",
+   "row": 73
+  },
+  {
+   "rank": 144,
+   "en": "inevitable",
+   "ph": "/ɪnˈevɪtəbl/",
+   "zh": "adj. 不可避免的，必然（发生）的；照例必有的",
+   "row": 73
+  },
+  {
+   "rank": 145,
+   "en": "outrage",
+   "ph": "/ˈaʊtreɪdʒ/",
+   "zh": "n. 愤怒，义愤；暴行，骇人之事 v. 使震怒；严重侵犯",
+   "row": 74
+  },
+  {
+   "rank": 146,
+   "en": "impart",
+   "ph": "/ɪmˈpɑːt/",
+   "zh": "v. 传授，传递（知识、技能）；给予；告知，透露",
+   "row": 74
+  },
+  {
+   "rank": 147,
+   "en": "complement",
+   "ph": "/ˈkɒmplɪmənt/",
+   "zh": "n. 补充物，互补物；【语】补语；全数 v. 补充，与……相配",
+   "row": 75
+  },
+  {
+   "rank": 148,
+   "en": "herald",
+   "ph": "/ˈherəld/",
+   "zh": "n. 先驱，预兆；传令官，使者 v. 预示，宣告；欢呼迎接",
+   "row": 75
+  },
+  {
+   "rank": 149,
+   "en": "fraud",
+   "ph": "/frɔːd/",
+   "zh": "n. 欺诈，诈骗；骗子，冒名顶替者",
+   "row": 76
+  },
+  {
+   "rank": 150,
+   "en": "reconciliation",
+   "ph": "/ˌrekənsɪliˈeɪʃn/",
+   "zh": "n. 和解，和好；（分歧的）调和，一致；【会计】对账",
+   "row": 76
+  },
+  {
+   "rank": 151,
+   "en": "grope",
+   "ph": "/ɡrəʊp/",
+   "zh": "v. 摸索，探索；（for）搜寻，寻找（词句等）",
+   "row": 77
+  },
+  {
+   "rank": 152,
+   "en": "thrill",
+   "ph": "/θrɪl/",
+   "zh": "n. 激动，兴奋；令人兴奋的经历；一阵战栗 v. 使激动，使兴奋",
+   "row": 77
+  },
+  {
+   "rank": 153,
+   "en": "strain",
+   "ph": "/streɪn/",
+   "zh": "n. 压力，负担；拉力，张力；扭伤；品系 v. 拉紧；扭伤；竭力",
+   "row": 78
+  },
+  {
+   "rank": 154,
+   "en": "irritate",
+   "ph": "/ˈɪrɪteɪt/",
+   "zh": "v. 激怒，使恼火；使不适，刺激（皮肤等）发炎",
+   "row": 78
+  },
+  {
+   "rank": 155,
+   "en": "provoke",
+   "ph": "/prəˈvəʊk/",
+   "zh": "v. 激起，引起；挑衅，激怒",
+   "row": 79
+  },
+  {
+   "rank": 156,
+   "en": "solemn",
+   "ph": "/ˈsɒləm/",
+   "zh": "adj. 庄严的，隆重的；严肃的，郑重的；一本正经的",
+   "row": 79
+  },
+  {
+   "rank": 157,
+   "en": "reproach",
+   "ph": "/rɪˈprəʊtʃ/",
+   "zh": "n. 责备，批评；耻辱，丢脸的事 v. 责备，指责",
+   "row": 80
+  },
+  {
+   "rank": 158,
+   "en": "specialty",
+   "ph": "/ˈspeʃəlti/",
+   "zh": "n. 专业，专长；特产，特色菜；特性",
+   "row": 80
+  },
+  {
+   "rank": 159,
+   "en": "avert",
+   "ph": "/əˈvɜːt/",
+   "zh": "v. 避免，防止；转移（目光、注意力等）",
+   "row": 81
+  },
+  {
+   "rank": 160,
+   "en": "deduce",
+   "ph": "/dɪˈdjuːs/",
+   "zh": "v. 推断，推论，演绎",
+   "row": 81
+  },
+  {
+   "rank": 161,
+   "en": "glossary",
+   "ph": "/ˈɡlɒsəri/",
+   "zh": "n. 术语表，词汇表，注释表",
+   "row": 82
+  },
+  {
+   "rank": 162,
+   "en": "heave",
+   "ph": "/hiːv/",
+   "zh": "v. （用力）举起，拖；起伏，隆起；喘息，呕吐 n. 举，抛",
+   "row": 82
+  },
+  {
+   "rank": 163,
+   "en": "stark",
+   "ph": "/stɑːk/",
+   "zh": "adj. 荒凉的，光秃的；严酷的，赤裸裸的；鲜明的 adv. 完全地",
+   "row": 83
+  },
+  {
+   "rank": 164,
+   "en": "sturdy",
+   "ph": "/ˈstɜːdi/",
+   "zh": "adj. 结实的，坚固的；健壮的；坚定的，坚决的",
+   "row": 83
+  },
+  {
+   "rank": 165,
+   "en": "monarch",
+   "ph": "/ˈmɒnək/",
+   "zh": "n. 君主，帝王；最高统治者；大君主蝶",
+   "row": 84
+  },
+  {
+   "rank": 166,
+   "en": "harass",
+   "ph": "/ˈhærəs/",
+   "zh": "v. 骚扰，侵扰；使烦恼，不断攻扰",
+   "row": 84
+  },
+  {
+   "rank": 167,
+   "en": "propaganda",
+   "ph": "/ˌprɒpəˈɡændə/",
+   "zh": "n. （尤指带偏见或误导的）宣传，鼓吹",
+   "row": 85
+  },
+  {
+   "rank": 168,
+   "en": "dodge",
+   "ph": "/dɒdʒ/",
+   "zh": "v. 躲避，闪开；回避，规避（责任等） n. 躲闪；诡计，托词",
+   "row": 85
+  },
+  {
+   "rank": 169,
+   "en": "attentive",
+   "ph": "/əˈtentɪv/",
+   "zh": "adj. 专注的，留心的；体贴的，殷勤的",
+   "row": 86
+  },
+  {
+   "rank": 170,
+   "en": "grill",
+   "ph": "/ɡrɪl/",
+   "zh": "n. 烤架，烧烤店 v. 烧烤；（对……）盘问，拷问",
+   "row": 86
+  },
+  {
+   "rank": 171,
+   "en": "despise",
+   "ph": "/dɪˈspaɪz/",
+   "zh": "v. 鄙视，轻视，看不起",
+   "row": 87
+  },
+  {
+   "rank": 172,
+   "en": "implication",
+   "ph": "/ˌɪmplɪˈkeɪʃn/",
+   "zh": "n. 含义，暗示；可能的影响（后果）；牵连，卷入",
+   "row": 87
+  },
+  {
+   "rank": 173,
+   "en": "conduct",
+   "ph": "/ˈkɒndʌkt/",
+   "zh": "n. 行为，举止；管理，处理 v. 进行，实施；指挥；传导；引导",
+   "row": 88
+  },
+  {
+   "rank": 174,
+   "en": "stale",
+   "ph": "/steɪl/",
+   "zh": "adj. 不新鲜的，变味的；陈腐的，过时的；厌倦的",
+   "row": 88
+  },
+  {
+   "rank": 175,
+   "en": "embody",
+   "ph": "/ɪmˈbɒdi/",
+   "zh": "v. 体现，象征；具体表现；包含，收录",
+   "row": 89
+  },
+  {
+   "rank": 176,
+   "en": "aesthetic",
+   "ph": "/iːsˈθetɪk/",
+   "zh": "adj. 审美的，美学的；有美感的，艺术的 n. 美学，审美观",
+   "row": 89
+  },
+  {
+   "rank": 177,
+   "en": "greed",
+   "ph": "/ɡriːd/",
+   "zh": "n. 贪婪，贪心，贪欲",
+   "row": 90
+  },
+  {
+   "rank": 178,
+   "en": "aspiration",
+   "ph": "/ˌæspəˈreɪʃn/",
+   "zh": "n. 渴望，志向，抱负；【医】吸入；【语】送气",
+   "row": 90
+  },
+  {
+   "rank": 179,
+   "en": "disperse",
+   "ph": "/dɪˈspɜːs/",
+   "zh": "v.（使）分散，驱散；消散",
+   "row": 91
+  },
+  {
+   "rank": 180,
+   "en": "odor",
+   "ph": "/ˈəʊdə(r)/",
+   "zh": "n. 气味；臭味（英式 odour）",
+   "row": 91
+  },
+  {
+   "rank": 181,
+   "en": "coherent",
+   "ph": "/kəʊˈhɪərənt/",
+   "zh": "adj. 连贯的；条理清楚的；一致的",
+   "row": 92
+  },
+  {
+   "rank": 182,
+   "en": "menace",
+   "ph": "/ˈmenəs/",
+   "zh": "n. 威胁，危险的人/物 v. 威胁，恐吓",
+   "row": 92
+  },
+  {
+   "rank": 183,
+   "en": "bewilder",
+   "ph": "/bɪˈwɪldə(r)/",
+   "zh": "v. 使迷惑，使困惑",
+   "row": 93
+  },
+  {
+   "rank": 184,
+   "en": "intersection",
+   "ph": "/ˌɪntəˈsekʃn/",
+   "zh": "n. 十字路口；交点",
+   "row": 93
+  },
+  {
+   "rank": 185,
+   "en": "manifest",
+   "ph": "/ˈmænɪfest/",
+   "zh": "adj. 明显的 v. 显示，表明",
+   "row": 94
+  },
+  {
+   "rank": 186,
+   "en": "graze",
+   "ph": "/ɡreɪz/",
+   "zh": "v. 放牧；擦伤；轻擦过",
+   "row": 94
+  },
+  {
+   "rank": 187,
+   "en": "whirl",
+   "ph": "/wɜːl/",
+   "zh": "v. 旋转，回旋；眩晕 n. 旋转",
+   "row": 95
+  },
+  {
+   "rank": 188,
+   "en": "melt",
+   "ph": "/melt/",
+   "zh": "v. 融化，熔化；消散",
+   "row": 95
+  },
+  {
+   "rank": 189,
+   "en": "solidarity",
+   "ph": "/ˌsɒlɪˈdærəti/",
+   "zh": "n. 团结，团结一致",
+   "row": 96
+  },
+  {
+   "rank": 190,
+   "en": "eject",
+   "ph": "/ɪˈdʒekt/",
+   "zh": "v. 驱逐，逐出；喷射，弹出",
+   "row": 96
+  },
+  {
+   "rank": 191,
+   "en": "exclaim",
+   "ph": "/ɪkˈskleɪm/",
+   "zh": "v. 呼喊，惊叫，大声说",
+   "row": 97
+  },
+  {
+   "rank": 192,
+   "en": "slack",
+   "ph": "/slæk/",
+   "zh": "adj. 松懈的；松弛的；萧条的 v. 懈怠",
+   "row": 97
+  },
+  {
+   "rank": 193,
+   "en": "relish",
+   "ph": "/ˈrelɪʃ/",
+   "zh": "v. 享受，乐于 n. 风味；调味品",
+   "row": 98
+  },
+  {
+   "rank": 194,
+   "en": "yacht",
+   "ph": "/jɒt/",
+   "zh": "n. 游艇，快艇",
+   "row": 98
+  },
+  {
+   "rank": 195,
+   "en": "plausible",
+   "ph": "/ˈplɔːzəbl/",
+   "zh": "adj. 貌似合理的，似乎可信的",
+   "row": 99
+  },
+  {
+   "rank": 196,
+   "en": "defiance",
+   "ph": "/dɪˈfaɪəns/",
+   "zh": "n. 违抗，蔑视；反抗",
+   "row": 99
+  },
+  {
+   "rank": 197,
+   "en": "abrupt",
+   "ph": "/əˈbrʌpt/",
+   "zh": "adj. 突然的；唐突的，鲁莽的",
+   "row": 100
+  },
+  {
+   "rank": 198,
+   "en": "dubious",
+   "ph": "/ˈdjuːbiəs/",
+   "zh": "adj. 可疑的；半信半疑的",
+   "row": 100
+  },
+  {
+   "rank": 199,
+   "en": "municipal",
+   "ph": "/mjuːˈnɪsɪpl/",
+   "zh": "adj. 市政的，市办的",
+   "row": 101
+  },
+  {
+   "rank": 200,
+   "en": "distort",
+   "ph": "/dɪˈstɔːt/",
+   "zh": "v. 扭曲，使变形；歪曲（事实）",
+   "row": 101
+  },
+  {
+   "rank": 201,
+   "en": "scrub",
+   "ph": "/skrʌb/",
+   "zh": "v. 擦洗，刷洗 n. 灌木丛",
+   "row": 102
+  },
+  {
+   "rank": 202,
+   "en": "yoke",
+   "ph": "/jəʊk/",
+   "zh": "n. 轭；枷锁 v. 束缚，联结",
+   "row": 102
+  },
+  {
+   "rank": 203,
+   "en": "nickel",
+   "ph": "/ˈnɪkl/",
+   "zh": "n. 镍；（美）五分硬币",
+   "row": 103
+  },
+  {
+   "rank": 204,
+   "en": "dole",
+   "ph": "/dəʊl/",
+   "zh": "n. 救济金 v. 发放，施舍",
+   "row": 103
+  },
+  {
+   "rank": 205,
+   "en": "withhold",
+   "ph": "/wɪðˈhəʊld/",
+   "zh": "v. 拒绝给予；扣留，抑制",
+   "row": 104
+  },
+  {
+   "rank": 206,
+   "en": "exquisite",
+   "ph": "/ɪkˈskwɪzɪt/",
+   "zh": "adj. 精美的；敏锐的，强烈的",
+   "row": 104
+  },
+  {
+   "rank": 207,
+   "en": "acquaint",
+   "ph": "/əˈkweɪnt/",
+   "zh": "v. 使了解，使熟悉",
+   "row": 105
+  },
+  {
+   "rank": 208,
+   "en": "barren",
+   "ph": "/ˈbærən/",
+   "zh": "adj. 贫瘠的；不生育的；无效果的",
+   "row": 105
+  },
+  {
+   "rank": 209,
+   "en": "intense",
+   "ph": "/ɪnˈtens/",
+   "zh": "adj. 强烈的；紧张的；热切的",
+   "row": 106
+  },
+  {
+   "rank": 210,
+   "en": "derive",
+   "ph": "/dɪˈraɪv/",
+   "zh": "v. 获得，取得；源于，起源；【化】派生，衍生",
+   "row": 106
+  },
+  {
+   "rank": 211,
+   "en": "extent",
+   "ph": "/ɪkˈstent/",
+   "zh": "n. 程度；范围，广度",
+   "row": 107
+  },
+  {
+   "rank": 212,
+   "en": "livelihood",
+   "ph": "/ˈlaɪvlihʊd/",
+   "zh": "n. 生计，谋生手段",
+   "row": 107
+  },
+  {
+   "rank": 213,
+   "en": "suspicion",
+   "ph": "/səˈspɪʃn/",
+   "zh": "n. 怀疑，猜疑",
+   "row": 108
+  },
+  {
+   "rank": 214,
+   "en": "howl",
+   "ph": "/haʊl/",
+   "zh": "v. 嚎叫，怒吼；（风）呼啸；大声哭喊 n. 嚎叫声",
+   "row": 108
+  },
+  {
+   "rank": 215,
+   "en": "spectator",
+   "ph": "/spekˈteɪtə(r)/",
+   "zh": "n. 旁观者，观众",
+   "row": 109
+  },
+  {
+   "rank": 216,
+   "en": "hierarchical",
+   "ph": "/ˌhaɪəˈrɑːkɪkl/",
+   "zh": "adj. 分层的，等级制的；按等级排列的",
+   "row": 109
+  },
+  {
+   "rank": 217,
+   "en": "immersion",
+   "ph": "/ɪˈmɜːʃn/",
+   "zh": "n.沉浸，浸没；专心",
+   "row": 110
+  },
+  {
+   "rank": 218,
+   "en": "molecular",
+   "ph": "/məˈlekjələ/",
+   "zh": "adj. 分子的，由分子组成的",
+   "row": 110
+  },
+  {
+   "rank": 219,
+   "en": "census",
+   "ph": "/ˈsensəs/",
+   "zh": "n. 人口普查，统计",
+   "row": 111
+  },
+  {
+   "rank": 220,
+   "en": "composition",
+   "ph": "/ˌkɒmpəˈzɪʃn/",
+   "zh": "n. 作文，作曲；构成，成分；构图，布局；混合物",
+   "row": 111
+  },
+  {
+   "rank": 221,
+   "en": "cast",
+   "ph": "/kɑːst/",
+   "zh": "v.投掷；投射；铸造；n.演员表",
+   "row": 112
+  },
+  {
+   "rank": 222,
+   "en": "hitherto",
+   "ph": "/ˌhɪðəˈtuː/",
+   "zh": "adv. 迄今为止，到目前为止",
+   "row": 112
+  },
+  {
+   "rank": 223,
+   "en": "humiliate",
+   "ph": "/hjuːˈmɪlieɪt/",
+   "zh": "v.使蒙羞，羞辱",
+   "row": 113
+  },
+  {
+   "rank": 224,
+   "en": "hierarchy",
+   "ph": "/ˈhaɪərɑːki/",
+   "zh": "n. 等级制度，层级体系；统治集团，领导层",
+   "row": 113
+  },
+  {
+   "rank": 225,
+   "en": "herb",
+   "ph": "/hɜːb/",
+   "zh": "n. 香草，药草；草本植物",
+   "row": 114
+  },
+  {
+   "rank": 226,
+   "en": "horizon",
+   "ph": "/həˈraɪzn/",
+   "zh": "n. 地平线；眼界，见识；（认识、思想的）范围",
+   "row": 114
+  },
+  {
+   "rank": 227,
+   "en": "turmoil",
+   "ph": "/ˈtɜːmɔɪl/",
+   "zh": "n. 混乱，动荡；骚动，纷扰",
+   "row": 115
+  },
+  {
+   "rank": 228,
+   "en": "wrestle",
+   "ph": "/ˈresl/",
+   "zh": "v. 摔跤，扭打；奋力对付，全力解决 n. 摔跤，搏斗",
+   "row": 115
+  },
+  {
+   "rank": 229,
+   "en": "needy",
+   "ph": "/ˈniːdi/",
+   "zh": "adj. 贫困的，穷苦的；（情感上）过分依赖的",
+   "row": 116
+  },
+  {
+   "rank": 230,
+   "en": "henceforth",
+   "ph": "/ˌhensˈfɔːθ/",
+   "zh": "adv. 从此以后，今后，自此",
+   "row": 116
+  },
+  {
+   "rank": 231,
+   "en": "disciplinary",
+   "ph": "/ˌdɪsəˈplɪnəri/",
+   "zh": "adj. 纪律的；惩戒的，处分的；学科的",
+   "row": 117
+  },
+  {
+   "rank": 232,
+   "en": "helmet",
+   "ph": "/ˈhelmɪt/",
+   "zh": "n. 头盔，钢盔，安全帽",
+   "row": 117
+  },
+  {
+   "rank": 233,
+   "en": "epidemic",
+   "ph": "/ˌepɪˈdemɪk/",
+   "zh": "n. 流行病，传染病；（迅速的）蔓延 adj. 流行的，泛滥的",
+   "row": 118
+  },
+  {
+   "rank": 234,
+   "en": "proportion",
+   "ph": "/prəˈpɔːʃn/",
+   "zh": "n. 比例，比率；部分，份额；均衡，相称 v. 使成比例",
+   "row": 118
+  },
+  {
+   "rank": 235,
+   "en": "overstate",
+   "ph": "/ˌəʊvəˈsteɪt/",
+   "zh": "v. 夸大，言过其实",
+   "row": 119
+  },
+  {
+   "rank": 236,
+   "en": "irrational",
+   "ph": "/ɪˈræʃənl/",
+   "zh": "adj. 不理性的，不合逻辑的；荒谬的；【数】无理数的",
+   "row": 119
+  },
+  {
+   "rank": 237,
+   "en": "glitter",
+   "ph": "/ˈɡlɪtə/",
+   "zh": "v. 闪闪发光，闪耀 n. 闪光，光辉；诱惑力，浮华；亮片",
+   "row": 120
+  },
+  {
+   "rank": 238,
+   "en": "extravagant",
+   "ph": "/ɪkˈstrævəɡənt/",
+   "zh": "adj. 奢侈的，挥霍的；过度的，过分的；铺张的，浮夸的",
+   "row": 120
+  },
+  {
+   "rank": 239,
+   "en": "tackle",
+   "ph": "/ˈtækl/",
+   "zh": "v. 处理，应对，解决；擒抱（阻截） n. 用具，装备",
+   "row": 121
+  },
+  {
+   "rank": 240,
+   "en": "hostile",
+   "ph": "/ˈhɒstaɪl/",
+   "zh": "adj. 敌对的，怀有敌意的；强烈反对的；不利的，恶劣的",
+   "row": 121
+  },
+  {
+   "rank": 241,
+   "en": "jeopardy",
+   "ph": "/ˈdʒepədi/",
+   "zh": "n. 危险，风险",
+   "row": 122
+  },
+  {
+   "rank": 242,
+   "en": "integral",
+   "ph": "/ˈɪntɪɡrəl/",
+   "zh": "adj. 必不可少的；完整的 n. 积分；整体",
+   "row": 122
+  },
+  {
+   "rank": 243,
+   "en": "mandate",
+   "ph": "/ˈmændeɪt/",
+   "zh": "n. 授权；命令；任期 v. 授权；强制执行",
+   "row": 123
+  },
+  {
+   "rank": 244,
+   "en": "redundant",
+   "ph": "/rɪˈdʌndənt/",
+   "zh": "adj. 多余的；被解雇的；冗余的",
+   "row": 123
+  },
+  {
+   "rank": 245,
+   "en": "badge",
+   "ph": "/bædʒ/",
+   "zh": "n. 徽章；标记；象征",
+   "row": 124
+  },
+  {
+   "rank": 246,
+   "en": "strive",
+   "ph": "/straɪv/",
+   "zh": "v. 努力，奋斗；力求",
+   "row": 124
+  },
+  {
+   "rank": 247,
+   "en": "innumerable",
+   "ph": "/ɪˈnjuːmərəbl/",
+   "zh": "adj. 无数的，数不清的",
+   "row": 125
+  },
+  {
+   "rank": 248,
+   "en": "jolly",
+   "ph": "/ˈdʒɒli/",
+   "zh": "adj. 快乐的，愉快的 adv. 非常 v. 哄，鼓励",
+   "row": 125
+  },
+  {
+   "rank": 249,
+   "en": "presumably",
+   "ph": "/prɪˈzjuːməbli/",
+   "zh": "adv. 大概，据推测",
+   "row": 126
+  },
+  {
+   "rank": 250,
+   "en": "leisure",
+   "ph": "/ˈleʒə(r)/",
+   "zh": "n. 闲暇，空闲；休闲",
+   "row": 126
+  },
+  {
+   "rank": 251,
+   "en": "inhibition",
+   "ph": "/ˌɪnhɪˈbɪʃn/",
+   "zh": "n. 抑制；禁止；拘谨",
+   "row": 127
+  },
+  {
+   "rank": 252,
+   "en": "leverage",
+   "ph": "/ˈliːvərɪdʒ/",
+   "zh": "n. 杠杆作用；影响力 v. 利用；借助",
+   "row": 127
+  },
+  {
+   "rank": 253,
+   "en": "intrinsic",
+   "ph": "/ɪnˈtrɪnsɪk/",
+   "zh": "adj. 内在的，固有的，本质的",
+   "row": 128
+  },
+  {
+   "rank": 254,
+   "en": "tangible",
+   "ph": "/ˈtændʒəbl/",
+   "zh": "adj. 有形的；切实的；可触摸的",
+   "row": 128
+  },
+  {
+   "rank": 255,
+   "en": "boost",
+   "ph": "/buːst/",
+   "zh": "v. 促进；推动；增强 n. 提升；激励",
+   "row": 129
+  },
+  {
+   "rank": 256,
+   "en": "prescription",
+   "ph": "/prɪˈskrɪpʃn/",
+   "zh": "n. 处方；药方；规定",
+   "row": 129
+  },
+  {
+   "rank": 257,
+   "en": "reap",
+   "ph": "/riːp/",
+   "zh": "v. 收获；取得（成果）；收割",
+   "row": 130
+  },
+  {
+   "rank": 258,
+   "en": "ingenious",
+   "ph": "/ɪnˈdʒiːniəs/",
+   "zh": "adj. 巧妙的；机灵的；有独创性的",
+   "row": 130
+  },
+  {
+   "rank": 259,
+   "en": "ivory",
+   "ph": "/ˈaɪvəri/",
+   "zh": "n. 象牙；象牙色 adj. 象牙制的；乳白色的",
+   "row": 131
+  },
+  {
+   "rank": 260,
+   "en": "lawsuit",
+   "ph": "/ˈlɔːsuːt/",
+   "zh": "n. 诉讼，官司",
+   "row": 131
+  },
+  {
+   "rank": 261,
+   "en": "incentive",
+   "ph": "/ɪnˈsentɪv/",
+   "zh": "n. 激励，刺激；动机",
+   "row": 132
+  },
+  {
+   "rank": 262,
+   "en": "stereotype",
+   "ph": "/ˈsteriətaɪp/",
+   "zh": "n. 刻板印象，成见 v. 对…形成固定看法",
+   "row": 132
+  },
+  {
+   "rank": 263,
+   "en": "vicinity",
+   "ph": "/vəˈsɪnəti/",
+   "zh": "n. 邻近，附近；周边地区",
+   "row": 133
+  },
+  {
+   "rank": 264,
+   "en": "leaflet",
+   "ph": "/ˈliːflət/",
+   "zh": "n. 传单，小册子 v. 散发传单",
+   "row": 133
+  },
+  {
+   "rank": 265,
+   "en": "intrinsically",
+   "ph": "/ɪnˈtrɪnsɪkli/",
+   "zh": "adv. 本质上，固有地",
+   "row": 134
+  },
+  {
+   "rank": 266,
+   "en": "intricacy",
+   "ph": "/ˈɪntrɪkəsi/",
+   "zh": "n. 复杂，错综复杂；复杂细节",
+   "row": 134
+  },
+  {
+   "rank": 267,
+   "en": "legitimacy",
+   "ph": "/lɪˈdʒɪtɪməsi/",
+   "zh": "n. 合法性；正当性",
+   "row": 135
+  },
+  {
+   "rank": 268,
+   "en": "juvenile",
+   "ph": "/ˈdʒuːvənaɪl/",
+   "zh": "adj. 青少年的；幼稚的 n. 青少年",
+   "row": 135
+  },
+  {
+   "rank": 269,
+   "en": "vast",
+   "ph": "/vɑːst/",
+   "zh": "adj. 广阔的；巨大的；大量的",
+   "row": 136
+  },
+  {
+   "rank": 270,
+   "en": "inauguration",
+   "ph": "/ɪˌnɔːɡjəˈreɪʃn/",
+   "zh": "n. 就职典礼；落成典礼；开幕",
+   "row": 136
+  },
+  {
+   "rank": 271,
+   "en": "lad",
+   "ph": "/læd/",
+   "zh": "n. 少年，小伙子",
+   "row": 137
+  },
+  {
+   "rank": 272,
+   "en": "minority",
+   "ph": "/maɪˈnɒrəti/",
+   "zh": "n. 少数；少数民族；少数派",
+   "row": 137
+  },
+  {
+   "rank": 273,
+   "en": "judiciary",
+   "ph": "/dʒuˈdɪʃəri/",
+   "zh": "n. 司法部；司法系统；法官群体",
+   "row": 138
+  },
+  {
+   "rank": 274,
+   "en": "indulge",
+   "ph": "/ɪnˈdʌld��/",
+   "zh": "v. 纵容；沉溺于；满足",
+   "row": 138
+  },
+  {
+   "rank": 275,
+   "en": "jeopardize",
+   "ph": "/ˈdʒepədaɪz/",
+   "zh": "v. 危及，损害，使受威胁",
+   "row": 139
+  },
+  {
+   "rank": 276,
+   "en": "intuitive",
+   "ph": "/ɪnˈtjuːɪtɪv/",
+   "zh": "adj. 直觉的；凭直觉获知的",
+   "row": 139
+  },
+  {
+   "rank": 277,
+   "en": "jerk",
+   "ph": "/dʒɜːk/",
+   "zh": "v. 猛拉，急动 n. 急推；蠢货",
+   "row": 140
+  },
+  {
+   "rank": 278,
+   "en": "robust",
+   "ph": "/rəʊˈbʌst/",
+   "zh": "adj. 强健的；坚固的；强劲的",
+   "row": 140
+  },
+  {
+   "rank": 279,
+   "en": "vulnerable",
+   "ph": "/ˈvʌlnərəbl/",
+   "zh": "adj. 脆弱的；易受伤害的；易受攻击的",
+   "row": 141
+  },
+  {
+   "rank": 280,
+   "en": "intuition",
+   "ph": "/ˌɪntjuˈɪʃn/",
+   "zh": "n. 直觉；直觉力",
+   "row": 141
+  },
+  {
+   "rank": 281,
+   "en": "steel",
+   "ph": "/stiːl/",
+   "zh": "n. 钢，钢铁 adj. 钢制的 v. 使坚强",
+   "row": 142
+  },
+  {
+   "rank": 282,
+   "en": "brisk",
+   "ph": "/brɪsk/",
+   "zh": "adj. 轻快的；兴隆的；凉爽的 v. 使活跃",
+   "row": 142
+  },
+  {
+   "rank": 283,
+   "en": "momentum",
+   "ph": "/məˈmentəm/",
+   "zh": "n. 动量；势头，动力",
+   "row": 143
+  },
+  {
+   "rank": 284,
+   "en": "judicial",
+   "ph": "/dʒuˈdɪʃl/",
+   "zh": "adj. 司法的；法庭的；审判的",
+   "row": 143
+  },
+  {
+   "rank": 285,
+   "en": "indictment",
+   "ph": "/ɪnˈdaɪtmənt/",
+   "zh": "n. 起诉书；控告；谴责",
+   "row": 144
+  },
+  {
+   "rank": 286,
+   "en": "laborious",
+   "ph": "/ləˈbɔːriəs/",
+   "zh": "adj. 费力的；艰苦的；勤勉的",
+   "row": 144
+  },
+  {
+   "rank": 287,
+   "en": "jargon",
+   "ph": "/ˈdʒɑːɡən/",
+   "zh": "n. 行话，术语；黑话",
+   "row": 145
+  },
+  {
+   "rank": 288,
+   "en": "rubbish",
+   "ph": "/ˈrʌbɪʃ/",
+   "zh": "n. 垃圾；废话 adj. 劣质的",
+   "row": 145
+  },
+  {
+   "rank": 289,
+   "en": "grab",
+   "ph": "/ɡræb/",
+   "zh": "v. 抓住；攫取 n. 抓取",
+   "row": 146
+  },
+  {
+   "rank": 290,
+   "en": "intelligible",
+   "ph": "/ɪnˈtelɪdʒəbl/",
+   "zh": "adj. 易懂的，清晰的",
+   "row": 146
+  },
+  {
+   "rank": 291,
+   "en": "constitute",
+   "ph": "/ˈkɒnstɪtjuːt/",
+   "zh": "vt. 构成；组建",
+   "row": 147
+  },
+  {
+   "rank": 292,
+   "en": "junction",
+   "ph": "/ˈdʒʌŋkʃn/",
+   "zh": "n. 交汇处，接合点",
+   "row": 147
+  },
+  {
+   "rank": 293,
+   "en": "snail",
+   "ph": "/sneɪl/",
+   "zh": "n. 蜗牛",
+   "row": 148
+  },
+  {
+   "rank": 294,
+   "en": "drought",
+   "ph": "/draʊt/",
+   "zh": "n. 干旱，旱灾",
+   "row": 148
+  },
+  {
+   "rank": 295,
+   "en": "interpret",
+   "ph": "/ɪnˈtɜːprɪt/",
+   "zh": "v. 解释；口译",
+   "row": 149
+  },
+  {
+   "rank": 296,
+   "en": "injection",
+   "ph": "/ɪnˈdʒekʃn/",
+   "zh": "n. 注射；投入",
+   "row": 149
+  },
+  {
+   "rank": 297,
+   "en": "knob",
+   "ph": "/nɒb/",
+   "zh": "n. 旋钮；把手",
+   "row": 150
+  },
+  {
+   "rank": 298,
+   "en": "perspective",
+   "ph": "/pəˈspektɪv/",
+   "zh": "n. 视角；远景；观点",
+   "row": 150
+  },
+  {
+   "rank": 299,
+   "en": "loyalty",
+   "ph": "/ˈlɔɪəlti/",
+   "zh": "n. 忠诚，忠心",
+   "row": 151
+  },
+  {
+   "rank": 300,
+   "en": "interact",
+   "ph": "/ˌɪntərˈækt/",
+   "zh": "vi. 相互作用；交流互动",
+   "row": 151
+  },
+  {
+   "rank": 301,
+   "en": "expend",
+   "ph": "/ɪkˈspend/",
+   "zh": "vt. 花费，消耗",
+   "row": 152
+  },
+  {
+   "rank": 302,
+   "en": "hypocritical",
+   "ph": "/ˌhɪpəˈkrɪtɪkl/",
+   "zh": "adj. 虚伪的",
+   "row": 152
+  },
+  {
+   "rank": 303,
+   "en": "lash",
+   "ph": "/læʃ/",
+   "zh": "v. 猛击；斥责 n. 睫毛；鞭打",
+   "row": 153
+  },
+  {
+   "rank": 304,
+   "en": "invert",
+   "ph": "/ɪnˈvɜːt/",
+   "zh": "vt. 使颠倒，倒置",
+   "row": 153
+  },
+  {
+   "rank": 305,
+   "en": "trial",
+   "ph": "/ˈtraɪəl/",
+   "zh": "n. 审判；试验 adj. 试验性的",
+   "row": 154
+  },
+  {
+   "rank": 306,
+   "en": "breach",
+   "ph": "/briːtʃ/",
+   "zh": "n. 违反；缺口 vt. 违背，攻破",
+   "row": 154
+  },
+  {
+   "rank": 307,
+   "en": "lenient",
+   "ph": "/ˈliːniənt/",
+   "zh": "adj. 宽大的，仁慈的",
+   "row": 155
+  },
+  {
+   "rank": 308,
+   "en": "pharmacy",
+   "ph": "/ˈfɑːməsi/",
+   "zh": "n. 药房；制药学",
+   "row": 155
+  },
+  {
+   "rank": 309,
+   "en": "inversion",
+   "ph": "/ɪnˈvɜːʃn/",
+   "zh": "n. 倒置，颠倒",
+   "row": 156
+  },
+  {
+   "rank": 310,
+   "en": "rust",
+   "ph": "/rʌst/",
+   "zh": "n. 锈 v. 生锈",
+   "row": 156
+  },
+  {
+   "rank": 311,
+   "en": "airborne",
+   "ph": "/ˈeəbɔːn/",
+   "zh": "adj. 空中传播的；空运的",
+   "row": 157
+  },
+  {
+   "rank": 312,
+   "en": "jockey",
+   "ph": "/ˈdʒɒki/",
+   "zh": "n. 骑师 v. 谋取（利益）",
+   "row": 157
+  },
+  {
+   "rank": 313,
+   "en": "lavish",
+   "ph": "/ˈlævɪʃ/",
+   "zh": "adj. 奢华的 vt. 慷慨给予",
+   "row": 158
+  },
+  {
+   "rank": 314,
+   "en": "abundance",
+   "ph": "/əˈbʌndəns/",
+   "zh": "n. 大量，充裕",
+   "row": 158
+  },
+  {
+   "rank": 315,
+   "en": "latitude",
+   "ph": "/ˈlætɪtjuːd/",
+   "zh": "n. 纬度；自由度",
+   "row": 159
+  },
+  {
+   "rank": 316,
+   "en": "haze",
+   "ph": "/heɪz/",
+   "zh": "n. 薄雾；迷糊 v. 变朦胧",
+   "row": 159
+  },
+  {
+   "rank": 317,
+   "en": "lime",
+   "ph": "/laɪm/",
+   "zh": "n. 石灰；青柠",
+   "row": 160
+  },
+  {
+   "rank": 318,
+   "en": "fertile",
+   "ph": "/ˈfɜːtaɪl/",
+   "zh": "adj. 肥沃的；多产的",
+   "row": 160
+  },
+  {
+   "rank": 319,
+   "en": "leniency",
+   "ph": "/ˈliːniənsi/",
+   "zh": "n. 宽大，仁慈",
+   "row": 161
+  },
+  {
+   "rank": 320,
+   "en": "marathon",
+   "ph": "/ˈmærəθɒn/",
+   "zh": "n. 马拉松；持久战",
+   "row": 161
+  },
+  {
+   "rank": 321,
+   "en": "limp",
+   "ph": "/lɪmp/",
+   "zh": "adj. 无力的；柔软的 vi. 跛行",
+   "row": 162
+  },
+  {
+   "rank": 322,
+   "en": "plight",
+   "ph": "/plaɪt/",
+   "zh": "n. 困境，苦境",
+   "row": 162
+  },
+  {
+   "rank": 323,
+   "en": "propagation",
+   "ph": "/ˌprɒpəˈɡeɪʃn/",
+   "zh": "n. 传播；繁殖",
+   "row": 163
+  },
+  {
+   "rank": 324,
+   "en": "dignity",
+   "ph": "/ˈdɪɡnəti/",
+   "zh": "n. 尊严；庄重",
+   "row": 163
+  },
+  {
+   "rank": 325,
+   "en": "longitude",
+   "ph": "/ˈlɒŋɡɪtjuːd/",
+   "zh": "n. 经度",
+   "row": 164
+  },
+  {
+   "rank": 326,
+   "en": "extinct",
+   "ph": "/ɪkˈstɪŋkt/",
+   "zh": "adj. 灭绝的；消亡的",
+   "row": 164
+  },
+  {
+   "rank": 327,
+   "en": "justify",
+   "ph": "/ˈdʒʌstɪfaɪ/",
+   "zh": "vt. 证明… 合理；为… 辩护",
+   "row": 165
+  },
+  {
+   "rank": 328,
+   "en": "brink",
+   "ph": "/brɪŋk/",
+   "zh": "n. 边缘，临界点",
+   "row": 165
+  },
+  {
+   "rank": 329,
+   "en": "liner",
+   "ph": "/ˈlaɪnə(r)/",
+   "zh": "n. 大客轮；衬垫",
+   "row": 166
+  },
+  {
+   "rank": 330,
+   "en": "artificial",
+   "ph": "/ˌɑːtɪˈfɪʃl/",
+   "zh": "adj. 人造的；虚假的",
+   "row": 166
+  },
+  {
+   "rank": 331,
+   "en": "reveal",
+   "ph": "/rɪˈviːl/",
+   "zh": "vt. 揭示，显露 n. 启示",
+   "row": 167
+  },
+  {
+   "rank": 332,
+   "en": "linen",
+   "ph": "/ˈlɪnɪn/",
+   "zh": "n. 亚麻布；亚麻制品",
+   "row": 167
+  },
+  {
+   "rank": 333,
+   "en": "mediate",
+   "ph": "/ˈmiːdieɪt/",
+   "zh": "v. 调解；斡旋 adj. 间接的",
+   "row": 168
+  },
+  {
+   "rank": 334,
+   "en": "insulate",
+   "ph": "/ˈɪnsjuleɪt/",
+   "zh": "vt. 使绝缘；隔离",
+   "row": 168
+  },
+  {
+   "rank": 335,
+   "en": "degradation",
+   "ph": "/ˌdeɡrəˈdeɪʃn/",
+   "zh": "n. 退化；恶化；堕落",
+   "row": 169
+  },
+  {
+   "rank": 336,
+   "en": "lieutenant",
+   "ph": "/lefˈtenənt/",
+   "zh": "n. 中尉；副职官员",
+   "row": 169
+  },
+  {
+   "rank": 337,
+   "en": "mindset",
+   "ph": "/ˈmaɪndset/",
+   "zh": "n. 思维模式，心态",
+   "row": 170
+  },
+  {
+   "rank": 338,
+   "en": "viable",
+   "ph": "/ˈvaɪəbl/",
+   "zh": "adj. 可行的；能存活的",
+   "row": 170
+  },
+  {
+   "rank": 339,
+   "en": "immense",
+   "ph": "/ɪˈmens/",
+   "zh": "adj. 巨大的，广大的",
+   "row": 171
+  },
+  {
+   "rank": 340,
+   "en": "bacon",
+   "ph": "/ˈbeɪkən/",
+   "zh": "n. 培根，熏猪肉",
+   "row": 171
+  },
+  {
+   "rank": 341,
+   "en": "preferential",
+   "ph": "/ˌprefəˈrenʃl/",
+   "zh": "adj. 优先的，优待的",
+   "row": 172
+  },
+  {
+   "rank": 342,
+   "en": "sincere",
+   "ph": "/sɪnˈsɪə(r)/",
+   "zh": "adj. 真诚的，诚挚的",
+   "row": 172
+  },
+  {
+   "rank": 343,
+   "en": "trek",
+   "ph": "/trek/",
+   "zh": "n./vi. 长途艰难跋涉",
+   "row": 173
+  },
+  {
+   "rank": 344,
+   "en": "exempt",
+   "ph": "/ɪɡˈzempt/",
+   "zh": "adj. 被免除的 vt. 豁免",
+   "row": 173
+  },
+  {
+   "rank": 345,
+   "en": "linguistics",
+   "ph": "/lɪŋˈɡwɪstɪks/",
+   "zh": "n. 语言学",
+   "row": 174
+  },
+  {
+   "rank": 346,
+   "en": "certify",
+   "ph": "/ˈsɜːtɪfaɪ/",
+   "zh": "vt. 证明，出具证书",
+   "row": 174
+  },
+  {
+   "rank": 347,
+   "en": "lotion",
+   "ph": "/ˈləʊʃn/",
+   "zh": "n. 护肤液，洗剂",
+   "row": 175
+  },
+  {
+   "rank": 348,
+   "en": "extreme",
+   "ph": "/ɪkˈstriːm/",
+   "zh": "adj. 极端的 n. 极端",
+   "row": 175
+  },
+  {
+   "rank": 349,
+   "en": "renewable",
+   "ph": "/rɪˈnjuːəbl/",
+   "zh": "adj. 可再生的；可更新的",
+   "row": 176
+  },
+  {
+   "rank": 350,
+   "en": "inquiry",
+   "ph": "/ˈɪŋkwəri/",
+   "zh": "n. 询问；调查",
+   "row": 176
+  },
+  {
+   "rank": 351,
+   "en": "aftermath",
+   "ph": "/ˈɑːftəmæθ/",
+   "zh": "n. 后果，余波",
+   "row": 177
+  },
+  {
+   "rank": 352,
+   "en": "locomotive",
+   "ph": "/ˌləʊkəˈməʊtɪv/",
+   "zh": "n. 机车 adj. 移动的",
+   "row": 177
+  },
+  {
+   "rank": 353,
+   "en": "trail",
+   "ph": "/treɪl/",
+   "zh": "n. 小径；痕迹 v. 拖；追踪",
+   "row": 178
+  },
+  {
+   "rank": 354,
+   "en": "trauma",
+   "ph": "/ˈtrɔːmə/",
+   "zh": "n. 创伤，精神伤害",
+   "row": 178
+  },
+  {
+   "rank": 355,
+   "en": "lyric",
+   "ph": "/ˈlɪrɪk/",
+   "zh": "adj. 抒情的 n. 歌词",
+   "row": 179
+  },
+  {
+   "rank": 356,
+   "en": "magnitude",
+   "ph": "/ˈmæɡnɪtjuːd/",
+   "zh": "n. 巨大；重要性；量级",
+   "row": 179
+  },
+  {
+   "rank": 357,
+   "en": "interaction",
+   "ph": "/ˌɪntərˈækʃn/",
+   "zh": "n. 相互作用，交流",
+   "row": 180
+  },
+  {
+   "rank": 358,
+   "en": "fetch",
+   "ph": "/fetʃ/",
+   "zh": "vt. 取来；售得（价格）",
+   "row": 180
+  },
+  {
+   "rank": 359,
+   "en": "evacuation",
+   "ph": "/ɪˌvækjuˈeɪʃn/",
+   "zh": "n. 疏散，撤离",
+   "row": 181
+  },
+  {
+   "rank": 360,
+   "en": "arrogant",
+   "ph": "/ˈærəɡənt/",
+   "zh": "adj. 傲慢自大的",
+   "row": 181
+  },
+  {
+   "rank": 361,
+   "en": "lipstick",
+   "ph": "/ˈlɪpstɪk/",
+   "zh": "n. 口红，唇膏",
+   "row": 182
+  },
+  {
+   "rank": 362,
+   "en": "adequately",
+   "ph": "/ˈædɪkwətli/",
+   "zh": "adv. 充分地，足够地",
+   "row": 182
+  },
+  {
+   "rank": 363,
+   "en": "linguistic",
+   "ph": "/lɪŋˈɡwɪstɪk/",
+   "zh": "adj. 语言的，语言学的",
+   "row": 183
+  },
+  {
+   "rank": 364,
+   "en": "critic",
+   "ph": "/ˈkrɪtɪk/",
+   "zh": "n. 批评家，评论家",
+   "row": 183
+  },
+  {
+   "rank": 365,
+   "en": "thrive",
+   "ph": "/θraɪv/",
+   "zh": "vi. 繁荣，蓬勃发展",
+   "row": 184
+  },
+  {
+   "rank": 366,
+   "en": "majesty",
+   "ph": "/ˈmædʒəsti/",
+   "zh": "n. 威严；陛下",
+   "row": 184
+  },
+  {
+   "rank": 367,
+   "en": "metabolism",
+   "ph": "/məˈtæbəlɪzəm/",
+   "zh": "n. 新陈代谢",
+   "row": 185
+  },
+  {
+   "rank": 368,
+   "en": "salvage",
+   "ph": "/ˈsælvɪdʒ/",
+   "zh": "vt. 抢救；挽回 n. 救助",
+   "row": 185
+  },
+  {
+   "rank": 369,
+   "en": "designate",
+   "ph": "/ˈdezɪɡneɪt/",
+   "zh": "vt. 指定；命名 adj. 候任的",
+   "row": 186
+  },
+  {
+   "rank": 370,
+   "en": "bureau",
+   "ph": "/ˈbjʊərəʊ/",
+   "zh": "n. 局，办事处",
+   "row": 186
+  },
+  {
+   "rank": 371,
+   "en": "livestock",
+   "ph": "/ˈlaɪvstɒk/",
+   "zh": "n. 牲畜，家畜",
+   "row": 187
+  },
+  {
+   "rank": 372,
+   "en": "cultivate",
+   "ph": "/ˈkʌltɪveɪt/",
+   "zh": "vt. 培养；耕作",
+   "row": 187
+  },
+  {
+   "rank": 373,
+   "en": "wander",
+   "ph": "/ˈwɒndə(r)/",
+   "zh": "vi. 闲逛；走神；偏离",
+   "row": 188
+  },
+  {
+   "rank": 374,
+   "en": "rhythm",
+   "ph": "/ˈrɪðəm/",
+   "zh": "n. 节奏，韵律",
+   "row": 188
+  },
+  {
+   "rank": 375,
+   "en": "satire",
+   "ph": "/ˈsætaɪə(r)/",
+   "zh": "n. 讽刺，讽刺文学",
+   "row": 189
+  },
+  {
+   "rank": 376,
+   "en": "mar",
+   "ph": "/mɑː(r)/",
+   "zh": "vt. 破坏，损毁",
+   "row": 189
+  },
+  {
+   "rank": 377,
+   "en": "aspect",
+   "ph": "/ˈæspekt/",
+   "zh": "n. 方面；外观",
+   "row": 190
+  },
+  {
+   "rank": 378,
+   "en": "impetus",
+   "ph": "/ˈɪmpɪtəs/",
+   "zh": "n. 动力，推动力",
+   "row": 190
+  },
+  {
+   "rank": 379,
+   "en": "intrigue",
+   "ph": "/ɪnˈtriːɡ/",
+   "zh": "vi. 引起好奇 n. 阴谋",
+   "row": 191
+  },
+  {
+   "rank": 380,
+   "en": "digestion",
+   "ph": "/daɪˈdʒestʃən/",
+   "zh": "n. 消化；领悟",
+   "row": 191
+  },
+  {
+   "rank": 381,
+   "en": "respectively",
+   "ph": "/rɪˈspektɪvli/",
+   "zh": "adv. 分别地，各自地",
+   "row": 192
+  },
+  {
+   "rank": 382,
+   "en": "malice",
+   "ph": "/ˈmælɪs/",
+   "zh": "n. 恶意，怨恨",
+   "row": 192
+  },
+  {
+   "rank": 383,
+   "en": "lofty",
+   "ph": "/ˈlɒfti/",
+   "zh": "adj. 崇高的；高耸的；高傲的",
+   "row": 193
+  },
+  {
+   "rank": 384,
+   "en": "marble",
+   "ph": "/ˈmɑːbl/",
+   "zh": "n. 大理石；弹珠",
+   "row": 193
+  },
+  {
+   "rank": 385,
+   "en": "waterproof",
+   "ph": "/ˈwɔːtəpruːf/",
+   "zh": "adj. 防水的 n. 防水材料",
+   "row": 194
+  },
+  {
+   "rank": 386,
+   "en": "ascribe",
+   "ph": "/əˈskraɪb/",
+   "zh": "vt. 把… 归因于",
+   "row": 194
+  },
+  {
+   "rank": 387,
+   "en": "malignant",
+   "ph": "/məˈlɪɡnənt/",
+   "zh": "adj. 恶性的；有害的",
+   "row": 195
+  },
+  {
+   "rank": 388,
+   "en": "random",
+   "ph": "/ˈrændəm/",
+   "zh": "adj. 随机的，随意的",
+   "row": 195
+  },
+  {
+   "rank": 389,
+   "en": "cholesterol",
+   "ph": "/kəˈlestərɒl/",
+   "zh": "n. 胆固醇",
+   "row": 196
+  },
+  {
+   "rank": 390,
+   "en": "advisable",
+   "ph": "/ədˈvaɪzəbl/",
+   "zh": "adj. 明智的，可取的",
+   "row": 196
+  },
+  {
+   "rank": 391,
+   "en": "lyrical",
+   "ph": "/ˈlɪrɪkl/",
+   "zh": "adj. 抒情的；诗意的",
+   "row": 197
+  },
+  {
+   "rank": 392,
+   "en": "loot",
+   "ph": "/luːt/",
+   "zh": "n. 赃物 v. 掠夺",
+   "row": 197
+  },
+  {
+   "rank": 393,
+   "en": "behave",
+   "ph": "/bɪˈheɪv/",
+   "zh": "vi. 表现；举止得体",
+   "row": 198
+  },
+  {
+   "rank": 394,
+   "en": "predator",
+   "ph": "/ˈpredətə(r)/",
+   "zh": "n. 捕食者；掠夺者",
+   "row": 198
+  },
+  {
+   "rank": 395,
+   "en": "loom",
+   "ph": "/luːm/",
+   "zh": "vi. 隐约显现；逼近 n. 织布机",
+   "row": 199
+  },
+  {
+   "rank": 396,
+   "en": "wing",
+   "ph": "/wɪŋ/",
+   "zh": "n. 翅膀；派系 v. 飞",
+   "row": 199
+  },
+  {
+   "rank": 397,
+   "en": "lucrative",
+   "ph": "/ˈluːkrətɪv/",
+   "zh": "adj. 获利丰厚的，赚钱的",
+   "row": 200
+  },
+  {
+   "rank": 398,
+   "en": "outrageous",
+   "ph": "/aʊtˈreɪdʒəs/",
+   "zh": "adj. 蛮横的；骇人听闻的",
+   "row": 200
+  },
+  {
+   "rank": 399,
+   "en": "massacre",
+   "ph": "/ˈmæsəkə(r)/",
+   "zh": "n./vt. 大屠杀",
+   "row": 201
+  },
+  {
+   "rank": 400,
+   "en": "monetary",
+   "ph": "/ˈmʌnɪtri/",
+   "zh": "adj. 货币的，金融的",
+   "row": 201
+  },
+  {
+   "rank": 401,
+   "en": "martyr",
+   "ph": "/ˈmɑːtə(r)/",
+   "zh": "n. 烈士；殉道者 vt. 迫害",
+   "row": 202
+  },
+  {
+   "rank": 402,
+   "en": "aviation",
+   "ph": "/ˌeɪviˈeɪʃn/",
+   "zh": "n. 航空，航空业",
+   "row": 202
+  },
+  {
+   "rank": 403,
+   "en": "scheme",
+   "ph": "/skiːm/",
+   "zh": "n. 方案；阴谋 v. 策划",
+   "row": 203
+  },
+  {
+   "rank": 404,
+   "en": "detached",
+   "ph": "/dɪˈtætʃt/",
+   "zh": "adj. 超然的；分离的",
+   "row": 203
+  },
+  {
+   "rank": 405,
+   "en": "strip",
+   "ph": "/strɪp/",
+   "zh": "v. 剥去；除去 n. 条，带",
+   "row": 204
+  },
+  {
+   "rank": 406,
+   "en": "medication",
+   "ph": "/ˌmedɪˈkeɪʃn/",
+   "zh": "n. 药物治疗；药物",
+   "row": 204
+  },
+  {
+   "rank": 407,
+   "en": "lodging",
+   "ph": "/ˈlɒdʒɪŋ/",
+   "zh": "n. 寄宿，住所",
+   "row": 205
+  },
+  {
+   "rank": 408,
+   "en": "repress",
+   "ph": "/rɪˈpres/",
+   "zh": "vt. 压制，抑制",
+   "row": 205
+  },
+  {
+   "rank": 409,
+   "en": "soothe",
+   "ph": "/suːð/",
+   "zh": "v. 抚慰；缓和；减轻",
+   "row": 206
+  },
+  {
+   "rank": 410,
+   "en": "majestic",
+   "ph": "/məˈdʒestɪk/",
+   "zh": "adj. 宏伟的；庄严的",
+   "row": 206
+  },
+  {
+   "rank": 411,
+   "en": "detrimental",
+   "ph": "/ˌdetrɪˈmentl/",
+   "zh": "adj. 有害的",
+   "row": 207
+  },
+  {
+   "rank": 412,
+   "en": "merger",
+   "ph": "/ˈmɜːdʒə(r)/",
+   "zh": "n. 合并；并购",
+   "row": 207
+  },
+  {
+   "rank": 413,
+   "en": "ego",
+   "ph": "/ˈiːɡəʊ/",
+   "zh": "n. 自我；自负",
+   "row": 208
+  },
+  {
+   "rank": 414,
+   "en": "maternity",
+   "ph": "/məˈtɜːnəti/",
+   "zh": "n. 母性；产假 adj. 孕妇的",
+   "row": 208
+  },
+  {
+   "rank": 415,
+   "en": "adore",
+   "ph": "/əˈdɔː(r)/",
+   "zh": "v. 热爱；爱慕；崇拜",
+   "row": 209
+  },
+  {
+   "rank": 416,
+   "en": "legitimate",
+   "ph": "/lɪˈdʒɪtɪmət/",
+   "zh": "adj. 合法的；合理的 v. 使合法化",
+   "row": 209
+  },
+  {
+   "rank": 417,
+   "en": "masculine",
+   "ph": "/ˈmæskjəlɪn/",
+   "zh": "adj. 男性的；阳刚的",
+   "row": 210
+  },
+  {
+   "rank": 418,
+   "en": "reception",
+   "ph": "/rɪˈsepʃn/",
+   "zh": "n. 接待；招待会；接收",
+   "row": 210
+  },
+  {
+   "rank": 419,
+   "en": "complacent",
+   "ph": "/kəmˈpleɪsnt/",
+   "zh": "adj. 自满的；洋洋得意的",
+   "row": 211
+  },
+  {
+   "rank": 420,
+   "en": "capsule",
+   "ph": "/ˈkæpsjuːl/",
+   "zh": "n. 胶囊；航天舱",
+   "row": 211
+  },
+  {
+   "rank": 421,
+   "en": "limelight",
+   "ph": "/ˈlaɪmlaɪt/",
+   "zh": "n. 公众关注的焦点",
+   "row": 212
+  },
+  {
+   "rank": 422,
+   "en": "prosperity",
+   "ph": "/prɒˈsperəti/",
+   "zh": "n. 繁荣；兴旺",
+   "row": 212
+  },
+  {
+   "rank": 423,
+   "en": "luminous",
+   "ph": "/ˈluːmɪnəs/",
+   "zh": "adj. 发光的；明亮的",
+   "row": 213
+  },
+  {
+   "rank": 424,
+   "en": "manipulate",
+   "ph": "/məˈnɪpjuleɪt/",
+   "zh": "v. 操纵；操控；处理",
+   "row": 213
+  },
+  {
+   "rank": 425,
+   "en": "cozy",
+   "ph": "/ˈkəʊzi/",
+   "zh": "adj. 舒适的；惬意的",
+   "row": 214
+  },
+  {
+   "rank": 426,
+   "en": "alien",
+   "ph": "/ˈeɪliən/",
+   "zh": "adj. 陌生的；外星的 n. 外星人；外国人",
+   "row": 214
+  },
+  {
+   "rank": 427,
+   "en": "intervene",
+   "ph": "/ˌɪntəˈviːn/",
+   "zh": "v. 干预；介入；调停",
+   "row": 215
+  },
+  {
+   "rank": 428,
+   "en": "arc",
+   "ph": "/ɑːk/",
+   "zh": "n. 弧；弧形（物）；电弧｜v. 形成弧线",
+   "row": 215
+  },
+  {
+   "rank": 429,
+   "en": "intermittent",
+   "ph": "/ˌɪntəˈmɪtənt/",
+   "zh": "adj. 间歇的，断断续续的",
+   "row": 216
+  },
+  {
+   "rank": 430,
+   "en": "mingle",
+   "ph": "/ˈmɪŋɡl/",
+   "zh": "v.（使）混合；交往，应酬",
+   "row": 216
+  },
+  {
+   "rank": 431,
+   "en": "dryer",
+   "ph": "/ˈdraɪə(r)/",
+   "zh": "n. 烘干机；干燥剂（=drier）",
+   "row": 217
+  },
+  {
+   "rank": 432,
+   "en": "malpractice",
+   "ph": "/ˌmælˈpræktɪs/",
+   "zh": "n. 玩忽职守；（医生）医疗过失；不法行为",
+   "row": 217
+  },
+  {
+   "rank": 433,
+   "en": "ponder",
+   "ph": "/ˈpɒndə(r)/",
+   "zh": "v. 仔细考虑，沉思",
+   "row": 218
+  },
+  {
+   "rank": 434,
+   "en": "metaphor",
+   "ph": "/ˈmetəfə(r)/",
+   "zh": "n. 隐喻，暗喻",
+   "row": 218
+  },
+  {
+   "rank": 435,
+   "en": "empirical",
+   "ph": "/ɪmˈpɪrɪkl/",
+   "zh": "adj. 经验主义的；以实验为依据的",
+   "row": 219
+  },
+  {
+   "rank": 436,
+   "en": "mint",
+   "ph": "/mɪnt/",
+   "zh": "n. 薄荷；薄荷糖；铸币厂；巨款｜v. 铸造（硬币）；创造（新词）",
+   "row": 219
+  },
+  {
+   "rank": 437,
+   "en": "interrogation",
+   "ph": "/ɪnˌterəˈɡeɪʃn/",
+   "zh": "n. 审问；讯问；质询",
+   "row": 220
+  },
+  {
+   "rank": 438,
+   "en": "motion",
+   "ph": "/ˈməʊʃn/",
+   "zh": "n. 运动；动作；提议｜v. 打手势示意",
+   "row": 220
+  },
+  {
+   "rank": 439,
+   "en": "smuggler",
+   "ph": "/ˈsmʌɡlə(r)/",
+   "zh": "n. 走私者；走私犯",
+   "row": 221
+  },
+  {
+   "rank": 440,
+   "en": "ultra",
+   "ph": "/ˈʌltrə/",
+   "zh": "adj. 极端的；超… 的｜n. 极端分子",
+   "row": 221
+  },
+  {
+   "rank": 441,
+   "en": "rein",
+   "ph": "/reɪn/",
+   "zh": "n. 缰绳；控制｜v. 控制，约束",
+   "row": 222
+  },
+  {
+   "rank": 442,
+   "en": "maternal",
+   "ph": "/məˈtɜːnl/",
+   "zh": "adj. 母亲的；母系的；母方的",
+   "row": 222
+  },
+  {
+   "rank": 443,
+   "en": "medieval",
+   "ph": "/ˌmediˈiːvl/",
+   "zh": "adj. 中世纪的；中古时代的",
+   "row": 223
+  },
+  {
+   "rank": 444,
+   "en": "coast",
+   "ph": "/kəʊst/",
+   "zh": "n. 海岸，海滨｜v. 沿海航行；（不用动力）滑行",
+   "row": 223
+  },
+  {
+   "rank": 445,
+   "en": "susceptible",
+   "ph": "/səˈseptəbl/",
+   "zh": "adj. 易受影响的；易患病的；敏感的",
+   "row": 224
+  },
+  {
+   "rank": 446,
+   "en": "meadow",
+   "ph": "/ˈmedəʊ/",
+   "zh": "n. 草地，牧场（尤指河边、湿草地）",
+   "row": 224
+  },
+  {
+   "rank": 447,
+   "en": "predominance",
+   "ph": "/prɪˈdɒmɪnəns/",
+   "zh": "n. 优势；主导地位；支配",
+   "row": 225
+  },
+  {
+   "rank": 448,
+   "en": "malicious",
+   "ph": "/məˈlɪʃəs/",
+   "zh": "adj. 恶意的；蓄意害人的",
+   "row": 225
+  },
+  {
+   "rank": 449,
+   "en": "jealousy",
+   "ph": "/ˈdʒeləsi/",
+   "zh": "n. 嫉妒；猜忌",
+   "row": 226
+  },
+  {
+   "rank": 450,
+   "en": "conquer",
+   "ph": "/ˈkɒŋkə(r)/",
+   "zh": "v. 征服；攻克；战胜（困难）",
+   "row": 226
+  },
+  {
+   "rank": 451,
+   "en": "seemingly",
+   "ph": "/ˈsiːmɪŋli/",
+   "zh": "adv. 表面上；似乎，看样子",
+   "row": 227
+  },
+  {
+   "rank": 452,
+   "en": "abuse",
+   "ph": "/əˈbjuːz/v./əˈbjuːs/n.",
+   "zh": "v./n. 滥用；虐待；辱骂",
+   "row": 227
+  },
+  {
+   "rank": 453,
+   "en": "jurisdiction",
+   "ph": "/ˌdʒʊərɪsˈdɪkʃn/",
+   "zh": "n. 司法权；管辖权；管辖范围",
+   "row": 228
+  },
+  {
+   "rank": 454,
+   "en": "irritable",
+   "ph": "/ˈɪrɪtəbl/",
+   "zh": "adj. 易怒的；暴躁的；过敏刺激的",
+   "row": 228
+  },
+  {
+   "rank": 455,
+   "en": "monotony",
+   "ph": "/məˈnɒtəni/",
+   "zh": "n. 单调，乏味",
+   "row": 229
+  },
+  {
+   "rank": 456,
+   "en": "renowned",
+   "ph": "/rɪˈnaʊnd/",
+   "zh": "adj. 著名的，闻名的",
+   "row": 229
+  },
+  {
+   "rank": 457,
+   "en": "masculinity",
+   "ph": "/ˌmæskjuˈlɪnəti/",
+   "zh": "n. 男子气概；男性特征",
+   "row": 230
+  },
+  {
+   "rank": 458,
+   "en": "arithmetic",
+   "ph": "/əˈrɪθmətɪk/",
+   "zh": "n. 算术；计算 adj. 算术的",
+   "row": 230
+  },
+  {
+   "rank": 459,
+   "en": "bust",
+   "ph": "/bʌst/",
+   "zh": "n. 半身像；胸部 v. 打破；爆裂 adj. 破产的",
+   "row": 231
+  },
+  {
+   "rank": 460,
+   "en": "innovate",
+   "ph": "/ˈɪnəveɪt/",
+   "zh": "v. 创新，革新",
+   "row": 231
+  },
+  {
+   "rank": 461,
+   "en": "metaphorical",
+   "ph": "/ˌmetəˈfɒrɪkl/",
+   "zh": "adj. 隐喻的，比喻的",
+   "row": 232
+  },
+  {
+   "rank": 462,
+   "en": "chunk",
+   "ph": "/tʃʌŋk/",
+   "zh": "n. 厚块；相当大的一部分",
+   "row": 232
+  },
+  {
+   "rank": 463,
+   "en": "array",
+   "ph": "/əˈreɪ/",
+   "zh": "n. 一系列；数组；阵列 v. 布置，排列",
+   "row": 233
+  },
+  {
+   "rank": 464,
+   "en": "irrespective",
+   "ph": "/ˌɪrɪˈspektɪv/",
+   "zh": "adj. 不考虑的，不顾的",
+   "row": 233
+  },
+  {
+   "rank": 465,
+   "en": "passage",
+   "ph": "/ˈpæsɪdʒ/",
+   "zh": "n. 通道；段落；旅程",
+   "row": 234
+  },
+  {
+   "rank": 466,
+   "en": "fragility",
+   "ph": "/frəˈdʒɪləti/",
+   "zh": "n. 脆弱；易碎性",
+   "row": 234
+  },
+  {
+   "rank": 467,
+   "en": "corridor",
+   "ph": "/ˈkɒrɪdɔː(r)/",
+   "zh": "n. 走廊；通道",
+   "row": 235
+  },
+  {
+   "rank": 468,
+   "en": "inventory",
+   "ph": "/ˈɪnvəntri/",
+   "zh": "n. 存货；清单 v. 盘点",
+   "row": 235
+  },
+  {
+   "rank": 469,
+   "en": "manuscript",
+   "ph": "/ˈmænjuskrɪpt/",
+   "zh": "n. 手稿，原稿",
+   "row": 236
+  },
+  {
+   "rank": 470,
+   "en": "comparable",
+   "ph": "/ˈkɒmpərəbl/",
+   "zh": "adj. 可比较的；类似的",
+   "row": 236
+  },
+  {
+   "rank": 471,
+   "en": "destiny",
+   "ph": "/ˈdestəni/",
+   "zh": "n. 命运；天命",
+   "row": 237
+  },
+  {
+   "rank": 472,
+   "en": "mortal",
+   "ph": "/ˈmɔːtl/",
+   "zh": "adj. 终有一死的；致命的 n. 凡人",
+   "row": 237
+  },
+  {
+   "rank": 473,
+   "en": "subscriber",
+   "ph": "/səbˈskraɪbə(r)/",
+   "zh": "n. 订阅者；用户",
+   "row": 238
+  },
+  {
+   "rank": 474,
+   "en": "manifestation",
+   "ph": "/ˌmænɪfeˈsteɪʃn/",
+   "zh": "n. 显示；表现；迹象",
+   "row": 238
+  },
+  {
+   "rank": 475,
+   "en": "eradicate",
+   "ph": "/ɪˈrædɪkeɪt/",
+   "zh": "vt. 根除，消灭",
+   "row": 239
+  },
+  {
+   "rank": 476,
+   "en": "friction",
+   "ph": "/ˈfrɪkʃn/",
+   "zh": "n. 摩擦；冲突，不和",
+   "row": 239
+  },
+  {
+   "rank": 477,
+   "en": "interrogate",
+   "ph": "/ɪnˈterəɡeɪt/",
+   "zh": "v. 审问；询问",
+   "row": 240
+  },
+  {
+   "rank": 478,
+   "en": "mediator",
+   "ph": "/ˈmiːdieɪtə(r)/",
+   "zh": "n. 调解人，仲裁者",
+   "row": 240
+  },
+  {
+   "rank": 479,
+   "en": "prospective",
+   "ph": "/prəˈspektɪv/",
+   "zh": "adj. 预期的；潜在的",
+   "row": 241
+  },
+  {
+   "rank": 480,
+   "en": "faculty",
+   "ph": "/ˈfæklti/",
+   "zh": "n. 院系；全体教员；能力",
+   "row": 241
+  },
+  {
+   "rank": 481,
+   "en": "rig",
+   "ph": "/rɪɡ/",
+   "zh": "v. 操纵；装配 n. 钻井平台；装备",
+   "row": 242
+  },
+  {
+   "rank": 482,
+   "en": "instance",
+   "ph": "/ˈɪnstəns/",
+   "zh": "n. 例子，实例 v. 举例",
+   "row": 242
+  },
+  {
+   "rank": 483,
+   "en": "consistent",
+   "ph": "/kənˈsɪstənt/",
+   "zh": "adj. 一致的；连贯的；始终如一的",
+   "row": 243
+  },
+  {
+   "rank": 484,
+   "en": "mock",
+   "ph": "/mɒk/",
+   "zh": "v. 嘲笑；模仿 adj. 模拟的；假的",
+   "row": 243
+  },
+  {
+   "rank": 485,
+   "en": "transform",
+   "ph": "/trænsˈfɔːm/",
+   "zh": "v. 使改观，改造；转换",
+   "row": 244
+  },
+  {
+   "rank": 486,
+   "en": "magistrate",
+   "ph": "/ˈmædʒɪstreɪt/",
+   "zh": "n. 治安法官；地方行政官",
+   "row": 244
+  },
+  {
+   "rank": 487,
+   "en": "reshuffle",
+   "ph": "/ˌriːˈʃʌfl/",
+   "zh": "v./n. 改组；重新安排",
+   "row": 245
+  },
+  {
+   "rank": 488,
+   "en": "alloy",
+   "ph": "/ˈælɔɪ/n.；/əˈlɔɪ/v.",
+   "zh": "n. 合金；v. 使降低；熔合",
+   "row": 245
+  },
+  {
+   "rank": 489,
+   "en": "mobilize",
+   "ph": "/ˈməʊbəlaɪz/",
+   "zh": "v. 动员；调动",
+   "row": 246
+  },
+  {
+   "rank": 490,
+   "en": "deployment",
+   "ph": "/dɪˈplɔɪmənt/",
+   "zh": "n. 部署，调配",
+   "row": 246
+  },
+  {
+   "rank": 491,
+   "en": "operational",
+   "ph": "/ˌɒpəˈreɪʃənl/",
+   "zh": "adj. 运转的；可使用的；操作上的",
+   "row": 247
+  },
+  {
+   "rank": 492,
+   "en": "besiege",
+   "ph": "/bɪˈsiːdʒ/",
+   "zh": "vt. 围困；包围；纠缠",
+   "row": 247
+  },
+  {
+   "rank": 493,
+   "en": "indicator",
+   "ph": "/ˈɪndɪkeɪtə(r)/",
+   "zh": "n. 指标；指示器；标志",
+   "row": 248
+  },
+  {
+   "rank": 494,
+   "en": "martyrdom",
+   "ph": "/ˈmɑːtədəm/",
+   "zh": "n. 殉难；殉道；受难",
+   "row": 248
+  },
+  {
+   "rank": 495,
+   "en": "disposition",
+   "ph": "/ˌdɪspəˈzɪʃn/",
+   "zh": "n. 性情；倾向；处置",
+   "row": 249
+  },
+  {
+   "rank": 496,
+   "en": "fracture",
+   "ph": "/ˈfræktʃə(r)/",
+   "zh": "n. 骨折；断裂 v.（使）断裂",
+   "row": 249
+  },
+  {
+   "rank": 497,
+   "en": "attain",
+   "ph": "/əˈteɪn/",
+   "zh": "v. 获得；达到；实现",
+   "row": 250
+  },
+  {
+   "rank": 498,
+   "en": "propeller",
+   "ph": "/prəˈpelə(r)/",
+   "zh": "n. 螺旋桨；推进器",
+   "row": 250
+  },
+  {
+   "rank": 499,
+   "en": "constrain",
+   "ph": "/kənˈstreɪn/",
+   "zh": "vt. 约束；限制；强迫",
+   "row": 251
+  },
+  {
+   "rank": 500,
+   "en": "elite",
+   "ph": "/eɪˈliːt/",
+   "zh": "n. 精英，杰出群体",
+   "row": 251
+  },
+  {
+   "rank": 501,
+   "en": "adaptation",
+   "ph": "/ˌædæpˈteɪʃn/",
+   "zh": "n. 适应；改编本",
+   "row": 252
+  },
+  {
+   "rank": 502,
+   "en": "systematic",
+   "ph": "/ˌsɪstəˈmætɪk/",
+   "zh": "adj. 系统的；有条理的",
+   "row": 252
+  },
+  {
+   "rank": 503,
+   "en": "midwife",
+   "ph": "/ˈmɪdwaɪf/",
+   "zh": "n. 助产士，接生婆",
+   "row": 253
+  },
+  {
+   "rank": 504,
+   "en": "oak",
+   "ph": "/əʊk/",
+   "zh": "n. 橡树；橡木 adj. 橡木制的",
+   "row": 253
+  },
+  {
+   "rank": 505,
+   "en": "entail",
+   "ph": "/ɪnˈteɪl/",
+   "zh": "vt. 使必要；牵涉；意味着",
+   "row": 254
+  },
+  {
+   "rank": 506,
+   "en": "morale",
+   "ph": "/məˈrɑːl/",
+   "zh": "n. 士气，精神面貌",
+   "row": 254
+  },
+  {
+   "rank": 507,
+   "en": "numb",
+   "ph": "/nʌm/",
+   "zh": "adj. 麻木的；迟钝的 vt. 使麻木",
+   "row": 255
+  },
+  {
+   "rank": 508,
+   "en": "multilateral",
+   "ph": "/ˌmʌltiˈlætərəl/",
+   "zh": "adj. 多边的；多国的",
+   "row": 255
+  },
+  {
+   "rank": 509,
+   "en": "naive",
+   "ph": "/naɪˈiːv/",
+   "zh": "adj. 天真的；幼稚的",
+   "row": 256
+  },
+  {
+   "rank": 510,
+   "en": "subscribe",
+   "ph": "/səbˈskraɪb/",
+   "zh": "vi. 订阅；同意；认购",
+   "row": 256
+  },
+  {
+   "rank": 511,
+   "en": "restless",
+   "ph": "/ˈrestləs/",
+   "zh": "adj. 焦躁不安的；无休无止的",
+   "row": 257
+  },
+  {
+   "rank": 512,
+   "en": "perseverance",
+   "ph": "/ˌpɜːsəˈvɪərəns/",
+   "zh": "n. 毅力，坚持不懈",
+   "row": 257
+  },
+  {
+   "rank": 513,
+   "en": "mansion",
+   "ph": "/ˈmænʃn/",
+   "zh": "n. 豪宅，大厦",
+   "row": 258
+  },
+  {
+   "rank": 514,
+   "en": "necessity",
+   "ph": "/nəˈsesəti/",
+   "zh": "n. 必需品；必要性",
+   "row": 258
+  },
+  {
+   "rank": 515,
+   "en": "indifference",
+   "ph": "/ɪnˈdɪfrəns/",
+   "zh": "n. 冷漠，不关心",
+   "row": 259
+  },
+  {
+   "rank": 516,
+   "en": "militant",
+   "ph": "/ˈmɪlɪtənt/",
+   "zh": "adj. 激进的，好战的 n. 激进分子",
+   "row": 259
+  },
+  {
+   "rank": 517,
+   "en": "rely",
+   "ph": "/rɪˈlaɪ/",
+   "zh": "vi. 依靠，依赖",
+   "row": 260
+  },
+  {
+   "rank": 518,
+   "en": "negligent",
+   "ph": "/ˈneɡlɪdʒənt/",
+   "zh": "adj. 疏忽的，粗心大意的",
+   "row": 260
+  },
+  {
+   "rank": 519,
+   "en": "flatter",
+   "ph": "/ˈflætə(r)/",
+   "zh": "vt. 奉承；使显得好看",
+   "row": 261
+  },
+  {
+   "rank": 520,
+   "en": "agony",
+   "ph": "/ˈæɡəni/",
+   "zh": "n. 剧痛，极度痛苦",
+   "row": 261
+  },
+  {
+   "rank": 521,
+   "en": "murmur",
+   "ph": "/ˈmɜːmə(r)/",
+   "zh": "v./n. 低语；低声抱怨",
+   "row": 262
+  },
+  {
+   "rank": 522,
+   "en": "suspension",
+   "ph": "/səˈspenʃn/",
+   "zh": "n. 暂停；悬浮；悬架",
+   "row": 262
+  },
+  {
+   "rank": 523,
+   "en": "ingredient",
+   "ph": "/ɪnˈɡriːdiənt/",
+   "zh": "n. 原料；要素，组成部分",
+   "row": 263
+  },
+  {
+   "rank": 524,
+   "en": "vice",
+   "ph": "/vaɪs/",
+   "zh": "n. 恶习；缺点；副的",
+   "row": 263
+  },
+  {
+   "rank": 525,
+   "en": "monopoly",
+   "ph": "/məˈnɒpəli/",
+   "zh": "n. 垄断；专卖",
+   "row": 264
+  },
+  {
+   "rank": 526,
+   "en": "radiate",
+   "ph": "/ˈreɪdieɪt/",
+   "zh": "v. 辐射；散发；流露",
+   "row": 264
+  },
+  {
+   "rank": 527,
+   "en": "medal",
+   "ph": "/ˈmedl/",
+   "zh": "n. 奖章，勋章",
+   "row": 265
+  },
+  {
+   "rank": 528,
+   "en": "presidential",
+   "ph": "/ˌprezɪˈdenʃl/",
+   "zh": "adj. 总统的；主席的",
+   "row": 265
+  },
+  {
+   "rank": 529,
+   "en": "mercury",
+   "ph": "/ˈmɜːkjəri/",
+   "zh": "n. 汞，水银；水星",
+   "row": 266
+  },
+  {
+   "rank": 530,
+   "en": "intercourse",
+   "ph": "/ˈɪntəkɔːs/",
+   "zh": "n. 交往，交流；性交",
+   "row": 266
+  },
+  {
+   "rank": 531,
+   "en": "mosquito",
+   "ph": "/məˈskiːtəʊ/",
+   "zh": "n. 蚊子",
+   "row": 267
+  },
+  {
+   "rank": 532,
+   "en": "demonstrate",
+   "ph": "/ˈdemənstreɪt/",
+   "zh": "v. 证明；展示；示威",
+   "row": 267
+  },
+  {
+   "rank": 533,
+   "en": "nil",
+   "ph": "/nɪl/",
+   "zh": "n. 零；无",
+   "row": 268
+  },
+  {
+   "rank": 534,
+   "en": "melodious",
+   "ph": "/məˈləʊdiəs/",
+   "zh": "adj. 悦耳的，旋律优美的",
+   "row": 268
+  },
+  {
+   "rank": 535,
+   "en": "extinction",
+   "ph": "/ɪkˈstɪŋkʃn/",
+   "zh": "n. 灭绝，消亡",
+   "row": 269
+  },
+  {
+   "rank": 536,
+   "en": "spaghetti",
+   "ph": "/spəˈɡeti/",
+   "zh": "n. 意大利面",
+   "row": 269
+  },
+  {
+   "rank": 537,
+   "en": "ration",
+   "ph": "/ˈræʃn/",
+   "zh": "n. 配给量，定量 vt. 定量供应",
+   "row": 270
+  },
+  {
+   "rank": 538,
+   "en": "migration",
+   "ph": "/maɪˈɡreɪʃn/",
+   "zh": "n. 迁移，迁徙",
+   "row": 270
+  },
+  {
+   "rank": 539,
+   "en": "solicit",
+   "ph": "/səˈlɪsɪt/",
+   "zh": "v. 征求；请求；招揽",
+   "row": 271
+  },
+  {
+   "rank": 540,
+   "en": "resourceful",
+   "ph": "/rɪˈsɔːsfl/",
+   "zh": "adj. 足智多谋的",
+   "row": 271
+  },
+  {
+   "rank": 541,
+   "en": "maneuver",
+   "ph": "/məˈnuːvə(r)/",
+   "zh": "v./n. 调动；策略；机动（英 manoeuvre）",
+   "row": 272
+  },
+  {
+   "rank": 542,
+   "en": "promising",
+   "ph": "/ˈprɒmɪsɪŋ/",
+   "zh": "adj. 有希望的，有前景的",
+   "row": 272
+  },
+  {
+   "rank": 543,
+   "en": "surface",
+   "ph": "/ˈsɜːfɪs/",
+   "zh": "n. 表面；外表 v. 浮出水面；显露 adj. 表面的",
+   "row": 273
+  },
+  {
+   "rank": 544,
+   "en": "notoriety",
+   "ph": "/ˌnəʊtəˈraɪəti/",
+   "zh": "n. 臭名昭著，恶名",
+   "row": 273
+  },
+  {
+   "rank": 545,
+   "en": "striking",
+   "ph": "/ˈstraɪkɪŋ/",
+   "zh": "adj. 显著的；引人注目的",
+   "row": 274
+  },
+  {
+   "rank": 546,
+   "en": "obstruct",
+   "ph": "/əbˈstrʌkt/",
+   "zh": "vt. 阻碍，堵塞，妨碍",
+   "row": 274
+  },
+  {
+   "rank": 547,
+   "en": "frantically",
+   "ph": "/ˈfræntɪkli/",
+   "zh": "adv. 疯狂地，慌乱地",
+   "row": 275
+  },
+  {
+   "rank": 548,
+   "en": "hover",
+   "ph": "/ˈhɒvə(r)/",
+   "zh": "vi. 盘旋；徘徊；悬停",
+   "row": 275
+  },
+  {
+   "rank": 549,
+   "en": "treatment",
+   "ph": "/ˈtriːtmənt/",
+   "zh": "n. 治疗；对待；处理",
+   "row": 276
+  },
+  {
+   "rank": 550,
+   "en": "militancy",
+   "ph": "/ˈmɪlɪtənsi/",
+   "zh": "n. 好战性，激进态度",
+   "row": 276
+  },
+  {
+   "rank": 551,
+   "en": "repay",
+   "ph": "/rɪˈpeɪ/",
+   "zh": "vt. 偿还；报答，回报",
+   "row": 277
+  },
+  {
+   "rank": 552,
+   "en": "amass",
+   "ph": "/əˈmæs/",
+   "zh": "vt. 积累，积聚（大量财物）",
+   "row": 277
+  },
+  {
+   "rank": 553,
+   "en": "obscene",
+   "ph": "/əbˈsiːn/",
+   "zh": "adj. 淫秽的；骇人听闻的",
+   "row": 278
+  },
+  {
+   "rank": 554,
+   "en": "meticulous",
+   "ph": "/məˈtɪkjələs/",
+   "zh": "adj. 一丝不苟的，细致的",
+   "row": 278
+  },
+  {
+   "rank": 555,
+   "en": "oar",
+   "ph": "/ɔː(r)/",
+   "zh": "n. 桨，橹",
+   "row": 279
+  },
+  {
+   "rank": 556,
+   "en": "consolation",
+   "ph": "/ˌkɒnsəˈleɪʃn/",
+   "zh": "n. 安慰，慰藉",
+   "row": 279
+  },
+  {
+   "rank": 557,
+   "en": "nitrogen",
+   "ph": "/ˈnaɪtrədʒən/",
+   "zh": "n. 氮",
+   "row": 280
+  },
+  {
+   "rank": 558,
+   "en": "debate",
+   "ph": "/dɪˈbeɪt/",
+   "zh": "n./v. 辩论，争论",
+   "row": 280
+  },
+  {
+   "rank": 559,
+   "en": "practical",
+   "ph": "/ˈpræktɪkl/",
+   "zh": "adj. 实际的；实用的",
+   "row": 281
+  },
+  {
+   "rank": 560,
+   "en": "tap",
+   "ph": "/tæp/",
+   "zh": "v. 轻敲；开发；利用 n. 水龙头；轻拍",
+   "row": 281
+  },
+  {
+   "rank": 561,
+   "en": "stack",
+   "ph": "/stæk/",
+   "zh": "n. 一堆，一叠 v. 堆叠",
+   "row": 282
+  },
+  {
+   "rank": 562,
+   "en": "era",
+   "ph": "/ˈɪərə/",
+   "zh": "n. 时代，年代",
+   "row": 282
+  },
+  {
+   "rank": 563,
+   "en": "inferior",
+   "ph": "/ɪnˈfɪəriə(r)/",
+   "zh": "adj. 次等的；下级的 n. 下级",
+   "row": 283
+  },
+  {
+   "rank": 564,
+   "en": "negligence",
+   "ph": "/ˈneɡlɪdʒəns/",
+   "zh": "n. 疏忽，过失",
+   "row": 283
+  },
+  {
+   "rank": 565,
+   "en": "upwards",
+   "ph": "/ˈʌpwədz/",
+   "zh": "adv. 向上；以上",
+   "row": 284
+  },
+  {
+   "rank": 566,
+   "en": "lottery",
+   "ph": "/ˈlɒtəri/",
+   "zh": "n. 彩票；碰运气的事",
+   "row": 284
+  },
+  {
+   "rank": 567,
+   "en": "advantageous",
+   "ph": "/ˌædvənˈteɪdʒəs/",
+   "zh": "adj. 有利的，有益的",
+   "row": 285
+  },
+  {
+   "rank": 568,
+   "en": "molecule",
+   "ph": "/ˈmɒlɪkjuːl/",
+   "zh": "n. 分子",
+   "row": 285
+  },
+  {
+   "rank": 569,
+   "en": "sustainable",
+   "ph": "/səˈsteɪnəbl/",
+   "zh": "adj. 可持续的；可以支撑的",
+   "row": 286
+  },
+  {
+   "rank": 570,
+   "en": "psychologist",
+   "ph": "/saɪˈkɒlədʒɪst/",
+   "zh": "n. 心理学家",
+   "row": 286
+  },
+  {
+   "rank": 571,
+   "en": "noteworthy",
+   "ph": "/ˈnəʊtwɜːði/",
+   "zh": "adj. 值得注意的，显著的",
+   "row": 287
+  },
+  {
+   "rank": 572,
+   "en": "frustration",
+   "ph": "/frʌˈstreɪʃn/",
+   "zh": "n. 沮丧，挫败；受阻",
+   "row": 287
+  },
+  {
+   "rank": 573,
+   "en": "trillion",
+   "ph": "/ˈtrɪljən/",
+   "zh": "num. 万亿",
+   "row": 288
+  },
+  {
+   "rank": 574,
+   "en": "momentous",
+   "ph": "/məˈmentəs/",
+   "zh": "adj. 重大的，重要的",
+   "row": 288
+  },
+  {
+   "rank": 575,
+   "en": "controversy",
+   "ph": "/ˈkɒntrəvɜːsi/",
+   "zh": "n. 争论，争议",
+   "row": 289
+  },
+  {
+   "rank": 576,
+   "en": "prescribe",
+   "ph": "/prɪˈskraɪb/",
+   "zh": "vt. 开处方；规定",
+   "row": 289
+  },
+  {
+   "rank": 577,
+   "en": "intervention",
+   "ph": "/ˌɪntəˈvenʃn/",
+   "zh": "n. 干预，介入",
+   "row": 290
+  },
+  {
+   "rank": 578,
+   "en": "missionary",
+   "ph": "/ˈmɪʃənri/",
+   "zh": "n. 传教士 adj. 传教的",
+   "row": 290
+  },
+  {
+   "rank": 579,
+   "en": "naivety",
+   "ph": "/naɪˈiːvəti/",
+   "zh": "n. 天真，幼稚",
+   "row": 291
+  },
+  {
+   "rank": 580,
+   "en": "scrape",
+   "ph": "/skreɪp/",
+   "zh": "v. 刮，擦；勉强凑集 n. 刮擦；擦伤",
+   "row": 291
+  },
+  {
+   "rank": 581,
+   "en": "operative",
+   "ph": "/ˈɒpərətɪv/",
+   "zh": "adj. 起作用的；手术的 n. 特工，技工",
+   "row": 292
+  },
+  {
+   "rank": 582,
+   "en": "cape",
+   "ph": "/keɪp/",
+   "zh": "n. 斗篷；海角",
+   "row": 292
+  },
+  {
+   "rank": 583,
+   "en": "hysteria",
+   "ph": "/hɪˈstɪəriə/",
+   "zh": "n. 歇斯底里，情绪失控",
+   "row": 293
+  },
+  {
+   "rank": 584,
+   "en": "nowhere",
+   "ph": "/ˈnəʊweə(r)/",
+   "zh": "adv. 无处；毫无结果 n. 不知名的地方",
+   "row": 293
+  },
+  {
+   "rank": 585,
+   "en": "obsession",
+   "ph": "/əbˈseʃn/",
+   "zh": "n. 痴迷，执念；困扰",
+   "row": 294
+  },
+  {
+   "rank": 586,
+   "en": "tape",
+   "ph": "/teɪp/",
+   "zh": "n. 胶带；磁带 v. 录音；用胶带固定",
+   "row": 294
+  },
+  {
+   "rank": 587,
+   "en": "reflection",
+   "ph": "/rɪˈflekʃn/",
+   "zh": "n. 反射；倒影；思考，反思",
+   "row": 295
+  },
+  {
+   "rank": 588,
+   "en": "oppress",
+   "ph": "/əˈpres/",
+   "zh": "vt. 压迫，压制；使压抑",
+   "row": 295
+  },
+  {
+   "rank": 589,
+   "en": "founder",
+   "ph": "/ˈfaʊndə(r)/",
+   "zh": "n. 创始人；奠基者 v. 失败，沉没",
+   "row": 296
+  },
+  {
+   "rank": 590,
+   "en": "opaque",
+   "ph": "/əʊˈpeɪk/",
+   "zh": "adj. 不透明的；晦涩难懂的",
+   "row": 296
+  },
+  {
+   "rank": 591,
+   "en": "militia",
+   "ph": "/məˈlɪʃə/",
+   "zh": "n. 民兵组织",
+   "row": 297
+  },
+  {
+   "rank": 592,
+   "en": "ripe",
+   "ph": "/raɪp/",
+   "zh": "adj. 成熟的；时机成熟的",
+   "row": 297
+  },
+  {
+   "rank": 593,
+   "en": "irrigation",
+   "ph": "/ˌɪrɪˈɡeɪʃn/",
+   "zh": "n. 灌溉",
+   "row": 298
+  },
+  {
+   "rank": 594,
+   "en": "resistance",
+   "ph": "/rɪˈzɪstəns/",
+   "zh": "n. 抵抗；阻力；抗力",
+   "row": 298
+  },
+  {
+   "rank": 595,
+   "en": "flourish",
+   "ph": "/ˈflʌrɪʃ/",
+   "zh": "v. 繁荣，兴旺；茁壮成长",
+   "row": 299
+  },
+  {
+   "rank": 596,
+   "en": "harsh",
+   "ph": "/hɑːʃ/",
+   "zh": "adj. 严酷的；刺耳的；粗糙的",
+   "row": 299
+  },
+  {
+   "rank": 597,
+   "en": "hypothetical",
+   "ph": "/ˌhaɪpəˈθetɪkl/",
+   "zh": "adj. 假设的，假定的",
+   "row": 300
+  },
+  {
+   "rank": 598,
+   "en": "negligible",
+   "ph": "/ˈneɡlɪdʒəbl/",
+   "zh": "adj. 微不足道的，可以忽略的",
+   "row": 300
+  },
+  {
+   "rank": 599,
+   "en": "revival",
+   "ph": "/rɪˈvaɪvl/",
+   "zh": "n. 复苏；复兴；苏醒",
+   "row": 301
+  },
+  {
+   "rank": 600,
+   "en": "obscenity",
+   "ph": "/əbˈsenəti/",
+   "zh": "n. 淫秽，猥亵；下流言行",
+   "row": 301
+  },
+  {
+   "rank": 601,
+   "en": "mow",
+   "ph": "/məʊ/",
+   "zh": "v. 割（草）",
+   "row": 302
+  },
+  {
+   "rank": 602,
+   "en": "observatory",
+   "ph": "/əbˈzɜːvətri/",
+   "zh": "n. 天文台，观测台",
+   "row": 302
+  },
+  {
+   "rank": 603,
+   "en": "shortcoming",
+   "ph": "/ˈʃɔːtkʌmɪŋ/",
+   "zh": "n. 缺点，短处",
+   "row": 303
+  },
+  {
+   "rank": 604,
+   "en": "barrier",
+   "ph": "/ˈbæriə(r)/",
+   "zh": "n. 障碍，屏障；隔阂",
+   "row": 303
+  }
+ ]
+}

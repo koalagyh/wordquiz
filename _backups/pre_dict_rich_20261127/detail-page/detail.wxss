@@ -1,0 +1,43 @@
+.page{padding:32rpx;min-height:100vh;background:#f5f7fa}
+.state{text-align:center;color:#8a93a6;padding:100rpx 0}
+.word-card{background:linear-gradient(135deg,#4f6ef7,#6b86ff);border-radius:28rpx;padding:48rpx 40rpx;color:#fff}
+.word-row{display:flex;align-items:center;gap:20rpx}
+.word{font-size:64rpx;font-weight:800;white-space:nowrap;min-width:0;line-height:1.2}
+.speak{font-size:48rpx}
+.phonetic{font-size:30rpx;opacity:.85;margin-top:12rpx}
+.phonetic-row{display:flex;align-items:center;justify-content:space-between;gap:20rpx}
+.dict-inline{font-size:24rpx;background:rgba(255,255,255,.18);border-radius:12rpx;padding:8rpx 18rpx;white-space:nowrap}
+.ex-head{display:flex;align-items:center;justify-content:space-between}
+.dict-more{font-size:24rpx;color:#4f6ef7;background:#eef1ff;border-radius:12rpx;padding:8rpx 18rpx;white-space:nowrap}
+.block{background:#fff;border-radius:20rpx;padding:32rpx;margin-top:24rpx}
+.block-title{font-size:24rpx;color:#8a93a6;font-weight:600;margin-bottom:16rpx}
+.meaning{font-size:32rpx;color:#2f3748;line-height:1.8}
+.pos{color:#9aa0ac;font-size:28rpx;margin-right:8rpx}
+.ex-card{background:#f7f8fc;border-radius:18rpx;padding:28rpx}
+.ex-en{font-size:30rpx;color:#2f3748;line-height:1.7;position:relative;padding-right:56rpx}
+.ex-zh{font-size:28rpx;color:#8a93a6;line-height:1.7;margin-top:16rpx}
+.ex-speak{position:absolute;right:0;top:0;color:#4f6ef7;font-size:32rpx}
+.act{margin-top:32rpx;font-size:28rpx;background:#fff;color:#4f6ef7;border:1rpx solid #d9e0ff;border-radius:16rpx;padding:22rpx 0}
+.act::after{border:0}
+.act.on{background:#fff6d8;color:#e0a000;border-color:#f0d878}
+
+/* ---- AI 词典面板（自建，云端大模型生成） ---- */
+.dict-close{font-size:24rpx;color:#8a93a6;background:#f2f4f8;border-radius:12rpx;padding:8rpx 18rpx;white-space:nowrap}
+.dict-state{font-size:26rpx;color:#8a93a6;padding:24rpx 0;text-align:center}
+.dict-err{color:#d06060}
+.dict-retry{color:#4f6ef7;font-weight:600;margin-left:16rpx}
+.dict-word-row{display:flex;align-items:center;gap:16rpx;margin-top:8rpx}
+.dict-word{font-size:44rpx;font-weight:800;color:#2f3748;word-break:break-word}
+.dict-say{font-size:38rpx;color:#4f6ef7}
+.dict-phons{display:flex;flex-wrap:wrap;gap:12rpx 28rpx;margin-top:12rpx;font-size:26rpx;color:#8a93a6}
+.dict-src{display:inline-block;font-size:20rpx;color:#9aa0ac;background:#f2f4f8;border-radius:8rpx;padding:4rpx 14rpx;margin-top:14rpx}
+.dict-def{display:flex;gap:16rpx;padding:18rpx 0;border-bottom:1rpx dashed #eef0f6}
+.dict-def:last-of-type{border-bottom:0}
+.dict-pos{flex:0 0 auto;min-width:88rpx;text-align:center;font-size:22rpx;font-weight:600;color:#4f6ef7;background:#eef1ff;border-radius:10rpx;padding:4rpx 12rpx;height:fit-content;margin-top:4rpx}
+.dict-def-body{min-width:0;flex:1}
+.dict-def-en{font-size:26rpx;color:#8a93a6;line-height:1.6}
+.dict-def-zh{font-size:30rpx;color:#2f3748;line-height:1.6;margin-top:4rpx}
+.dict-ex{background:#f7f8fc;border-radius:16rpx;padding:22rpx;margin-top:16rpx}
+.dict-ex-en{font-size:28rpx;color:#2f3748;line-height:1.6;position:relative;padding-right:52rpx}
+.dict-ex-say{position:absolute;right:0;top:0;color:#4f6ef7;font-size:30rpx}
+.dict-ex-zh{font-size:26rpx;color:#8a93a6;line-height:1.6;margin-top:12rpx}

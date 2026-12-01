@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/study/study",
+    "pages/detail/detail",
+    "pages/wrongbook/wrongbook",
+    "pages/browse/browse"
+  ],
+  "subPackages": [
+    { "root": "pkgWords0", "pages": ["pages/blank/blank"] },
+    { "root": "pkgWords1", "pages": ["pages/blank/blank"] },
+    { "root": "pkgWords2", "pages": ["pages/blank/blank"] },
+    { "root": "pkgWords3", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict0", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict1", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict2", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict3", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict4", "pages": ["pages/blank/blank"] },
+    { "root": "pkgDict5", "pages": ["pages/blank/blank"] },
+    { "root": "pkgImport", "pages": ["pages/blank/blank"] }
+  ],
+  "window": {
+    "navigationBarTitleText": "记词本",
+    "navigationBarBackgroundColor": "#4f6ef7",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

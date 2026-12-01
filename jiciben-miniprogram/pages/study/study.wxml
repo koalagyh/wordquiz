@@ -1,0 +1,68 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">正在加载…</view>
+
+  <block wx:else>
+    <!-- ============ 答题中 ============ -->
+    <block wx:if="{{!quizDone}}">
+      <view class="quiz-top">
+        <view class="icon-btn" bindtap="quitQuiz">✕</view>
+        <view class="progress">
+          <view class="bar"><view class="fill" style="width:{{progressPct}}%"></view></view>
+          <view class="txt"><text>第 {{quizIndex+1}} / {{quizList.length}} 题</text><text>✓ {{right}}</text></view>
+        </view>
+      </view>
+
+      <view class="q-card">
+        <view class="q-tag">{{dirLabel}}</view>
+        <view class="q-word">{{quizWord}}</view>
+        <view wx:if="{{quizPhonetic}}" class="q-ph">{{quizPhonetic}} <text class="speak" bindtap="speakWord">🔊</text></view>
+      </view>
+
+      <view class="opts">
+        <view class="opt {{optState[idx]==='correct'?'correct':''}} {{optState[idx]==='wrong'?'wrong':''}} {{optState[idx]==='dim'?'dim':''}}"
+              wx:for="{{options}}" wx:key="*this" data-idx="{{idx}}" bindtap="pickOption">
+          <text class="k">{{letters[idx]}}</text><text class="ot">{{item}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{feedback}}" class="feedback {{feedbackOk?'ok':'bad'}}">
+        <view class="fb-head">{{feedback}}</view>
+        <view class="fmeta">{{fbDetail}}</view>
+        <view class="ex-en" wx:if="{{exEn}}">{{exEn}}<text class="ex-speak" bindtap="speakEx">🔊</text></view>
+        <view class="ex-zh" wx:if="{{exZh}}">{{exZh}}</view>
+      </view>
+
+      <view class="quiz-foot">
+        <button class="btn-next {{canNext?'show':''}}" bindtap="nextQuestion">下一题 ›</button>
+      </view>
+    </block>
+
+    <!-- ============ 结算 ============ -->
+    <block wx:else>
+      <view class="result-head">
+        <view class="ring" style="background:conic-gradient(#4f6ef7 {{ringPct}},#e4e7f0 0)">
+          <view class="ring-inner"><view class="rate">{{rate}}<text class="small">%</text></view></view>
+        </view>
+        <view class="r-comment">{{comment}}</view>
+        <view class="r-scope">{{scopeName}} · 本轮测验结果</view>
+      </view>
+      <view class="r-stats">
+        <view class="r-stat"><view class="n ok">{{right}}</view><view class="l">答对</view></view>
+        <view class="r-stat"><view class="n bad">{{wrong}}</view><view class="l">答错</view></view>
+        <view class="r-stat"><view class="n">{{total}}</view><view class="l">总题数</view></view>
+      </view>
+      <view class="wrong-title" wx:if="{{wrongList.length}}">本轮错题</view>
+      <view class="wrong-list" wx:if="{{wrongList.length}}">
+        <view class="wrong-item" wx:for="{{wrongList}}" wx:key="i">
+          <view class="we">{{item.en}}<view class="wph">{{item.phonetic}}</view></view>
+          <view class="wz">{{item.zh}}</view>
+        </view>
+      </view>
+      <view class="wrong-item" wx:if="{{!wrongList.length}}">本轮没有错题，全部答对 🎉</view>
+      <view class="result-btns">
+        <button class="btn-ghost" bindtap="retryWrong">错题重练</button>
+        <button class="btn-solid" bindtap="backHome">返回首页</button>
+      </view>
+    </block>
+  </block>
+</view>

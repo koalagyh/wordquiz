@@ -1,0 +1,5 @@
+appId: wbapp_NT0GKJAVE6ZVNZlR99BHof
+name: 单词测验
+localDir: C:\Users\wangg\WorkBuddy\2026-11-17-21-19-50\wordquiz
+appType: web
+entryHtml: index.html

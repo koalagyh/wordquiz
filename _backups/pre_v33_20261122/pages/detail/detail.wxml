@@ -1,0 +1,24 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">加载中…</view>
+  <block wx:else>
+    <view class="word-card">
+      <view class="word-row">
+        <text class="word" style="font-size:{{wordSize}}rpx">{{word}}</text>
+        <text class="speak" bindtap="speak">🔊</text>
+      </view>
+      <view class="phonetic-row"><view class="phonetic">{{phonetic}}</view><view class="dict-inline" bindtap="openDict">在线词典 ›</view></view>
+    </view>
+    <view class="block">
+      <view class="block-title">释义</view>
+      <view class="meaning"><text class="pos" wx:if="{{pos}}">{{pos}}</text>{{meaning}}</view>
+    </view>
+    <view class="block" wx:if="{{hasEx}}">
+      <view class="ex-head"><view class="block-title">例句</view><view class="dict-more" bindtap="openDict">更多释义 ›</view></view>
+      <view class="ex-card">
+        <view class="ex-en">{{exampleEn}}<text class="ex-speak" bindtap="speakEx">🔊</text></view>
+        <view class="ex-zh" wx:if="{{exampleZh}}">{{exampleZh}}</view>
+      </view>
+    </view>
+    <button class="act {{starred?'on':''}}" bindtap="toggleStar">{{starred?'★ 已加入错题本':'☆ 加入错题本'}}</button>
+  </block>
+</view>

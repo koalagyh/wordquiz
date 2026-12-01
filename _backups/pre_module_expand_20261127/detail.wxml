@@ -1,0 +1,125 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">加载中…</view>
+  <block wx:else>
+    <view class="word-card">
+      <view class="word-row">
+        <text class="word" style="font-size:{{wordSize}}rpx">{{word}}</text>
+        <text class="speak" bindtap="speak">🔊</text>
+      </view>
+      <view class="phonetic-row"><view class="phonetic">{{phonetic}}</view><view class="dict-inline" bindtap="openDict">词典详情 ›</view></view>
+    </view>
+    <view class="block">
+      <view class="block-title">释义</view>
+      <view class="meaning"><text class="pos" wx:if="{{pos}}">{{pos}}</text>{{meaning}}</view>
+    </view>
+    <view class="block" wx:if="{{hasEx}}">
+      <view class="ex-head"><view class="block-title">例句</view><view class="dict-more" bindtap="openDict">词典详情 ›</view></view>
+      <view class="ex-card">
+        <view class="ex-en">{{exampleEn}}<text class="ex-speak" bindtap="speakEx">🔊</text></view>
+        <view class="ex-zh" wx:if="{{exampleZh}}">{{exampleZh}}</view>
+      </view>
+    </view>
+
+    <!-- 词典：本地朗文词库 + 内置词典数据包，完全离线，应用内展开 -->
+    <view class="block dict-block" wx:if="{{dictOpen}}">
+      <view class="ex-head">
+        <view class="block-title">在线词典</view>
+        <view class="dict-close" bindtap="closeDict">收起 ›</view>
+      </view>
+      <view class="dict-loading-ext" wx:if="{{dictLoading}}">正在读取内置词典…</view>
+      <view class="dict-state dict-err" wx:if="{{dictErr}}">{{dictErr}}</view>
+      <block wx:if="{{dictEntry}}">
+        <view class="dict-word-row">
+          <text class="dict-word">{{dictEntry.word || word}}</text>
+          <text class="dict-say" bindtap="sayDict">🔊</text>
+        </view>
+        <view class="dict-phons" wx:if="{{dictEntry.uk || dictEntry.us || dictEntry.phonetic}}">
+          <text class="dict-phon" wx:if="{{dictEntry.uk}}">英 {{dictEntry.uk}}</text>
+          <text class="dict-phon" wx:if="{{dictEntry.us}}">美 {{dictEntry.us}}</text>
+          <text class="dict-phon" wx:if="{{!dictEntry.uk && !dictEntry.us && dictEntry.phonetic}}">{{dictEntry.phonetic}}</text>
+        </view>
+        <view class="dict-tags" wx:if="{{dictEntry.tags}}"><text class="dict-tag" wx:for="{{dictEntry.tags}}" wx:key="index">{{item}}</text></view>
+        <view class="dict-src">本地内置词典 · 无需联网</view>
+
+        <view class="dict-sec" wx:if="{{dictEntry.defs.length}}">
+          <view class="dict-sec-title">释义</view>
+          <view class="dict-def" wx:for="{{dictEntry.defs}}" wx:key="index">
+            <text class="dict-pos" wx:if="{{item.pos}}">{{item.pos}}</text>
+            <view class="dict-def-body">
+              <view class="dict-def-en" wx:if="{{item.en}}">{{item.en}}</view>
+              <view class="dict-def-zh">{{item.zh}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="dict-sec" wx:if="{{dictEntry.enDefs.length}}">
+          <view class="dict-sec-title">英英释义</view>
+          <view class="dict-def" wx:for="{{dictEntry.enDefs}}" wx:key="index">
+            <text class="dict-pos" wx:if="{{item.pos}}">{{item.pos}}</text>
+            <view class="dict-def-body">
+              <view class="dict-def-en" wx:if="{{item.en}}">{{item.en}}</view>
+              <view class="dict-def-zh" wx:if="{{item.zh}}">{{item.zh}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="dict-sec" wx:if="{{dictEntry.examples.length}}">
+          <view class="dict-sec-title">例句</view>
+          <view class="dict-ex" wx:for="{{dictEntry.examples}}" wx:key="index">
+            <view class="dict-ex-en">{{item.en}}<text class="dict-ex-say" data-en="{{item.en}}" bindtap="sayDictEx">🔊</text></view>
+            <view class="dict-ex-zh" wx:if="{{item.zh}}">{{item.zh}}</view>
+          </view>
+        </view>
+
+        <view class="dict-sec" wx:if="{{dictEntry.phrases.length}}">
+          <view class="dict-sec-title">词组搭配</view>
+          <view class="dict-pair" wx:for="{{dictEntry.phrases}}" wx:key="index"><text class="dict-pair-en">{{item.en}}</text><text class="dict-pair-zh" wx:if="{{item.zh}}">{{item.zh}}</text></view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.synonyms.length}}">
+          <view class="dict-sec-title">近义词</view>
+          <view class="dict-pair" wx:for="{{dictEntry.synonyms}}" wx:key="index"><text class="dict-pair-en">{{item.en}}</text><text class="dict-pair-zh" wx:if="{{item.zh}}">{{item.zh}}</text></view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.antonyms.length}}">
+          <view class="dict-sec-title">反义词</view>
+          <view class="dict-pair" wx:for="{{dictEntry.antonyms}}" wx:key="index"><text class="dict-pair-en">{{item.en}}</text><text class="dict-pair-zh" wx:if="{{item.zh}}">{{item.zh}}</text></view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.forms.length}}">
+          <view class="dict-sec-title">词形变化</view>
+          <view class="dict-pair" wx:for="{{dictEntry.forms}}" wx:key="index"><text class="dict-pair-en">{{item.pos}} {{item.en}}</text></view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.roots.length}}">
+          <view class="dict-sec-title">词根词缀</view>
+          <view class="dict-pair" wx:for="{{dictEntry.roots}}" wx:key="index"><text class="dict-pair-en">{{item.en}}</text><text class="dict-pair-zh" wx:if="{{item.zh}}">{{item.zh}}</text></view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.dist.length}}">
+          <view class="dict-sec-title">近义词辨析</view>
+          <view class="dict-note" wx:for="{{dictEntry.dist}}" wx:key="index">{{item.en}}：{{item.zh}}</view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.etymology}}">
+          <view class="dict-sec-title">词源与文化</view>
+          <view class="dict-note">{{dictEntry.etymology}}</view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.gptRoot}}">
+          <view class="dict-sec-title">词根分析</view>
+          <view class="dict-note">{{dictEntry.gptRoot}}</view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.gptAffix}}">
+          <view class="dict-sec-title">词缀分析</view>
+          <view class="dict-note">{{dictEntry.gptAffix}}</view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.mnemonic}}">
+          <view class="dict-sec-title">助记</view>
+          <view class="dict-note">{{dictEntry.mnemonic}}</view>
+        </view>
+        <view class="dict-sec" wx:if="{{dictEntry.story}}">
+          <view class="dict-sec-title">小故事</view>
+          <view class="dict-note">{{dictEntry.story}}</view>
+        </view>
+
+        <view class="dict-tip">中文释义与例句来自内置朗文词库；英英释义/词形/词组来自 ECDICT 与 WordNet；词源、助记、小故事由 GPT 整理，仅供参考。全部离线内置。</view>
+      </block>
+    </view>
+
+    <button class="act {{starred?'on':''}}" bindtap="toggleStar">{{starred?'★ 已加入错题本':'☆ 加入错题本'}}</button>
+  </block>
+</view>

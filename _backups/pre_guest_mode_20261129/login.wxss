@@ -1,0 +1,28 @@
+.wrap{min-height:100vh;padding:48rpx 40rpx;background:linear-gradient(160deg,#4f6ef7 0%,#6b86ff 38%,#f5f7fa 38.2%)}
+.card{position:relative;background:#fff;border-radius:36rpx;box-shadow:0 20rpx 60rpx rgba(31,37,51,.18);padding:48rpx 40rpx 40rpx}
+.corner{position:absolute;top:30rpx;right:34rpx}
+.link{color:#4f6ef7;font-size:26rpx;font-weight:600}
+.logo{text-align:center;margin-bottom:36rpx}
+.logo .em{font-size:76rpx;display:block;margin-bottom:12rpx}
+.logo .title{font-size:42rpx;font-weight:700;color:#1f2329}
+.logo .sub{font-size:24rpx;color:#8a93a6;margin-top:10rpx}
+.wx-box{margin-top:4rpx}
+.bottom-divider{margin:26rpx 0 4rpx}
+.wx-btn{background:#07c160;color:#fff;font-size:30rpx;font-weight:700;border:0;border-radius:22rpx;padding:22rpx 0;line-height:1.2}
+.wx-btn::after{border:0}
+.divider{display:flex;align-items:center;gap:18rpx;color:#9aa3b5;font-size:22rpx;margin:24rpx 0}
+.divider::before,.divider::after{content:'';flex:1;height:1rpx;background:#e6e9f0}
+.tabs{display:flex;background:#f2f4f8;border-radius:18rpx;padding:6rpx;gap:6rpx;margin-bottom:28rpx}
+.tab{flex:1;text-align:center;padding:16rpx 0;border-radius:12rpx;font-size:28rpx;font-weight:600;color:#8a93a6}
+.tab.on{background:#4f6ef7;color:#fff;box-shadow:0 4rpx 14rpx rgba(79,110,247,.3)}
+.field{margin-bottom:22rpx}
+.label{display:block;font-size:24rpx;color:#8a93a6;margin:0 0 10rpx 4rpx;font-weight:600}
+.input{width:100%;padding:22rpx 24rpx;border:1rpx solid #dfe3ec;border-radius:18rpx;font-size:30rpx;color:#1f2329;background:#fff}
+.code-row{display:flex;gap:14rpx}
+.code-row .input{flex:1;min-width:0}
+.code-btn{flex:none;border:1rpx solid #4f6ef7;background:#eef1ff;color:#4f6ef7;border-radius:18rpx;padding:0 22rpx;font-size:24rpx;font-weight:600;line-height:2.4}
+.code-btn::after{border:0}
+.remember{display:flex;align-items:center;gap:12rpx;margin:8rpx 4rpx 20rpx;font-size:25rpx;color:#5a6273}
+.remember checkbox{transform:scale(.8)}
+.submit{margin-top:8rpx}
+.msg{font-size:24rpx;color:#e05252;margin-top:18rpx;text-align:center;line-height:1.6}

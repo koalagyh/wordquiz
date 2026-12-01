@@ -1,0 +1,7 @@
+{
+  "name": "jiciben-miniprogram",
+  "version": "1.0.0",
+  "description": "记词本 · 微信小程序（云 SDK 已内置为单文件，无 npm 依赖）",
+  "main": "app.js",
+  "private": true
+}

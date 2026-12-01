@@ -1,0 +1,5 @@
+applications:
+  - name: 单词测验
+    locator: wbapp_NT0GKJAVE6ZVNZlR99BHof
+  - name: 记词本
+    locator: wbapp_1yxjmTVOp52tt48HPNdutP

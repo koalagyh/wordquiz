@@ -1,0 +1,3580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="dUIz0vMIKW7lO4SxbdKgrn">
+<head data-page-node-id="snT6GYdEDVJ7qKpYYqfJrB">
+<meta charset="UTF-8" data-page-node-id="BgjyEUpASiBZLz51z4Nyto">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" data-page-node-id="MXlyF8gLnZGdsRoQMBWPjR">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4f6ef7" data-page-node-id="jqLjAcGWac9R6CNewOLLDU">
+<meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="hVAym5Nl2P9WclsrQHmCHG">
+<meta name="apple-mobile-web-app-status-bar-style" content="default" data-page-node-id="WegINxAL7Qt3Hz5I01mi3s">
+<meta name="apple-mobile-web-app-title" content="记词本" data-page-node-id="gkaCFzwNeIf2XaksmrmZ9i">
+<meta name="description" content="百词斩式单词学习，进度跟随账号跨设备同步">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>记词本 · 单词学习</title>
+<style>
+  :root{
+    --primary:#4f6ef7; --primary-d:#3b57d6; --primary-l:#eef1ff;
+    --ok:#1fa66a; --ok-bg:#e7f7ef; --bad:#e2564a; --bad-bg:#fdecea;
+    --ink:#1f2533; --sub:#6b7280; --line:#e8eaf0; --card:#fff; --bg:#f5f6fa;
+    --shadow:0 6px 24px rgba(31,37,51,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+  #app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:env(safe-area-inset-bottom)}
+  .screen{display:none;min-height:100vh;animation:fade .25s ease}
+  .screen.active{display:flex;flex-direction:column}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- 首页 ---------- */
+  .home-head{background:linear-gradient(135deg,#4f6ef7,#6b86ff);color:#fff;padding:0 22px 26px;border-radius:0 0 26px 26px}
+  .home-head h1{margin:0;font-size:25px;letter-spacing:.5px;padding-top:18px}
+  .home-head p{margin:7px 0 0;font-size:13px;opacity:.85}
+  .stat-row{display:flex;gap:8px;margin:18px 16px 8px}
+  .stat{flex:1;min-width:0;background:var(--card);border-radius:16px;padding:14px 6px;box-shadow:var(--shadow);text-align:center}
+  .stat .num{font-size:22px;font-weight:700;color:var(--primary)}
+  .stat .lbl{font-size:11px;color:var(--sub);margin-top:3px}
+  .section{margin:16px;padding:16px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+  .section h2{font-size:13px;color:var(--sub);margin:0 0 12px;font-weight:600;letter-spacing:.5px}
+  .seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+  .seg button{flex:1;min-width:0;border:0;background:transparent;padding:10px 2px;border-radius:9px;font-size:12px;color:var(--sub);font-weight:600;transition:.18s}
+  .seg button.on{background:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(79,110,247,.3)}
+  .chip-wrap{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:13px;color:var(--ink);transition:.15s}
+  .chip.on{background:var(--primary-l);border-color:var(--primary);color:var(--primary);font-weight:600}
+  .io-row{display:flex;gap:10px}
+  .io-row .chip{flex:1;padding:10px 6px;text-align:center;font-size:13px}
+  .io-row .chip.exp{background:var(--primary-l);border-color:var(--primary);color:var(--primary);font-weight:600}
+  /* 导出单词本弹层 */
+  .exp-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
+  .exp-item input{width:17px;height:17px;accent-color:var(--primary);flex:none}
+  .exp-item .exp-name{flex:1;font-size:13px;font-weight:600;color:var(--ink);word-break:break-all}
+  .exp-item .exp-cnt{font-size:11px;color:var(--sub);flex:none}
+  .exp-actions{display:flex;gap:10px;margin:6px 0 12px}
+  .exp-actions button{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:9px;padding:8px;font-size:12px;cursor:pointer}
+  .exp-go{width:100%;border:0;background:var(--primary);color:#fff;border-radius:11px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}
+  select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-size:14px;background:#fff;color:var(--ink);margin-top:10px}
+  .scope-box{display:none}
+  .scope-box.show{display:block}
+  .scope-actions{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .scope-actions .chip{padding:5px 14px;font-size:12px}
+  .scope-count{font-size:12px;color:var(--sub);margin-left:auto}
+  .scope-list{max-height:240px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:2px;-webkit-overflow-scrolling:touch}
+  .scope-item{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;color:var(--ink);text-align:left;cursor:pointer;line-height:1.4;word-break:break-all;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .scope-item.on{background:var(--primary-l);border-color:var(--primary);color:var(--primary);font-weight:600}
+  .chip-num{margin-left:auto;flex:none;font-size:11px;font-weight:400;line-height:1.5;color:var(--sub);background:#f1f3f8;border-radius:9px;padding:1px 6px;white-space:nowrap}
+  .scope-item.on .chip-num{background:rgba(79,110,247,.13);color:var(--primary)}
+  .scope-link-title{font-size:12px;color:var(--sub);font-weight:600;margin:12px 0 8px;display:flex;align-items:center}
+  .scope-link-title .scope-count{margin-left:auto;margin-right:0}
+  #scopeLinkList .scope-item{font-size:11px;padding:7px 9px}
+  .scope-book{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .scope-book-lbl{font-size:12px;color:var(--sub);font-weight:600;flex:none}
+  .scope-book .seg{margin:0;flex:1;min-width:0}
+  .scope-book .seg button{flex:1;padding:7px 4px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:3px}
+  .scope-book .seg button .chip-num{background:rgba(255,255,255,.22);color:inherit}
+  .scope-book .seg button.on .chip-num{background:rgba(255,255,255,.25);color:#fff}
+  .btn-main{display:block;width:calc(100% - 32px);margin:8px 16px 26px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#4f6ef7,#6b86ff);color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 22px rgba(79,110,247,.35);transition:.18s}
+  .btn-main:active{transform:scale(.98)}
+  .hint{text-align:center;color:var(--sub);font-size:11px;margin:0 16px 20px;line-height:1.7}
+  .update-status{font-size:11px;color:var(--sub);line-height:1.6;margin-top:8px;min-height:14px}
+
+  /* ---------- 答题 ---------- */
+  .quiz-top{display:flex;align-items:center;gap:12px;padding:16px 16px 6px}
+  .icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:18px;color:var(--ink);cursor:pointer}
+  .progress{flex:1}
+  .progress .bar{height:7px;background:#e4e7f0;border-radius:6px;overflow:hidden}
+  .progress .fill{height:100%;background:linear-gradient(90deg,#4f6ef7,#6b86ff);border-radius:6px;transition:width .3s}
+  .progress .txt{font-size:11px;color:var(--sub);margin-top:5px;display:flex;justify-content:space-between}
+  .q-card{margin:16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:30px 20px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .q-tag{position:absolute;top:14px;left:16px;font-size:11px;color:var(--primary);background:var(--primary-l);padding:4px 10px;border-radius:10px;font-weight:600}
+  .q-word{font-size:32px;font-weight:700;line-height:1.3;word-break:break-word}
+  .q-ph{font-size:15px;color:var(--sub);margin-top:10px}
+  .q-ph .speak{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:8px;border-radius:50%;background:var(--primary-l);color:var(--primary);font-size:15px;vertical-align:middle;cursor:pointer}
+  .opts{margin:0 16px;display:flex;flex-direction:column;gap:11px}
+  .opt{width:100%;text-align:left;padding:15px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;color:var(--ink);transition:.15s;min-height:54px;display:flex;align-items:center;gap:12px}
+  .opt .k{width:26px;height:26px;flex:none;border-radius:7px;background:var(--bg);color:var(--sub);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.5}
+  .opt:active{transform:scale(.99)}
+  .feedback{margin:14px 16px 0;padding:14px 16px;border-radius:14px;display:none;font-size:14px;line-height:1.7}
+  .feedback.show{display:block;animation:fade .2s}
+  .feedback.ok{background:var(--ok-bg);color:var(--ok)}
+  .feedback.bad{background:var(--bad-bg);color:var(--bad)}
+  .feedback b{font-size:16px}
+  .feedback .fmeta{color:var(--sub);font-size:12px;margin-top:4px}
+  .quiz-foot{margin-top:auto;padding:16px 16px 26px}
+  .btn-next{width:100%;padding:15px;border:0;border-radius:14px;background:var(--primary);color:#fff;font-size:16px;font-weight:700;display:none}
+  .btn-next.show{display:block}
+
+  /* ---------- 结果 ---------- */
+  .result-head{text-align:center;padding:36px 20px 18px}
+  .ring{width:130px;height:130px;margin:0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .rate{position:relative;margin-top:-88px;margin-bottom:54px;font-size:34px;font-weight:800;color:var(--primary)}
+  .ring .rate small{font-size:15px}
+  .result-head h2{margin:0 0 6px;font-size:22px}
+  .result-head p{margin:0;color:var(--sub);font-size:13px}
+  .r-stats{display:flex;gap:10px;margin:6px 16px}
+  .r-stat{flex:1;background:#fff;border-radius:15px;padding:14px;box-shadow:var(--shadow);text-align:center}
+  .r-stat .n{font-size:21px;font-weight:700}
+  .r-stat .l{font-size:11px;color:var(--sub);margin-top:2px}
+  .wrong-title{margin:18px 16px 8px;font-size:14px;font-weight:700}
+  .wrong-list{margin:0 16px;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-height:40vh;overflow-y:auto}
+  .wrong-item{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .wrong-item:last-child{border:0}
+  .wrong-item .we{font-weight:600;font-size:15px}
+  .wrong-item .wz{color:var(--sub);font-size:13px;text-align:right}
+  .result-btns{margin-top:auto;padding:18px 16px 28px;display:flex;gap:10px}
+  .result-btns button{flex:1;padding:14px;border-radius:13px;font-size:15px;font-weight:700;border:0}
+  .btn-ghost{background:#fff;color:var(--primary);border:2px solid var(--primary)!important}
+  .btn-solid{background:var(--primary);color:#fff}
+  .toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:rgba(31,37,51,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:99;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+
+  /* ---------- 首页快捷入口 ---------- */
+  .entry-grid{margin:16px;display:flex;flex-direction:column;gap:10px}
+  .entry-card{width:100%;display:flex;align-items:center;gap:12px;padding:15px 16px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:.18s}
+  .entry-card:active{transform:scale(.985)}
+  .entry-ico{width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px}
+  .ico-red{background:var(--bad-bg)}
+  .ico-blue{background:var(--primary-l)}
+  .entry-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .entry-txt b{font-size:15px;color:var(--ink)}
+  .entry-txt small{font-size:11px;color:var(--sub)}
+  .entry-arrow{color:#b9bec9;font-size:24px;line-height:1}
+
+  /* ---------- 二级页面通用 ---------- */
+  .sub-head{display:flex;align-items:center;gap:10px;padding:16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .sub-back{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+  .sub-head h2{flex:1;min-width:0;margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub-act{border:0;background:var(--primary-l);color:var(--primary);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer}
+  .sub-act.danger{background:var(--bad-bg);color:var(--bad)}
+  .empty-state{margin:30px 16px;padding:36px 20px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);text-align:center;color:var(--sub);font-size:14px;line-height:1.8}
+  .empty-state .big{font-size:34px;display:block;margin-bottom:8px;opacity:.75}
+
+  /* ---------- 错题本 ---------- */
+  .wb-summary{display:flex;gap:10px;margin:14px 16px}
+  .wb-summary div{flex:1;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:13px;text-align:center}
+  .wb-summary b{display:block;font-size:21px;color:var(--bad)}
+  .wb-summary span{font-size:11px;color:var(--sub)}
+  .wb-practice{display:block;width:calc(100% - 32px);margin:0 16px 14px;padding:13px;border:0;border-radius:13px;background:linear-gradient(135deg,#e2564a,#f0786c);color:#fff;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(226,86,74,.25);cursor:pointer}
+  .wb-list{padding:0 16px 28px;display:flex;flex-direction:column;gap:10px}
+  .wb-item{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px}
+  .wb-en{font-size:16px;font-weight:700;color:var(--ink);word-break:break-word}
+  .wb-ph{font-size:12px;color:var(--primary);margin-top:2px}
+  .wb-zh{font-size:14px;color:var(--ink);margin-top:7px;line-height:1.55}
+  .wb-meta{font-size:11px;color:var(--sub);margin-top:7px}
+  .wb-actions{display:flex;gap:8px;margin-top:11px}
+  .wb-actions button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:12px;color:var(--sub);cursor:pointer}
+  .wb-actions button.master{border-color:var(--ok);color:var(--ok);background:var(--ok-bg);font-weight:600}
+
+  /* ---------- 分类词汇卡 ---------- */
+  .cat-picker{padding:14px 16px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cat-card{position:relative;min-height:88px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow);padding:13px 12px;text-align:left;cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between}
+  .cat-card:active{transform:scale(.97)}
+  .cat-no{position:absolute;top:10px;right:11px;font-size:11px;color:#b6bcc8;font-weight:700}
+  .cat-name{font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);padding-right:20px}
+  .cat-num{font-size:11px;color:var(--primary);background:var(--primary-l);align-self:flex-start;padding:3px 8px;border-radius:8px}
+  .cat-edit{position:absolute;top:8px;right:8px;width:26px;height:26px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);font-size:13px;line-height:1;cursor:pointer;padding:0;z-index:2}
+  .cat-edit:active{background:var(--primary-l);color:var(--primary)}
+  .book-card .cat-name{padding-right:28px}
+  .book-edit{width:24px;height:24px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--primary);font-size:12px;line-height:1}
+  .book-edit:hover,.book-edit:active{background:var(--primary-l);color:var(--primary-d)}
+
+  /* ---------- 单词书编辑弹层 ---------- */
+  .edit-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+  .edit-modal.show{display:flex}
+  .edit-backdrop{position:absolute;inset:0;background:rgba(15,18,28,.62)}
+  .edit-panel{position:relative;width:100%;max-width:430px;max-height:80vh;overflow:auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+  .edit-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .edit-head b{font-size:16px;color:var(--ink)}
+  .edit-close{width:28px;height:28px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);font-size:15px;cursor:pointer}
+  .edit-cat{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;background:#fff}
+  .edit-cat-t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
+  .edit-cat-t span{flex:1;word-break:break-all}
+  .edit-mod{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);padding:5px 0 5px 10px;border-top:1px dashed var(--line)}
+  .edit-mod span{flex:1;word-break:break-all}
+  .edit-del{border:1px solid #f3c2c2;background:#fff5f5;color:#d9534f;border-radius:8px;padding:4px 8px;font-size:11px;cursor:pointer;flex:none}
+  .edit-del:hover{background:#ffe9e9}
+  .edit-hint{font-size:12px;color:var(--sub);line-height:1.7;margin:4px 0 12px}
+  .edit-del-book{width:100%;border:1px solid #e8b4b4;background:#fff5f5;color:#c9302c;border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:6px}
+  .edit-rename{border:1px solid #c9d3ff;background:var(--primary-l);color:var(--primary);border-radius:8px;padding:4px 8px;font-size:11px;cursor:pointer;flex:none}
+  .edit-rename:hover{background:#e3e9ff}
+  .edit-ren-book{width:100%;border:1px solid #c9d3ff;background:var(--primary-l);color:var(--primary);border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:6px}
+  .browse-tools{padding:8px 16px 6px;position:sticky;top:62px;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+  .browse-count{font-size:11px;color:var(--sub);margin-bottom:6px}
+  .browse-search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px;outline:none}
+  .browse-search:focus{border-color:var(--primary)}
+  .mini-actions{display:flex;gap:8px;margin-top:6px}
+  .mini-actions button{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:6px;font-size:11px;cursor:pointer}
+  /* 需求2：下级分类筛选 */
+  .mod-filter-wrap{margin-top:8px;position:relative}
+  .mod-filter-btn{width:100%;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:7px;font-size:11.5px;cursor:pointer;text-align:left}
+  .mod-filter-btn.on{border-color:var(--primary);color:var(--primary);background:var(--primary-l);font-weight:600}
+  .mod-filter-list{display:none;flex-wrap:wrap;gap:6px;margin-top:6px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:9px;max-height:210px;overflow-y:auto}
+  .mod-filter-list.show{display:flex}
+  .mod-filter-list button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:5px 9px;font-size:11.5px;cursor:pointer}
+  .mod-filter-list button.on{border-color:var(--primary);color:var(--primary);background:var(--primary-l);font-weight:600}
+  .mod-filter-list.sub-filter-box{background:var(--primary-l);border-color:var(--primary-l)}
+  .word-cards{padding:0 0 24px;display:flex;flex-direction:column;gap:0}
+  .bw-group{font-size:11px;color:var(--sub);font-weight:700;padding:8px 16px 4px;background:var(--bg);border-top:1px solid var(--line)}
+  .bw-card{background:var(--card);padding:0 16px;min-height:44px;display:flex;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  .bw-card:active{background:#f7f8fc}
+  .bw-row{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr) 26px 26px;align-items:center;gap:8px;width:100%;min-height:44px;padding:7px 0}
+  .bw-side{position:relative;display:block;min-width:0;line-height:1.4;overflow:visible;word-break:break-word}
+  .bw-en .bw-word{font-size:15px;font-weight:600;color:var(--ink)}
+  .bw-phon{font-size:10.5px;color:var(--primary);margin-left:6px}
+  .bw-zh{font-size:13px;color:var(--ink)}
+  .bw-side.masked{height:24px;border-radius:5px;background:#eef0f4;color:transparent;user-select:none;-webkit-user-select:none}
+  .bw-side.masked>*{visibility:hidden}
+  .bw-side.masked::after{content:'';position:absolute;inset:0;border-radius:5px;background:#eef0f4}
+  .bw-eye{width:26px;height:26px;flex:none;border:1px solid var(--line);border-radius:7px;background:#fff;color:#9aa0ac;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .bw-add{width:26px;height:26px;flex:none;border:1px solid var(--line);border-radius:7px;background:#fff;color:#9aa0ac;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .bw-add.in{border-color:var(--warn,#e6a23c);color:var(--warn,#e6a23c);background:#fff8ec}
+  .bw-card.is-open .bw-eye{border-color:var(--ok);color:var(--ok)}
+
+  /* ---------- 六级易错词汇更新 ---------- */
+  .upd-btn{display:block;width:calc(100% - 32px);margin:0 16px 4px;padding:13px;border:0;border-radius:14px;background:#fff;border:2px solid var(--primary);color:var(--primary);font-size:14px;font-weight:700;cursor:pointer}
+  .upd-btn:active{transform:scale(.985)}
+  .upd-hint{text-align:center;color:var(--sub);font-size:11px;margin:4px 16px 18px}
+  .upd-input{display:none}
+
+  /* ---------- 登录 ---------- */
+  .login-screen{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;background:linear-gradient(160deg,#4f6ef7 0%,#6b86ff 42%,#f5f6fa 42.1%)}
+  .login-screen.active{display:flex}
+  .login-box{width:100%;max-width:400px;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(31,37,51,.18);padding:26px 22px 22px;position:relative}
+  .login-corner{position:absolute;top:16px;right:18px}
+  .login-corner button{border:0;background:transparent;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px}
+  .inline-link{border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:600;cursor:pointer;padding:0 2px;text-decoration:underline}
+  .login-logo{text-align:center;margin-bottom:20px}
+  .login-logo .em{font-size:40px;display:block;margin-bottom:8px}
+  .login-logo h1{margin:0;font-size:21px;color:var(--ink)}
+  .login-logo p{margin:6px 0 0;font-size:12px;color:var(--sub)}
+  .login-tabs{display:flex;background:var(--bg);border-radius:11px;padding:4px;gap:4px;margin-bottom:18px}
+  .login-tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;font-size:14px;font-weight:600;color:var(--sub)}
+  .login-tabs button.on{background:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(79,110,247,.3)}
+  .login-field{margin-bottom:13px}
+  .login-field label{display:block;font-size:12px;color:var(--sub);margin:0 0 6px 2px;font-weight:600}
+  .login-field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-size:15px;color:var(--ink);background:#fff;outline:none}
+  .login-field input:focus{border-color:var(--primary)}
+  .login-field .field-hint{font-size:11px;color:var(--sub);line-height:1.5;margin-top:6px}
+  .code-row{display:flex;gap:8px}
+  .code-row input{flex:1;min-width:0}
+  .code-btn{flex:none;border:1px solid var(--primary);background:var(--primary-l);color:var(--primary);border-radius:11px;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .code-btn:disabled{opacity:.5;cursor:default}
+  .login-submit{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(135deg,#4f6ef7,#6b86ff);color:#fff;font-size:16px;font-weight:700;margin-top:6px;cursor:pointer}
+  .login-submit:disabled{opacity:.6}
+  .login-msg{font-size:12px;color:var(--bad);min-height:16px;margin-top:9px;text-align:center;line-height:1.5}
+  .login-foot{text-align:center;font-size:11px;color:var(--sub);margin-top:16px;line-height:1.7}
+  .user-bar{display:flex;align-items:center;gap:8px;padding:11px 22px;margin:0 -22px 0;background:rgba(23,42,120,.28);color:#fff;font-size:12px}
+  .user-bar .u-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .user-bar button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:8px;padding:6px 11px;font-size:11px;cursor:pointer;flex:none;font-weight:600}
+  .sync-dot{width:7px;height:7px;border-radius:50%;background:#8fe3b6;flex:none}
+  .sync-dot.busy{background:#ffd479}
+  .sync-dot.err{background:#ff9c94}
+  .phone-err{font-size:11px;color:var(--bad);margin:5px 0 0 2px;min-height:13px}
+  .remember-row{display:flex;align-items:center;gap:8px;margin:2px 0 8px;padding:0 2px;font-size:12.5px;color:var(--sub);cursor:pointer;user-select:none}
+  .remember-row input{width:16px;height:16px;accent-color:var(--primary);margin:0;flex:none}
+  /* 安装到手机提示条 */
+  .install-bar{display:none;align-items:center;gap:10px;margin:0 16px 12px;padding:11px 13px;background:linear-gradient(135deg,#eef1ff,#f5f0ff);border:1px solid #dfe4ff;border-radius:13px}
+  .install-bar.show{display:flex}
+  .install-bar .ib-ico{font-size:22px;flex:none}
+  .install-bar .ib-txt{flex:1;min-width:0;font-size:12px;color:var(--ink);line-height:1.45}
+  .install-bar .ib-txt b{color:var(--primary)}
+  .install-bar button{flex:none;border:0;background:var(--primary);color:#fff;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  .install-bar .ib-x{flex:none;border:0;background:transparent;color:var(--sub);font-size:18px;padding:2px 4px;cursor:pointer}
+  .ios-tip{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(31,37,51,.95);color:#fff;padding:16px 18px calc(16px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6;display:none}
+  .ios-tip.show{display:block}
+  .ios-tip .close{float:right;margin:-4px 0 0 12px;font-size:20px;color:#fff;background:none;border:0;cursor:pointer}
+  .user-bar button.inst-btn{background:rgba(255,255,255,.28)}
+  .user-bar button.sync-pill{background:rgba(255,255,255,.14);font-weight:500;min-width:64px;text-align:center}
+  .user-bar button.sync-pill.busy{background:rgba(255,212,121,.30)}
+  .user-bar button.sync-pill.err{background:rgba(255,156,148,.30)}
+  .relogin-bar{display:none;align-items:center;gap:10px;padding:9px 14px;background:#fff8e6;border-bottom:1px solid #ffe0a3;color:#8a5300;font-size:12px;line-height:1.45}
+  .relogin-bar .rl-txt{flex:1;min-width:0}
+  .relogin-bar button{border:0;background:#ff9f1c;color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
+
+  /* ---------- 例句 ---------- */
+  .bw-row{grid-template-columns:minmax(110px,36%) minmax(0,1fr) 26px 26px 26px}
+  .bw-ex{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#b6bcc8;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .bw-ex.has{border-color:#c9d3ff;color:var(--primary);background:var(--primary-l)}
+  .bw-ex:active{background:#e3e9ff}
+  .ex-en{position:relative;color:#2b3342;font-size:15px;line-height:1.6;word-break:break-word;overflow-wrap:break-word;padding-right:34px}
+  .ex-en .ex-speak{position:absolute;right:0;top:0;width:26px;height:26px;border:0;background:var(--primary-l);color:var(--primary);border-radius:50%;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .ex-zh{color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px;word-break:break-word}
+  .feedback .ex-en,.feedback .ex-zh{font-size:13px;color:inherit}
+  .feedback .ex-en{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12)}
+  .feedback .ex-en .ex-speak{background:rgba(255,255,255,.7);color:var(--primary)}
+  .feedback .ex-zh{opacity:.85;margin-top:4px}
+  /* ---------- 单词详情页 ---------- */
+  .detail-body{padding:26px 22px 40px;max-width:560px;width:100%;box-sizing:border-box;margin:0 auto;overflow:hidden}
+  .dt-word{font-size:44px;font-weight:800;color:#222a3a;line-height:1.15;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;overflow:hidden}
+  .dt-word-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.5px;display:block}
+  .dt-star{flex:none;width:42px;height:42px;border:0;background:transparent;font-size:32px;line-height:1;color:#c9ced9;cursor:pointer;padding:0;transition:.15s}
+  .dt-star.on{color:#ffb400}
+  .dt-phon{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--sub);font-size:18px}
+  .dt-speak{width:30px;height:30px;border:0;background:var(--primary-l);color:var(--primary);border-radius:50%;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .dt-zh{margin-top:22px;font-size:17px;color:#2b3342;line-height:1.7}
+  .dt-zh .pos{color:#9aa0ac;margin-right:8px;font-style:italic;font-weight:600}
+  .dt-ex-section{margin-top:34px}
+  .dt-ex-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--primary)}
+  .dt-ex-title{display:inline-block;font-size:17px;font-weight:700;color:#2b3342;padding-bottom:8px;border-bottom:0}
+  .dt-more{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--primary);text-decoration:none;background:var(--primary-l);border-radius:8px;padding:5px 10px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .dt-more:active{background:#e3e9ff}
+  .dt-dict-inline{margin-left:8px;font-size:12px;color:var(--primary);text-decoration:none;background:var(--primary-l);border-radius:7px;padding:3px 8px;white-space:nowrap}
+  /* ---------- 应用内词典面板（iframe 内嵌金山词霸） ---------- */
+  .dict-panel{position:fixed;inset:0;z-index:200;background:#fff;display:none;flex-direction:column}
+  .dict-panel.open{display:flex}
+  .dict-panel-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:50px;padding:0 8px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .dict-panel-head .dp-back{border:0;background:none;font-size:28px;line-height:1;color:var(--primary);padding:2px 8px;cursor:pointer}
+  .dict-panel-head .dp-title{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dict-panel-head .dp-open{border:0;background:var(--primary-l);color:var(--primary);font-size:12px;padding:7px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .dict-panel-body{flex:1 1 auto;position:relative;overflow:hidden}
+  .dict-panel-body iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+  .dp-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--sub);font-size:13px;background:#fff;pointer-events:none;text-align:center;padding:20px}
+  .dict-panel.loaded .dp-loading{display:none}
+  .dt-ex-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .dt-ex-card .ex-en{font-size:17px}
+  .dt-ex-card .ex-zh{font-size:15px}
+  .ex-en .hl{color:var(--primary);font-weight:700}
+  /* ---------- 单词书下拉 ---------- */
+  .book-select{width:100%;appearance:none;-webkit-appearance:none;padding:10px 34px 10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;color:var(--ink);font-size:13px;outline:none;cursor:pointer}
+  .book-select:focus{border-color:var(--primary)}
+  /* ---------- 选择页搜索框 ---------- */
+  .picker-search{padding:12px 16px 0;position:sticky;top:62px;z-index:8;background:var(--bg)}
+  .picker-search input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:13px;outline:none}
+  .picker-search input:focus{border-color:var(--primary)}
+</style>
+</head>
+<body data-page-node-id="fx4de05AIAAQoJ8L46n0Of">
+<!-- ===== 登录 ===== -->
+<div class="login-screen active" id="loginScreen" data-page-node-id="91P7ZQNu962OtDNSuqqBvS">
+  <!-- ===== 登录视图 ===== -->
+  <div class="login-box" id="loginView" data-page-node-id="dBeLXDpUqUzp3NOEEllX5G">
+    <div class="login-corner"><button type="button" id="gotoSignup">注册</button></div>
+    <div class="login-logo" data-page-node-id="EaAOuBGvYvhVm2nIZErA0L"><span class="em" data-page-node-id="CpAbMBk9k0BHQg90m5MU9p">📚</span><h1 data-page-node-id="cXoRkVEhtt8xM0wwRx18PY">记词本</h1><p data-page-node-id="NLmwoolLo78sqhYSVhToKI">登录后，单词书与学习进度跟随你的账号</p></div>
+    <div class="login-tabs" id="loginTabs" data-page-node-id="5pyyVzJLPEpwLWGVCSJXLT">
+      <button type="button" data-v="password" class="on" data-page-node-id="lAKnFj7AyaiACVDgk68cyP">密码登录</button>
+      <button type="button" data-v="code" data-page-node-id="xK2nFj7AyaiACVDgk68cyQ">验证码登录</button>
+    </div>
+    <div class="login-field" data-page-node-id="S6Ce7HiQuN3h34uYy296EK"><label data-page-node-id="26OtKaz4AdHB8gj6CkZVFB">手机号</label><input id="lgPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel" data-page-node-id="iEY9DDU2W5Zk3J5jcIHKF8"><div class="phone-err" id="phoneErr" data-page-node-id="E6rjq0WNQa6FKY2ymCRl5G"></div></div>
+    <div class="login-field" id="codeField" style="display:none" data-page-node-id="YVqjFYYD8u9EC1YbqemlmD"><label data-page-node-id="dVQhh7dQKYvVBzmHxGmsTw">短信验证码</label><div class="code-row" data-page-node-id="ba8B1CtO8DByFDCqusbWrL"><input id="lgCode" type="text" inputmode="numeric" maxlength="6" placeholder="验证码" data-page-node-id="Aj4yyabW8QNTdLTG9smZUT"><button type="button" class="code-btn" id="sendCodeBtn" data-page-node-id="dHmgJsPmA3r1Osk7wVsYPt">获取验证码</button></div><div class="field-hint">验证码登录不保存密码，令牌过期后需要再登录一次；常用设备建议用密码登录并勾选「30 天内免登录」</div></div>
+    <div class="login-field" id="pwdField" data-page-node-id="ZzppTCblixDCA4TBdYtasc"><label data-page-node-id="Ibg0smCGIxnaulQ0a0se2f" id="pwdLabel">密码</label><input id="lgPwd" type="password" placeholder="至少 6 位密码" autocomplete="current-password" data-page-node-id="ATpVAFFVjX7NL9Ux6OGS9R"></div>
+    <div class="login-field" id="confirmField" style="display:none"><label>确认密码</label><input id="lgPwd2" type="password" placeholder="请再输入一次密码" autocomplete="new-password"></div>
+    <label class="remember-row" for="lgRemember"><input type="checkbox" id="lgRemember" checked><span>30 天内免登录（记住本机登录状态）</span></label>
+    <button type="button" class="login-submit" id="lgSubmit" data-page-node-id="Gku8ZLPWnvAyafPIcaBBdw">登录</button>
+    <div class="login-msg" id="lgMsg" data-page-node-id="wb6ntKiWrBdXfGDQXjerd7"></div>
+    <div class="login-foot" data-page-node-id="uO28CHwTzs3AnDRrBZUbW4">手机号即账号 · 手机号注册需短信验证并确认密码<br data-page-node-id="dELRyp1hSREHPUmkT1yi29">进度与上传的单词书自动保存在云端，任意设备登录即可继续</div>
+  </div>
+
+  <!-- ===== 注册视图（独立界面） ===== -->
+  <div class="login-box" id="signupView" style="display:none">
+    <div class="login-corner"><button type="button" id="backLogin">返回登录</button></div>
+    <div class="login-logo"><span class="em">📝</span><h1>注册账号</h1><p>手机号即账号，注册后进度自动上云</p></div>
+    <div class="login-field"><label>手机号</label><input id="sgPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel"><div class="phone-err" id="sgPhoneErr"></div></div>
+    <div class="login-field"><label>短信验证码</label><div class="code-row"><input id="sgCode" type="text" inputmode="numeric" maxlength="6" placeholder="验证码"><button type="button" class="code-btn" id="sgSendCode">获取验证码</button></div></div>
+    <div class="login-field"><label>设置密码</label><input id="sgPwd" type="password" placeholder="至少 6 位密码" autocomplete="new-password"></div>
+    <div class="login-field"><label>确认密码</label><input id="sgPwd2" type="password" placeholder="请再输入一次密码" autocomplete="new-password"></div>
+    <button type="button" class="login-submit" id="sgSubmit">注册并登录</button>
+    <div class="login-msg" id="sgMsg"></div>
+    <div class="login-foot">已有账号？<button type="button" id="sgBackLogin" class="inline-link">返回登录</button></div>
+  </div>
+</div>
+<div id="app" style="display:none" data-page-node-id="mHdEOqWyi6MW5DJCHCCGJX">
+
+  <!-- 登录过期提示条：本机记录不丢，点一下重新登录后自动补传 -->
+  <div id="reloginBar" class="relogin-bar">
+    <span class="rl-txt" id="reloginTxt">登录状态已过期，本机记录已保留</span>
+    <button type="button" id="reloginBtn">重新登录</button>
+  </div>
+
+  <!-- ===== 首页 ===== -->
+  <div class="screen active" id="home" data-page-node-id="ygM0oBuxvs7oEUIDqXT9Jr">
+    <div class="home-head" data-page-node-id="yPsVDTrGTNRvuKkEWni6Op">
+      <div class="user-bar" data-page-node-id="kRZsW6aQHb02GLQI0VyAEz"><span class="sync-dot" id="syncDot" data-page-node-id="8PAtbt8RwfZjdmA7roUQ3I"></span><span class="u-name" id="userLabel" data-page-node-id="D8mlxkpsEwnfLVrdO6GhV3">未登录</span><button type="button" id="installBtn" class="inst-btn" style="display:none">安装</button><button type="button" id="syncNowBtn" class="sync-pill" title="所有操作都会自动同步，无需手动点击" data-page-node-id="lk81B8GJCJr2PoYFDZAfkC">已同步</button><button type="button" id="logoutBtn" data-page-node-id="jD3FEEo6kU7l7DeJoGSzNc">退出</button></div>
+      <h1 data-page-node-id="i8CPWs9i1EDN9KCvfUV6Ow">记词本</h1>
+      <p data-page-node-id="PDQbLxientgB1T4I63ag5p">测测你的掌握程度</p>
+    </div>
+    <div class="install-bar" id="installBar"><span class="ib-ico">📲</span><span class="ib-txt" id="installTxt">安装到手机主屏，像 App 一样全屏使用</span><button type="button" id="installBarBtn">安装</button><button type="button" class="ib-x" id="installBarX" aria-label="关闭">×</button></div>
+    <div class="stat-row" data-page-node-id="L0YDeDeNe95b35dFEPaE8o">
+      <div class="stat" data-page-node-id="aXTVGRMh7mVs6E91JNvq1Z"><div class="num" id="stTotal" data-page-node-id="0YFeSn2QYHHOK0v22SeqxK">0</div><div class="lbl" data-page-node-id="LGtP0cDAZGYtiMWT4mrs5B">词库总量</div></div>
+      <div class="stat" data-page-node-id="uNEgMO9Qro1TZvhY4kQg7G"><div class="num" id="stDone" data-page-node-id="p8GDwMnwvutWSakj1yPVpF">0</div><div class="lbl" data-page-node-id="zhS7sr1ExmDhhMlOwUPByD">已测试</div></div>
+      <div class="stat" data-page-node-id="NWrXqpGiSDwux0mVgX3iiC"><div class="num" id="stRate" data-page-node-id="33Il4n2Zlnhx0ysJmAZ0TH">0%</div><div class="lbl" data-page-node-id="VdtS1FOPszqQ4ooW9Fo4QE">总正确率</div></div>
+    </div>
+    <div class="entry-grid" data-page-node-id="idbtTNB8yEFQOLkRRFcpx7">
+      <button class="entry-card" id="openWrongBook" data-page-node-id="IQ0HHpwyv8I4goqN9X8fB5">
+        <span class="entry-ico ico-red" data-page-node-id="02ThlPFYbzpZqVf2M7Ggfl">📕</span>
+        <span class="entry-txt" data-page-node-id="KeOaAkPAXxj8cmviSddekj"><b data-page-node-id="rBuiXtlNZ8Y5XjHWnfZNlR">错题本</b><small id="homeWrongCount" data-page-node-id="bk7sSZsfZyGox2PdkNFobS">暂无错题</small></span>
+        <span class="entry-arrow" data-page-node-id="RatjbWDcPMlfKkKFzhch7B">›</span>
+      </button>
+      <button class="entry-card" id="openBrowse" data-page-node-id="yVlLOv5mNpcnFBe4Ae26P7">
+        <span class="entry-ico ico-blue" data-page-node-id="fRYdL1d0aiUYMDU5dT6s79">📚</span>
+        <span class="entry-txt" data-page-node-id="sEeIaHNqn0JT00kHe1PWuP"><b data-page-node-id="sjxCT0cyqjTeDEZbzTs8OQ">分类词汇卡</b><small data-page-node-id="EswDE0OdDALt5HQ6LefnJP">按大类浏览 · 遮罩背词</small></span>
+        <span class="entry-arrow" data-page-node-id="H9NGcoBDJGUON3JWjl8TEz">›</span>
+      </button>
+    </div>
+    <div class="section" data-page-node-id="vC1gU0SlxOKb1rVmOYzQqp">
+      <h2 data-page-node-id="08BzZfXYgIdtNGWMkEsw8F">测验方向</h2>
+      <div class="seg" id="dirSeg" data-page-node-id="SH1EH7d9iNeDTGtL2Nj3y4">
+        <button data-v="en2zh" class="on" data-page-node-id="0L45nX6ZNQFpl8MIDiJCKa">看英文选中文</button>
+        <button data-v="zh2en" data-page-node-id="73NUXD584fEuWbQrNRAWPG">看中文选英文</button>
+        <button data-v="mix" data-page-node-id="2gsEBmHuXlCKZZYFIKEmC3">混合</button>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="lBvjZu3HwuFsB6WdfAE9EB">
+      <h2 data-page-node-id="038Beuq6125DmkQt3RDpAq">题目范围</h2>
+      <div class="chip-wrap" id="scopeChips" data-page-node-id="tLgBcU7f9GrHANnTCP2AsD">
+        <button class="chip on" data-v="all" data-page-node-id="4LC5urNovBzuKXcz7VJ4Jh">全部单词</button>
+        <button class="chip" data-v="cat" data-page-node-id="HXbRTxrvT9fgPcCMidGpvo">单词书</button>
+        <button class="chip" data-v="wrong" data-page-node-id="X56fWKy9MEzmIjeOUSQmYN">错题重练</button>
+      </div>
+      <div class="scope-box" id="scopeBox" data-page-node-id="NTvZE95CvQl7y01l3ZoaKz">
+        <div id="catScopeWrap" data-page-node-id="EEqWP5YYSHxOqVqv7owCAt">
+          <div class="scope-book" data-page-node-id="O0oXGEhaKljQhMJn0kaB2K">
+            <span class="scope-book-lbl" data-page-node-id="9uLEK7npEDGuLozLGrcCvU">单词书</span>
+            <select class="book-select" id="bookSeg" data-page-node-id="1ekQqbYMDj46SBZ0cYpfFr"></select>
+          </div>
+          <div class="scope-actions" data-page-node-id="mjhSxlDhCmULByl3rnbeva">
+            <button type="button" class="chip" id="selAllBtn" data-page-node-id="rLE8NSR1aMuWa1gRy9nsY1">全选</button>
+            <button type="button" class="chip" id="selClearBtn" data-page-node-id="zUeKP7hg0kV4DhZHu891OE">清空</button>
+            <span class="scope-count" id="scopeSelCount" data-page-node-id="F8BkRwYgAjPqoQGDAPmJLJ">已选 0</span>
+          </div>
+          <div class="scope-list" id="scopeList" data-page-node-id="5XjKTwGQA6uPcdrvkfMxyT"></div>
+          <div id="scopeLinkWrap" style="display:none" data-page-node-id="Gbh01ZUPadmE9urqSBqvZX">
+            <div class="scope-link-title" data-page-node-id="s3LJdEvoQG36j9hjBWzI2n">关联模块（随所选大类自动更新）<span class="scope-count" id="scopeLinkCount" data-page-node-id="b484iGj7ilKRPxiBHCaVwv"></span></div>
+            <div class="scope-actions" data-page-node-id="2cNarzRGaAfhoaKFR0ER6b">
+              <button type="button" class="chip" id="linkAllBtn" data-page-node-id="osIBIeQuyKVSCKEWOqcU4h">全选</button>
+              <button type="button" class="chip" id="linkClearBtn" data-page-node-id="mn4BX1AbAGmeseLgJpQhXc">清空</button>
+            </div>
+            <div class="scope-list" id="scopeLinkList" data-page-node-id="vE8xb5nkFfhAwD6YHSvAYh"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="YZevTqktgEukdjQGrFF6rU">
+      <h2 data-page-node-id="NnptJ4a1Ck38ecjYAIqqpN">本轮题数</h2>
+      <div class="chip-wrap" id="countChips" data-page-node-id="7IgdeoBKBDDv8QWDD2srEr">
+        <button class="chip" data-v="10" data-page-node-id="0FoQJYPDTBEuYHDQncIRK1">10 题</button>
+        <button class="chip on" data-v="20" data-page-node-id="fgM8tlGClKgLhGOJUlytjE">20 题</button>
+        <button class="chip" data-v="50" data-page-node-id="n1IfPIjG28Zc3D62fb1ZpY">50 题</button>
+        <button class="chip" data-v="100" data-page-node-id="KtqHKgjJQdqnsz8nnXPbHF">100 题</button>
+        <button class="chip" data-v="all" data-page-node-id="vJn7u3OG0zC8jCuekpDzox">全部</button>
+      </div>
+    </div>
+    <div class="section" data-page-node-id="W0k0OGHp5dHmSvZpWUxuoU">
+      <h2 data-page-node-id="lPcDW2WuHp0O5Uo4PQeQe9">单词书 · 自动更新</h2>
+      <p style="font-size:12px;color:var(--sub);margin:0 0 10px;line-height:1.7" data-page-node-id="aEsUYiLQExhT1Ypnw7RaRo">上传 Excel，<b data-page-node-id="XLaHuY7R8di0usXovtziLn">sheet 名就是单词书名字</b>，必须包含「排名 / 单词 / 音标 / 释义 / 例句」五列（例句列可留空）；若再有「大类」「模块」两列，会自动按 单词书 → 大类 → 模块 分层。同名 sheet 再次上传只补充新词，已有词不变。</p>
+      <div class="io-row">
+        <button class="chip" id="yellowUpdBtn" data-page-node-id="VKPlLMBXr1GkA5KMvee8RO">⬇ 导入 · 选择单词 Excel</button>
+        <button class="chip" id="exportBookBtn">⬆ 导出 · 选择单词本</button>
+      </div>
+      <input type="file" id="yellowFile" accept=".xlsx,.xls" style="display:none" data-page-node-id="OummRjAM1DJHDZJjSorNVB">
+      <div class="update-status" id="updateStatus" data-page-node-id="nIg3DFRAu2AXwHdeI0EL2N"></div>
+    </div>
+    <button class="btn-main" id="startBtn" data-page-node-id="UWcvP0bH95E17pf5zb4avM">开始测验</button>
+    <p class="hint" data-page-node-id="6FFh5nb3pF2nga7EOhkzdj">答题即时判分 · 进度自动保存在本机 · 支持添加到主屏幕当 App 用</p>
+  </div>
+
+  <!-- ===== 错题本 ===== -->
+  <div class="screen" id="wrongbook" data-page-node-id="SXWaDtWA8rt1DM2FsXPD6I">
+    <div class="sub-head" data-page-node-id="HSxJOOESbjdrra7ev7i8Bc">
+      <button class="sub-back" id="wrongBookBack" data-page-node-id="oxw3FJMxwbrfrvdpEOgxZZ">‹</button>
+      <h2 data-page-node-id="reVLxGUyaIMQv4wAge7LAC">错题本</h2>
+      <button class="sub-act danger" id="clearWrong" data-page-node-id="TBzJDmwqspg26azrFyB8xk">清空</button>
+    </div>
+    <div class="wb-summary" data-page-node-id="z4kGZTQSDpKWTZNwnwyFaj">
+      <div data-page-node-id="JMD33ovqkcOIfcJeMuehQd"><b id="wbCount" data-page-node-id="RGi9AIGtUmhTmrDSzgeov3">0</b><span data-page-node-id="3pfeECbcSOkRZCqFDrCAJO">待巩固单词</span></div>
+      <div data-page-node-id="FWuxHOer1zocqKsOxTcrlf"><b id="wbTimes" data-page-node-id="y0hsfH8FACXrCISVc2sT2N">0</b><span data-page-node-id="NtUarYaLXbKvx9JDbFF2Fe">累计答错次数</span></div>
+    </div>
+    <button class="wb-practice" id="wbPractice" data-page-node-id="M5C7T2SZLAGPOIBDgsHQl3">开始错题重练</button>
+    <div class="wb-list" id="wbList" data-page-node-id="9ZfyTXupfMX7gitzlBVmW3"></div>
+  </div>
+
+  <!-- ===== 分类词汇卡 ===== -->
+  <div class="screen" id="browse" data-page-node-id="79OAT2O1mjwvfTQTmJ5M1I">
+    <div class="sub-head" data-page-node-id="Z7ZJLaPBs36aAqqM8fKgDa">
+      <button class="sub-back" id="browseBack" data-page-node-id="IYKuxKI4n6Yp2g9AY8GxnD">‹</button>
+      <h2 id="browseTitle" data-page-node-id="YESCN7bHTcWXf4QJrqMJMn">选择单词书</h2>
+      <button class="sub-act" id="browseHome" data-page-node-id="wfmebk09KikvcI4bN2whYX">首页</button>
+    </div>
+    <div class="picker-search" id="bookSearchWrap"><input id="bookSearch" type="search" placeholder="搜索单词书，或书中英文单词" autocomplete="off"></div>
+    <div class="cat-picker" id="bookPicker" data-page-node-id="xs9lkAbFkkNaVzH0xGz200"></div>
+    <div class="picker-search" id="catSearchWrap" style="display:none"><input id="catSearch" type="search" placeholder="搜索大类，或中英文单词" autocomplete="off"></div>
+    <div class="cat-picker" id="catPicker" style="display:none" data-page-node-id="aSMjDzi8xAAbCnOR5RN0aJ"></div>
+    <div id="browseContent" style="display:none" data-page-node-id="GoqvB3HDEVPaiXCS0y1OIe">
+      <div class="browse-tools" data-page-node-id="fgizWzFlYUNruTKoY9115P">
+        <div class="browse-count" id="browseCount" data-page-node-id="wyOWZbJhtTOeI6FFfFReMm"></div>
+        <input class="browse-search" id="browseSearch" type="search" placeholder="在本类中搜索英文或中文" autocomplete="off" data-page-node-id="M4SpCz5J5pRxM75QoGp88m">
+        <div class="seg" id="viewSeg" style="margin-top:9px" data-page-node-id="vBTVlU9xtlNZ90GDhsY5og">
+          <button data-v="both" class="on" data-page-node-id="DvB1WXdeBByys9p2VtGb47">全部显示</button>
+          <button data-v="zh" data-page-node-id="nnGa5SBjOko2aCROGeGmRY">只看中文</button>
+          <button data-v="en" data-page-node-id="4SJIMBCowp8KHI3TQvJ7zi">只看英文</button>
+        </div>
+        <div class="mini-actions" data-page-node-id="V9todi9fO1AHHNsLdEITDt">
+          <button id="orderToggle" data-page-node-id="qDNIHURRUF2ZtsBamaj2wJ">🔀 乱序：开</button>
+          <button id="revealAll" data-page-node-id="27fEeIxsRzKo24LMvE8tzr">全部展开</button>
+          <button id="hideAll" data-page-node-id="rDLhaBAoKT7gPUnYdwWbee">全部收起</button>
+        </div>
+        <div class="mod-filter-wrap" id="modFilterWrap" style="display:none">
+          <button class="mod-filter-btn" id="modFilterBtn" type="button">▦ 下级分类：全部 ▾</button>
+          <div class="mod-filter-list" id="modFilterList"></div>
+          <div class="mod-filter-list sub-filter-box" id="subFilterList"></div>
+        </div>
+      </div>
+      <div class="word-cards" id="wordCards" data-page-node-id="peY3DjFVCecF33OTDN2iQq"></div>
+    </div>
+  </div>
+
+  <!-- ===== 单词详情 ===== -->
+  <div class="screen" id="detail" data-page-node-id="dtScr01">
+    <div class="sub-head">
+      <button class="sub-back" id="detailBack">‹</button>
+      <h2 id="detailTitle">单词详情</h2>
+      <button class="sub-act" id="detailHome">首页</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
+  <!-- ===== 答题 ===== -->
+  <div class="screen" id="quiz" data-page-node-id="b8CXyQfn9fZweHHo3PJefu">
+    <div class="quiz-top" data-page-node-id="4rKeG66S8bI9XPvpUoKAWn">
+      <button class="icon-btn" id="quitBtn" data-page-node-id="SVCuJ4IdleuNRxWlKw6VAA">✕</button>
+      <div class="progress" data-page-node-id="T2WJMe35sV4Cv1lNdtGHPe">
+        <div class="bar" data-page-node-id="iU1RluODhz9settdz1oC4N"><div class="fill" id="pFill" style="width:0%" data-page-node-id="CVfMGkE1xvZy3OKrnYcoDc"></div></div>
+        <div class="txt" data-page-node-id="XfUyex2CbpLfAZcg6ftpkG"><span id="pTxt" data-page-node-id="tBhxixe8WpSNE6MfxY65hr">第 1 / 20 题</span><span id="pScore" data-page-node-id="H7rNhmIrl5qE0LbEawSvjt">✓ 0</span></div>
+      </div>
+    </div>
+    <div class="q-card" data-page-node-id="wNWV3kxssFMt57Lsm6c4CA">
+      <div class="q-tag" id="qTag" data-page-node-id="fqHYaULzaJwGyssvGN8lDS">看英文选中文</div>
+      <div class="q-word" id="qWord" data-page-node-id="3lQd8Le5Kxvr2ewM2mHV4S">—</div>
+      <div class="q-ph" id="qPh" data-page-node-id="JmSoEDeKhZbcCB0SjIyNTg"></div>
+    </div>
+    <div class="opts" id="opts" data-page-node-id="q7jCIvrb7eREIcj13XLOw1"></div>
+    <div class="feedback" id="feedback" data-page-node-id="wCyqI8lxOtZ01qEFkgHEJX"></div>
+    <div class="quiz-foot" data-page-node-id="AF2rHwBGoGDlELtfiIQwvu"><button class="btn-next" id="nextBtn" data-page-node-id="n6rh3tZqxXJ8c5sRuFN3lm">下一题 →</button></div>
+  </div>
+
+  <!-- ===== 结果 ===== -->
+  <div class="screen" id="result" data-page-node-id="PSBrMC2NZGKvFsnpEYmbsP">
+    <div class="result-head" data-page-node-id="ENwR38xJhL3Hy3UaCt8VpR">
+      <div class="ring" data-page-node-id="zjRL6CEqQ04zryfKRlNIkc">
+        <svg width="130" height="130" data-page-node-id="F0XdqYiHxRY2HmAwZeGhVy">
+          <circle cx="65" cy="65" r="56" fill="none" stroke="#e8eaf0" stroke-width="12" data-page-node-id="RyLiE6AhKeFVz9y7IDSrii"/>
+          <circle id="ringFill" cx="65" cy="65" r="56" fill="none" stroke="#4f6ef7" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" data-page-node-id="Y0U3GdWnPV7bfDKebNeSWo"/>
+        </svg>
+        <div class="rate" id="rRate" data-page-node-id="rEYWcF5iLY60RIE9sYF40Z">0<small data-page-node-id="sUcxAPjZlFFsu5hsHAdEv3">%</small></div>
+      </div>
+      <h2 id="rComment" data-page-node-id="F6KgZprj31TmUm0J0n2R7w">继续加油！</h2>
+      <p id="rScope" data-page-node-id="9PDwupa5x7xPD7w9Sf64sw">本轮测验结果</p>
+    </div>
+    <div class="r-stats" data-page-node-id="tkvd6h5skwrmcGMoMh4hcx">
+      <div class="r-stat" data-page-node-id="cGEy4YKp7zV9clTWw3K4fq"><div class="n" style="color:var(--ok)" id="rRight" data-page-node-id="3WLAKPGou9A073MJ6WcNSM">0</div><div class="l" data-page-node-id="07NwLMk1wsn9E7vJHlQuAS">答对</div></div>
+      <div class="r-stat" data-page-node-id="gqlgEiKiAYfoEnrrXN6nwi"><div class="n" style="color:var(--bad)" id="rWrong" data-page-node-id="d6VZKJog9paSxTe6RAyEmd">0</div><div class="l" data-page-node-id="fFTldmQ8ROaUZNHTFph30u">答错</div></div>
+      <div class="r-stat" data-page-node-id="qTCwT1Oj2lLn4MH6CIZTXC"><div class="n" id="rCount" data-page-node-id="6FNekbBrL0YYwGkO6TxLwn">0</div><div class="l" data-page-node-id="diB0MT1w69D4GAWCKzi1bp">总题数</div></div>
+    </div>
+    <div class="wrong-title" id="wrongTitle" data-page-node-id="4UKfk0BfT9ecwdkqf38AvO">错题回顾</div>
+    <div class="wrong-list" id="wrongList" data-page-node-id="jyeafENRfJtGEnhT9t8PAm"></div>
+    <div class="result-btns" data-page-node-id="vVznRFx4ycpSAj1wCCfABn">
+      <button class="btn-ghost" id="backHome" data-page-node-id="8yyNkVozHOyRgOrylhl79u">返回首页</button>
+      <button class="btn-solid" id="retryWrong" data-page-node-id="FR6se2vG38UDeMv59GFbKH">错题重练</button>
+    </div>
+  </div>
+
+  <!-- ===== 单词书编辑 ===== -->
+  <div class="edit-modal" id="editModal" data-page-node-id="rA4GNb9EaAT9RL1xLvWMXa">
+    <div class="edit-backdrop" id="editBackdrop" data-page-node-id="sdpsbezEzLbNNbfa5wASfK"></div>
+    <div class="edit-panel" data-page-node-id="BkZuoCE3ahpGK85TxQa3Li">
+      <div class="edit-head" data-page-node-id="F0po5JnCmCOCNPswYXMChg"><b id="editTitle" data-page-node-id="RdgNscMLwidxEbdRj9ETeK">编辑单词书</b><button class="edit-close" id="editClose" data-page-node-id="aZbH0kX5Rv3HL7NQiMrLNw">✕</button></div>
+      <p class="edit-hint" data-page-node-id="u8jyQLvTD2TvXd9EqkzWFd">可删除该单词书下的大类或模块；删除会连同其中的单词一起移除。此操作不可恢复。</p>
+      <div id="editBody" data-page-node-id="stj2wutZb3mf9zup0GndkQ"></div>
+      <button class="edit-ren-book" id="editRenameBook">✎ 重命名单词书</button>
+      <button class="edit-del-book" id="editDelBook" data-page-node-id="Yy6GMQuuuHLf8O4Bzj3ORM">删除整本单词书</button>
+    </div>
+  </div>
+
+  <!-- ===== 导出单词本弹层 ===== -->
+  <div class="edit-modal" id="exportModal">
+    <div class="edit-backdrop" id="exportBackdrop"></div>
+    <div class="edit-panel">
+      <div class="edit-head"><b>导出单词本</b><button class="edit-close" id="exportClose" aria-label="关闭">✕</button></div>
+      <p class="edit-hint" style="margin:0 0 10px">勾选要导出的单词本，生成与导入格式一致的 Excel（每本一个工作表，含「排名/单词/音标/释义/大类/模块/例句」列）。</p>
+      <div class="exp-actions">
+        <button type="button" id="expAll">☑ 全选</button>
+        <button type="button" id="expNone">☐ 全不选</button>
+      </div>
+      <div id="exportList"></div>
+      <button type="button" class="exp-go" id="expGo">导出所选单词本</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" data-page-node-id="ns25tj8gKCOEn0MG3bOqAx"></div>
+
+  <!-- 应用内词典面板：iframe 内嵌金山词霸，不跳出到浏览器 -->
+  <div class="dict-panel" id="dictPanel">
+    <div class="dict-panel-head">
+      <button type="button" class="dp-back" id="dpBack" title="返回单词详情">‹</button>
+      <div class="dp-title" id="dpTitle">在线词典</div>
+      <button type="button" class="dp-open" id="dpOpen">浏览器打开</button>
+    </div>
+    <div class="dict-panel-body">
+      <div class="dp-loading" id="dpLoading">正在加载词典…</div>
+      <iframe id="dpFrame" title="金山词霸" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- iOS / 通用安装引导 -->
+<div class="ios-tip" id="iosTip"><button class="close" id="iosTipClose" aria-label="关闭">×</button><div id="iosTipText">在 Safari 中点击底部「分享」按钮 → 选择「添加到主屏幕」，即可像 App 一样使用。</div></div>
+
+<script src="words.js?v=35"></script>
+<script src="cloud-sdk.global.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  // ===== 云服务：配置与客户端 =====
+  var CLOUD_CFG = {
+    endpoint: "https://wordquiz-longman.app.workbuddy.host",
+    oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+    publishableKey: "wbpk_NT0GKJAVE6ZVNZlR99BHof_h3LMHEkLhyrrnMgispOIsg0SolPD6w07"
+  };
+  var cloud = null;
+  try{ if(window.WorkBuddyCloud && WorkBuddyCloud.createWorkBuddyCloud) cloud = WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CFG); }catch(e){ cloud=null; }
+  var curUser=null, syncTimer=null, syncing=false, pendingSync=false;
+  var W = DATA.words, CATS = DATA.cats, MODS = DATA.mods, SUBS = DATA.subs||[];
+  var STORE_KEY = 'wordquiz_progress_v1';
+  var WRONG_KEY = 'wordquiz_wrongbook_v1';
+  var progress = loadProgress();
+  var wrongbook = loadWrongBook();
+  var WORDS_BY_MOD = (function(){
+    var map=[];
+    for(var i=0;i<W.length;i++){
+      var mi=W[i][3];
+      if(mi===undefined || mi===null || !MODS[mi]) continue;
+      (map[mi] || (map[mi]=[])).push(i);
+    }
+    return map;
+  })();
+  // 三级分类：SUBS[si]=[名称, 二级模块索引]；词 w[6]=三级索引（-1 表示无三级）
+  var WORDS_BY_SUB = (function(){
+    var map=[];
+    for(var i=0;i<W.length;i++){
+      var si=W[i][6];
+      if(si===undefined || si===null || si<0 || !SUBS[si]) continue;
+      (map[si] || (map[si]=[])).push(i);
+    }
+    return map;
+  })();
+  var SUBS_BY_MOD = (function(){
+    var o={};
+    SUBS.forEach(function(s,si){ (o[s[1]] || (o[s[1]]=[])).push(si); });
+    return o;
+  })();
+  var YELLOW_CAT = (function(){
+    for(var i=0;i<CATS.length;i++){ if(String(CATS[i]).indexOf('易错')>=0) return i; }
+    return -1;
+  })();
+  var MODS_BY_CAT = (function(){
+    var o={};
+    MODS.forEach(function(m,mi){ (o[m[1]] || (o[m[1]]=[])).push(mi); });
+    return o;
+  })();
+  // 内置预设词库（DATA.books/catBook/nmc）：10 本单词书。老数据无这些字段时回退到原来的两本书。
+  var BOOKS, NO_MODULE_CATS, CAT_BOOK;
+  if(DATA.books && DATA.books.length){
+    BOOKS = DATA.books.map(function(b){ return {name:b.name, cats:(b.cats||[]).slice()}; });
+    CAT_BOOK = {};
+    Object.keys(DATA.catBook||{}).forEach(function(k){ CAT_BOOK[k]=DATA.catBook[k]; });
+    NO_MODULE_CATS = {};
+    Object.keys(DATA.nmc||{}).forEach(function(k){ NO_MODULE_CATS[k]=DATA.nmc[k]; });
+  }else{
+    BOOKS = [
+      { name:'朗文日常词汇', cats: CATS.map(function(c,i){return i;}).filter(function(i){ return i!==YELLOW_CAT; }) },
+      { name:'六级易错词汇', cats: YELLOW_CAT>=0 ? [YELLOW_CAT] : [] }
+    ];
+    NO_MODULE_CATS = {};
+    if(YELLOW_CAT>=0) NO_MODULE_CATS[YELLOW_CAT]=1;
+    CAT_BOOK = {};
+    CATS.forEach(function(c,ci){ CAT_BOOK[ci] = (ci===YELLOW_CAT) ? '六级易错词汇' : '朗文日常词汇'; });
+  }
+  function catHasModules(ci){ return !NO_MODULE_CATS[ci] && (MODS_BY_CAT[ci]||[]).length>0; }
+  function modWordCount(mi){ return (WORDS_BY_MOD[mi]||[]).length; }
+  function catWordCount(ci){ var n=0; (MODS_BY_CAT[ci]||[]).forEach(function(mi){ n+=modWordCount(mi); }); return n; }
+  function bookWordCount(bi){ var n=0; (BOOKS[bi].cats||[]).forEach(function(ci){ n+=catWordCount(ci); }); return n; }
+  function numChip(n){ return '<span class="chip-num">'+n+'</span>'; }
+
+  function loadProgress(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveProgress(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){}
+    markDirty();
+  }
+  function loadWrongBook(){
+    try{
+      var raw=localStorage.getItem(WRONG_KEY);
+      if(raw){ return JSON.parse(raw) || {}; }
+    }catch(e){}
+    var legacy={};
+    Object.keys(progress).forEach(function(k){
+      var p=progress[k];
+      if(p && p.w>0) legacy[k]={w:p.w,r:0,last:0};
+    });
+    return legacy;
+  }
+  function saveWrongBook(){
+    try{ localStorage.setItem(WRONG_KEY, JSON.stringify(wrongbook)); }catch(e){}
+    markDirty();
+  }
+  function rec(i){ return progress[i] || (progress[i]={r:0,w:0}); }
+
+  // ---------- 全局配置 ----------
+  var cfg = { dir:'en2zh', scope:'all', count:20, book:0, scopeVals:[], linkMods:[] };
+  var CFG_KEY='wordquiz_cfg_v1';
+  // 配置（测试方向/题量/范围/单词书）也持久化：本机立即生效，登录后随快照同步到云端
+  (function loadCfg(){
+    try{
+      var o=JSON.parse(localStorage.getItem(CFG_KEY)||'null');
+      if(!o || typeof o!=='object') return;
+      if(o.dir) cfg.dir=o.dir;
+      if(o.scope) cfg.scope=o.scope;
+      if(o.count!==undefined) cfg.count = o.count==='all' ? 'all' : (parseInt(o.count,10)||20);
+      if(o.book!==undefined) cfg.book=parseInt(o.book,10)||0;
+    }catch(e){}
+  })();
+  function persistCfgLocal(){
+    try{ localStorage.setItem(CFG_KEY, JSON.stringify({dir:cfg.dir,scope:cfg.scope,count:cfg.count,book:cfg.book})); }catch(e){}
+  }
+  function saveCfg(){
+    persistCfgLocal();
+    if(typeof markDirty==='function') markDirty();
+  }
+  var browse = { level:'book', book:null, cat:null, mode:'both', query:'', revealed:{}, shuffled:true, modFilter:[], subFilter:[], savedScrollY:null };
+
+  function $(id){ return document.getElementById(id); }
+
+  // ===== 视图导航栈：支持安卓返回键/右滑手势与网页浏览器返回 =====
+  // 视图层级：home（栈底）→ wrongbook / browse → detail；home → quiz → result
+  var VIEW_HOME='home';
+  var viewStack=[VIEW_HOME];               // 当前视图栈，栈底恒为 home
+  var curView=VIEW_HOME;
+  // 导航只认内存 viewStack，不依赖浏览器 history。
+  // 原因：若 doBack 里既 pop 栈又 history.back()，history.back 触发 popstate 会再 pop 一次，
+  // 造成"详情→主页"连跳两级；安卓手势返回也会走这条链。统一由 doBack 单次回退即可。
+  function syncNativeNav(){
+    try{
+      if(window.WqNative){
+        if(window.WqNative.setDepth) window.WqNative.setDepth(viewStack.length);
+        else if(window.WqNative.setCanGoBack) window.WqNative.setCanGoBack(viewStack.length>1);
+      }
+    }catch(e){}
+  }
+  function paintView(id){
+    var ss=document.querySelectorAll('.screen');
+    for(var i=0;i<ss.length;i++) ss[i].classList.toggle('active', ss[i].id===id);
+    curView=id;
+    // 需求3：从单词详情返回词表时，恢复到进详情前的滚动位置（如第50个 confine），
+    // 而不是回到第一个词。仅当返回到 browse 的词表层且有保存位置时恢复。
+    var restoreY=null;
+    if(id==='browse' && browse.level==='words' && browse.savedScrollY!=null){
+      restoreY=browse.savedScrollY; browse.savedScrollY=null;
+    }
+    if(restoreY!=null){
+      window.scrollTo(0,restoreY);
+      requestAnimationFrame(function(){ window.scrollTo(0,restoreY); }); // DOM 重排后再钉一次
+    }else{
+      window.scrollTo(0,0);
+    }
+    try{ localStorage.setItem('wordquiz_last_view', id); }catch(e){}
+    syncNativeNav();
+  }
+  function afterPaint(v){
+    if(v===VIEW_HOME){ try{ refreshHome(); }catch(e){} }
+    else if(v==='wrongbook'){ try{ renderWrongBook(); }catch(e){} }
+  }
+  // 进入子页面：无条件压栈（同一视图重复进入也入栈，保证「返回」逐级回退不吞层级）
+  function navigate(id){
+    viewStack.push(id);
+    paintView(id);
+  }
+  // 返回首页：重置栈到 home
+  function goHome(keepHistory){
+    viewStack=[VIEW_HOME];
+    paintView(VIEW_HOME);
+    if(!keepHistory){ try{ refreshHome(); }catch(e){} }
+  }
+  // 核心返回：内存栈回退一级。APK 左滑与网页左上角按钮共用，行为完全一致，且每次只退一级。
+  // 注意：browse 视图内部还有三级（单词书→大类→词表），它们不占 viewStack，
+  // 所以当停留在 browse 时，先回退它的内部层级；只有退到「单词书」层再回退才弹出 browse 本身。
+  var _backing=false; // 重入保护：防止连续手势在 paintView 完成前重复触发，把栈弹穿到主页
+  function browseInternalBack(){
+    // 返回 true 表示已内部回退一级（仍在 browse）；false 表示已无可退内部层级，需弹出 browse
+    if(curView!=='browse') return true; // 非 browse 不处理，交给上层
+    if(browse.level==='words'){ showBrowseCatPicker(); return true; }
+    if(browse.level==='cat'){ showBookPicker(); return true; }
+    return false; // book 层：无可再退
+  }
+  function doBack(){
+    if(dictOpen && closeDictPanel()) return true; // 词典面板打开时，返回先关面板
+    if(_backing) return false;
+    if(viewStack.length<=1) return false;
+    var top=viewStack[viewStack.length-1];
+    // 顶层是 browse：先走内部层级回退；仍可退则不动 viewStack
+    if(top==='browse' && browseInternalBack()){ _backing=true; setTimeout(function(){_backing=false;},120); return true; }
+    _backing=true;
+    viewStack.pop();
+    var v=viewStack[viewStack.length-1]||VIEW_HOME;
+    paintView(v);
+    afterPaint(v);
+    // paintView 已同步新深度；留一个极短窗口吸收多余手势，随后解除
+    setTimeout(function(){ _backing=false; }, 120);
+    return true;
+  }
+  function backView(){ if(!doBack()) goHome(); }
+  // 供 APK 原生 onBackPressed 调用：true=网页已处理（回上一级），false=在首页、交给 App 退出
+  window.__wqGoBack=function(){ return doBack(); };
+  function getLastView(){
+    try{
+      var v=localStorage.getItem('wordquiz_last_view');
+      return (v && document.getElementById(v)) ? v : VIEW_HOME;
+    }catch(e){ return VIEW_HOME; }
+  }
+  // 兼容旧调用：show(id) 统一走导航（默认视为进入子页；home 特殊处理为回首页）
+  function show(id){
+    if(id===VIEW_HOME) goHome();
+    else navigate(id);
+  }
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._tm); t._tm=setTimeout(function(){t.classList.remove('show');},1600);
+  }
+  function shuffle(a){
+    a=a.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+
+  // ---------- 首页 ----------
+  function refreshHome(){
+    var done=Object.keys(progress).filter(function(k){var p=progress[k];return p.r+p.w>0;}).length;
+    var right=0,total=0;
+    Object.keys(progress).forEach(function(k){var p=progress[k];right+=p.r;total+=p.r+p.w;});
+    $('stTotal').textContent=W.length;
+    $('stDone').textContent=done;
+    $('stRate').textContent=(total?Math.round(right/total*100):0)+'%';
+    var wn=wrongIndexes().length;
+    $('homeWrongCount').textContent=wn ? (wn+' 个待巩固') : '暂无错题';
+  }
+  function bindSeg(segId,key,cb){
+    $(segId).addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var bs=this.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
+      b.classList.add('on'); cfg[key]=b.getAttribute('data-v'); if(cb) cb(); saveCfg();
+    });
+  }
+  bindSeg('dirSeg','dir');
+  bindSeg('countChips','count',function(){ cfg.count = cfg.count==='all' ? 'all' : parseInt(cfg.count,10); });
+
+  function renderBookSeg(){
+    var sel=$('bookSeg');
+    if(!sel) return;
+    sel.innerHTML=BOOKS.map(function(bk,bi){
+      return '<option value="'+bi+'"'+(bi===cfg.book?' selected':'')+'>'+escapeHtml(bk.name)+' · '+bookWordCount(bi)+' 词</option>';
+    }).join('');
+  }
+  $('bookSeg').addEventListener('change',function(){
+    cfg.book=parseInt(this.value,10)||0;
+    renderScopeCats();
+    saveCfg();
+  });
+  function renderScopeCats(){
+    var list=(BOOKS[cfg.book] && BOOKS[cfg.book].cats || []).map(function(ci){ return [ci,CATS[ci]]; });
+    renderScopeList(list);
+  }
+  $('scopeChips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    var bs=this.querySelectorAll('.chip'); for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
+    b.classList.add('on'); cfg.scope=b.getAttribute('data-v');
+    var box=$('scopeBox'), cw=$('catScopeWrap');
+    if(cfg.scope==='cat'){
+      box.classList.add('show'); cw.style.display='block';
+      if(cfg.book>=BOOKS.length) cfg.book=0;
+      renderBookSeg(); renderScopeCats();
+    }else{
+      box.classList.remove('show');
+      cfg.scopeVals=[]; cfg.linkMods=[];
+    }
+    saveCfg();
+  });
+  function renderScopeList(list){
+    cfg.scopeVals=[]; cfg.linkMods=[];
+    var box=$('scopeList'); box.innerHTML='';
+    list.forEach(function(pair){
+      var b=document.createElement('button'); b.type='button'; b.className='scope-item';
+      b.setAttribute('data-v',pair[0]); b.innerHTML=escapeHtml(pair[1])+numChip(catWordCount(pair[0]));
+      b.onclick=function(){ toggleScopeVal(pair[0],b); };
+      box.appendChild(b);
+    });
+    $('scopeLinkWrap').style.display='none';
+    updateScopeCount();
+  }
+  function toggleScopeVal(v,btn){
+    var k=cfg.scopeVals.indexOf(v);
+    if(k>=0){ cfg.scopeVals.splice(k,1); btn.classList.remove('on'); }
+    else{ cfg.scopeVals.push(v); btn.classList.add('on'); }
+    updateScopeCount();
+    rebuildLinkMods();
+  }
+  // 选大类后自动列出其所属模块，默认全选，可手动增减；无模块的大类不显示此区
+  function rebuildLinkMods(){
+    var wrap=$('scopeLinkWrap'), box=$('scopeLinkList'); box.innerHTML='';
+    var mods=[];
+    cfg.scopeVals.forEach(function(ci){
+      if(!catHasModules(ci)) return;
+      (MODS_BY_CAT[ci]||[]).forEach(function(mi){ if(mods.indexOf(mi)<0) mods.push(mi); });
+    });
+    cfg.linkMods=mods.slice();
+    if(!mods.length){ wrap.style.display='none'; updateLinkCount(); return; }
+    wrap.style.display='block';
+    mods.forEach(function(mi){
+      var b=document.createElement('button'); b.type='button'; b.className='scope-item on';
+      b.setAttribute('data-v',mi); b.innerHTML=escapeHtml(MODS[mi][0])+numChip(modWordCount(mi));
+      b.onclick=function(){ toggleLinkMod(mi,b); };
+      box.appendChild(b);
+    });
+    updateLinkCount();
+  }
+  function toggleLinkMod(mi,btn){
+    var k=cfg.linkMods.indexOf(mi);
+    if(k>=0){ cfg.linkMods.splice(k,1); btn.classList.remove('on'); }
+    else{ cfg.linkMods.push(mi); btn.classList.add('on'); }
+    updateLinkCount();
+  }
+  function updateLinkCount(){
+    var items=$('scopeLinkList').querySelectorAll('.scope-item'), n=cfg.linkMods.length;
+    $('scopeLinkCount').textContent='已选 '+n+' / '+items.length+' 个模块';
+    $('linkAllBtn').textContent = (items.length>0 && n===items.length) ? '取消全选' : '全选';
+  }
+  function updateScopeCount(){
+    var items=$('scopeList').querySelectorAll('.scope-item'), n=cfg.scopeVals.length;
+    $('scopeSelCount').textContent='已选 '+n+' / '+items.length+' 个大类';
+    $('selAllBtn').textContent = (items.length>0 && n===items.length) ? '取消全选' : '全选';
+  }
+  $('selAllBtn').onclick=function(){
+    var items=$('scopeList').querySelectorAll('.scope-item');
+    var all = items.length>0 && cfg.scopeVals.length===items.length;
+    cfg.scopeVals=[];
+    for(var j=0;j<items.length;j++){
+      if(all){ items[j].classList.remove('on'); }
+      else{ items[j].classList.add('on'); cfg.scopeVals.push(parseInt(items[j].getAttribute('data-v'),10)); }
+    }
+    updateScopeCount(); rebuildLinkMods();
+  };
+  $('selClearBtn').onclick=function(){
+    cfg.scopeVals=[];
+    var items=$('scopeList').querySelectorAll('.scope-item');
+    for(var j=0;j<items.length;j++) items[j].classList.remove('on');
+    updateScopeCount(); rebuildLinkMods();
+  };
+  $('linkAllBtn').onclick=function(){
+    var items=$('scopeLinkList').querySelectorAll('.scope-item');
+    var all = items.length>0 && cfg.linkMods.length===items.length;
+    cfg.linkMods=[];
+    for(var j=0;j<items.length;j++){
+      if(all){ items[j].classList.remove('on'); }
+      else{ items[j].classList.add('on'); cfg.linkMods.push(parseInt(items[j].getAttribute('data-v'),10)); }
+    }
+    updateLinkCount();
+  };
+  $('linkClearBtn').onclick=function(){
+    cfg.linkMods=[];
+    var items=$('scopeLinkList').querySelectorAll('.scope-item');
+    for(var j=0;j<items.length;j++) items[j].classList.remove('on');
+    updateLinkCount();
+  };
+
+  // ---------- 选题 ----------
+  function buildQuestionPool(){
+    var idx=[], modSet={}, catSet={};
+    if(cfg.scope==='cat'){
+      cfg.scopeVals.forEach(function(c){ catSet[c]=1; });
+      cfg.linkMods.forEach(function(m){ modSet[m]=1; });
+      for(var k=0;k<W.length;k++){
+        var mi=W[k][3];
+        if(mi===undefined || mi===null || !MODS[mi]) continue;
+        var ci=MODS[mi][1];
+        if(!catSet[ci]) continue;
+        if(!catHasModules(ci) || modSet[mi]) idx.push(k);
+      }
+    }else if(cfg.scope==='all'){
+      for(var i=0;i<W.length;i++) idx.push(i);
+    }else if(cfg.scope==='wrong'){
+      idx = wrongIndexes();
+    }
+    var pool=shuffle(idx);
+    return cfg.count==='all' ? pool : pool.slice(0,cfg.count);
+  }
+
+  var quiz={list:[],i:0,right:0,wrong:0,cur:null,answered:false,dir:'en2zh'};
+
+  function decideDir(){
+    if(cfg.dir==='mix') return Math.random()<0.5?'en2zh':'zh2en';
+    return cfg.dir;
+  }
+  function makeQuestion(i){
+    var w=W[i], dir=quiz.dir, q={i:i,dir:dir,w:w};
+    var answer = dir==='en2zh' ? w[2] : w[0];
+    q.answer=answer;
+    var pool=[], used={}; used[answer]=1;
+    // 优先同模块的词做干扰项，其次全局
+    var same=[],any=[];
+    for(var k=0;k<W.length;k++){
+      if(k===i) continue;
+      var t = dir==='en2zh' ? W[k][2] : W[k][0];
+      if(!t||used[t]) continue;
+      if(W[k][3]===w[3]) same.push(t); else any.push(t);
+    }
+    var cand=shuffle(same).concat(shuffle(any));
+    for(var m=0;m<cand.length && pool.length<3;m++){
+      if(!used[cand[m]]){ used[cand[m]]=1; pool.push(cand[m]); }
+    }
+    q.opts=shuffle([answer].concat(pool));
+    return q;
+  }
+
+  function startQuiz(list){
+    quiz.list=list; quiz.i=0; quiz.right=0; quiz.wrong=0; quiz.wrongIdx=[];
+    if(!list.length){ toast('这个词范围里没有题目'); return; }
+    show('quiz'); renderQuestion();
+  }
+
+  function renderQuestion(){
+    var i=quiz.list[quiz.i];
+    quiz.dir=decideDir();
+    quiz.cur=makeQuestion(i); quiz.answered=false;
+    var q=quiz.cur, w=q.w;
+    $('qTag').textContent = q.dir==='en2zh'?'看英文 · 选中文':'看中文 · 选英文';
+    if(q.dir==='en2zh'){
+      $('qWord').textContent=w[0];
+      $('qPh').innerHTML = w[1] ? (w[1]+' <span class="speak" id="speakBtn">🔊</span>') : '';
+      var sp=$('speakBtn'); if(sp) sp.onclick=function(){speak(w[0]);};
+    }else{
+      $('qWord').textContent=w[2];
+      $('qPh').innerHTML='';
+    }
+    var box=$('opts'); box.innerHTML='';
+    q.opts.forEach(function(t,k){
+      var b=document.createElement('button'); b.className='opt'; b.setAttribute('data-v',t);
+      b.innerHTML='<span class="k">'+'ABCD'[k]+'</span><span>'+escapeHtml(t)+'</span>';
+      b.onclick=function(){answer(b,t);};
+      box.appendChild(b);
+    });
+    $('feedback').className='feedback'; $('feedback').innerHTML='';
+    $('nextBtn').classList.remove('show');
+    $('pFill').style.width=(quiz.i/quiz.list.length*100)+'%';
+    $('pTxt').textContent='第 '+(quiz.i+1)+' / '+quiz.list.length+' 题';
+    $('pScore').textContent='✓ '+quiz.right;
+  }
+
+  function answer(btn,chosen){
+    if(quiz.answered) return; quiz.answered=true;
+    var q=quiz.cur, w=q.w, p=rec(q.i), ok=(chosen===q.answer);
+    var btns=$('opts').children;
+    for(var k=0;k<btns.length;k++){
+      var t=btns[k].getAttribute('data-v');
+      if(t===q.answer) btns[k].classList.add('correct');
+      else if(btns[k]===btn) btns[k].classList.add('wrong');
+      else btns[k].classList.add('dim');
+    }
+    if(ok){
+      quiz.right++; p.r++;
+      if(wrongbook[q.i]){ wrongbook[q.i].r=(wrongbook[q.i].r||0)+1; saveWrongBook(); }
+    } else {
+      quiz.wrong++; p.w++; quiz.wrongIdx.push(q.i);
+      var we=wrongbook[q.i] || {w:0,r:0,last:0};
+      we.w=(we.w||0)+1; we.last=Date.now();
+      wrongbook[q.i]=we; saveWrongBook();
+    }
+    saveProgress();
+    var fb=$('feedback');
+    fb.className='feedback show '+(ok?'ok':'bad');
+    var head=ok?'✓ 回答正确':'✕ 回答错误';
+    var detail = q.dir==='en2zh'
+      ? '<b>'+escapeHtml(w[0])+'</b> '+escapeHtml(w[1])+' = '+escapeHtml(w[2])
+      : '<b>'+escapeHtml(w[2])+'</b> = '+escapeHtml(w[0])+' '+escapeHtml(w[1]);
+    var exHtml=exampleHtml(wordExample(q.i));
+    fb.innerHTML='<b>'+head+'</b><div class="fmeta">'+detail+'</div>'+exHtml;
+    $('pScore').textContent='✓ '+quiz.right;
+    $('nextBtn').classList.add('show');
+    if(!ok) speak(w[0]);
+  }
+
+  $('nextBtn').onclick=function(){
+    quiz.i++;
+    if(quiz.i>=quiz.list.length){ showResult(); }
+    else renderQuestion();
+  };
+  $('quitBtn').onclick=function(){ if(confirm('退出本轮测验？当前进度不会保留。')) goHome(); };
+
+  // ---------- 结果 ----------
+  function showResult(){
+    var total=quiz.right+quiz.wrong;
+    var rate=total?Math.round(quiz.right/total*100):0;
+    $('rRate').innerHTML=rate+'<small>%</small>';
+    var C=2*Math.PI*56;
+    $('ringFill').style.strokeDashoffset = C*(1-rate/100);
+    $('ringFill').style.stroke = rate>=80?'#1fa66a':(rate>=60?'#4f6ef7':'#e2564a');
+    $('rComment').textContent = rate>=90?'太棒了，几乎全对！':rate>=75?'不错，掌握得挺好':rate>=60?'还可以，继续巩固':'需要多练练哦';
+    var scopeName;
+    if(cfg.scope==='all'){ scopeName='全部单词'; }
+    else if(cfg.scope==='cat'){
+      var names=cfg.scopeVals.map(function(v){ return CATS[v]; });
+      scopeName = names.length<=3 ? names.join('、') : (names.slice(0,3).join('、')+' 等'+names.length+'项');
+      var needMod=false, totalMods=0;
+      cfg.scopeVals.forEach(function(c){ if(catHasModules(c)){ needMod=true; totalMods+=(MODS_BY_CAT[c]||[]).length; } });
+      if(needMod) scopeName += '（'+cfg.linkMods.length+'/'+totalMods+' 模块）';
+    }
+    else{ scopeName='错题重练'; }
+    $('rScope').textContent=scopeName+' · 本轮测验结果';
+    $('rRight').textContent=quiz.right; $('rWrong').textContent=quiz.wrong; $('rCount').textContent=total;
+    var list=quiz.wrongIdx||[];
+    if(!list.length){ $('wrongTitle').style.display='none'; $('wrongList').innerHTML='<div class="wrong-item">本轮没有错题，全部答对 🎉</div>'; }
+    else{
+      $('wrongTitle').style.display='block';
+      $('wrongList').innerHTML=list.map(function(i){
+        var w=W[i];
+        return '<div class="wrong-item"><div class="we">'+escapeHtml(w[0])+'<div style="font-size:11px;color:#9aa0ac;font-weight:400">'+escapeHtml(w[1])+'</div></div><div class="wz">'+escapeHtml(w[2])+'</div></div>';
+      }).join('');
+    }
+    show('result');
+  }
+  $('backHome').onclick=function(){ goHome(); };
+  $('retryWrong').onclick=function(){ startQuiz(shuffle(quiz.wrongIdx||[])); };
+
+  // ---------- 错题本 ----------
+  function wrongIndexes(){
+    return Object.keys(wrongbook).map(function(k){ return parseInt(k,10); })
+      .filter(function(i){ return isFinite(i) && i>=0 && i<W.length && wrongbook[i] && (wrongbook[i].w||0)>0; })
+      .sort(function(a,b){ return (wrongbook[b].last||0)-(wrongbook[a].last||0); });
+  }
+  function wordMeta(i){
+    var mi=W[i] && W[i][3];
+    if(mi!==undefined && mi!==null && MODS[mi]) return {cat:CATS[MODS[mi][1]] || '', mod:MODS[mi][0]};
+    return {cat:'未分类', mod:'补充词汇'};
+  }
+  function renderWrongBook(){
+    var ids=wrongIndexes(), times=0;
+    ids.forEach(function(i){ times += wrongbook[i].w || 0; });
+    $('wbCount').textContent=ids.length;
+    $('wbTimes').textContent=times;
+    var box=$('wbList');
+    if(!ids.length){
+      box.innerHTML='<div class="empty-state"><span class="big">🎉</span>错题本是空的<br>答错的单词会自动收进这里</div>';
+      return;
+    }
+    box.innerHTML='';
+    ids.forEach(function(i){
+      var w=W[i], m=wordMeta(i), e=wrongbook[i];
+      var card=document.createElement('div'); card.className='wb-item';
+      card.innerHTML='<div class="wb-en">'+escapeHtml(w[0])+'</div>'+
+        '<div class="wb-ph">'+escapeHtml(w[1])+'</div>'+
+        '<div class="wb-zh">'+escapeHtml(w[2])+'</div>'+
+        '<div class="wb-meta">'+escapeHtml(m.cat+' · '+m.mod)+' · 错 '+(e.w||0)+' 次'+((e.r||0)?' · 重练答对 '+e.r+' 次':'')+'</div>'+
+        '<div class="wb-actions"><button type="button" data-act="speak" data-i="'+i+'">🔊 朗读</button>'+
+        '<button type="button" class="master" data-act="master" data-i="'+i+'">✓ 已掌握，移出</button></div>';
+      box.appendChild(card);
+    });
+  }
+  $('openWrongBook').onclick=function(){ renderWrongBook(); show('wrongbook'); };
+  $('wrongBookBack').onclick=function(){ goHome(); };
+  $('wbPractice').onclick=function(){ startQuiz(wrongIndexes()); };
+  $('clearWrong').onclick=function(){
+    if(!wrongIndexes().length){ toast('错题本已经是空的'); return; }
+    if(!confirm('确定清空错题本吗？此操作不可恢复。')) return;
+    wrongbook={}; saveWrongBook(); renderWrongBook(); refreshHome(); toast('错题本已清空');
+  };
+  $('wbList').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var i=parseInt(b.getAttribute('data-i'),10);
+    if(b.getAttribute('data-act')==='speak'){ speak(W[i][0]); return; }
+    delete wrongbook[i]; saveWrongBook(); renderWrongBook(); refreshHome(); toast('已移出错题本');
+  });
+
+  // ---------- 分类词汇卡 ----------
+  function hiddenSide(){ return browse.mode==='zh' ? 'en' : (browse.mode==='en' ? 'zh' : null); }
+  function hiddenSideLabel(){ var h=hiddenSide(); return h==='en'?'英文':(h==='zh'?'中文':''); }
+  function categoryWordCount(ci){
+    var n=0;
+    MODS.forEach(function(m,mi){ if(m[1]===ci) n += (WORDS_BY_MOD[mi]||[]).length; });
+    return n;
+  }
+  // 在某个词索引数组里是否有中英文匹配（精准子串）
+  function idsMatch(ids,q){
+    for(var j=0;j<ids.length;j++){
+      var w=W[ids[j]];
+      if(String(w[0]).toLowerCase().indexOf(q)>=0 || String(w[2]).toLowerCase().indexOf(q)>=0) return true;
+    }
+    return false;
+  }
+  function bookHasMatch(bi,q){
+    var bk=BOOKS[bi]; if(!bk) return false;
+    var hit=false;
+    (bk.cats||[]).forEach(function(ci){
+      (MODS_BY_CAT[ci]||[]).forEach(function(mi){ if(idsMatch(WORDS_BY_MOD[mi]||[],q)) hit=true; });
+    });
+    return hit;
+  }
+  function renderBookPicker(){
+    var box=$('bookPicker'); box.innerHTML='';
+    var q=(browse.bookQuery||'').trim().toLowerCase();
+    var shown=0;
+    BOOKS.forEach(function(bk,bi){
+      var nameMatch = !q || bk.name.toLowerCase().indexOf(q)>=0;
+      var wordMatch = q ? bookHasMatch(bi,q) : false;
+      if(q && !nameMatch && !wordMatch) return;
+      shown++;
+      var b=document.createElement('button'); b.type='button'; b.className='cat-card book-card';
+      b.innerHTML='<span class="cat-name">'+escapeHtml(bk.name)+'</span><span class="cat-num">'+bookWordCount(bi)+' 词'+(q&&wordMatch&&!nameMatch?' · 含匹配词':'')+'</span>';
+      b.onclick=function(){ browse.pendingQuery=q; enterBrowseBook(bi); };
+      var ed=document.createElement('button'); ed.type='button'; ed.className='cat-edit book-edit'; ed.textContent='✎'; ed.title='修改单词书名称';
+      ed.onclick=function(e){ e.stopPropagation(); openEditModal(bi); };
+      b.appendChild(ed);
+      box.appendChild(b);
+    });
+    if(!shown) box.innerHTML='<div class="empty-state" style="grid-column:1/-1">没有匹配的单词书或单词</div>';
+  }
+  function renderBrowseCatPicker(){
+    var box=$('catPicker'); box.innerHTML='';
+    var bk=BOOKS[browse.book]; if(!bk) return;
+    var q=(browse.catQuery||'').trim().toLowerCase();
+    var shown=0;
+    // 00_全部词汇单元：显示本书全部单词（不受搜索过滤，始终置顶）
+    var allCard=document.createElement('button'); allCard.type='button'; allCard.className='cat-card cat-card-all';
+    allCard.innerHTML='<span class="cat-no">00</span><span class="cat-name">00. 全部词汇单元</span><span class="cat-num">'+bookWordCount(browse.book)+' 词</span>';
+    allCard.onclick=function(){ browse.pendingQuery=q; enterBrowseWords(null); };
+    box.appendChild(allCard);
+    (bk.cats||[]).forEach(function(ci){
+      var nameMatch = !q || String(CATS[ci]).toLowerCase().indexOf(q)>=0;
+      var ids=[]; (MODS_BY_CAT[ci]||[]).forEach(function(mi){ ids=ids.concat(WORDS_BY_MOD[mi]||[]); });
+      var wordMatch = q ? idsMatch(ids,q) : false;
+      if(q && !nameMatch && !wordMatch) return;
+      shown++;
+      var nm=String(CATS[ci]); var mn=/^(\d{1,2})\s*[.．、]/.exec(nm); var no=mn?mn[1]:String(ci+1);
+      var b=document.createElement('button'); b.type='button'; b.className='cat-card';
+      b.innerHTML='<span class="cat-no">'+escapeHtml(no)+'</span><span class="cat-name">'+escapeHtml(nm)+'</span><span class="cat-num">'+catWordCount(ci)+' 词'+(q&&wordMatch&&!nameMatch?' · 含匹配词':'')+'</span>';
+      b.onclick=function(){ browse.pendingQuery=q; enterBrowseWords(ci); };
+      box.appendChild(b);
+    });
+    if(!shown){ var es=document.createElement('div'); es.className='empty-state'; es.style.gridColumn='1/-1'; es.textContent='没有匹配的大类或单词'; box.appendChild(es); }
+  }
+  // 需求4：展开/收起按钮只在「只看中文/只看英文」遮挡模式有意义，全部显示时隐藏
+  function updateRevealButtons(){
+    var show=!!hiddenSide();
+    var ra=$('revealAll'), ha=$('hideAll');
+    if(ra) ra.style.display=show?'':'none';
+    if(ha) ha.style.display=show?'':'none';
+  }
+  function resetBrowseView(){
+    browse.mode='both'; browse.query=''; browse.revealed={};
+    $('browseSearch').value='';
+    var bs=$('viewSeg').querySelectorAll('button');
+    for(var j=0;j<bs.length;j++) bs[j].classList.toggle('on', bs[j].getAttribute('data-v')==='both');
+    updateRevealButtons();
+  }
+  function showBookPicker(){
+    browse.level='book'; browse.book=null; browse.cat=null; browse.bookQuery=''; browse.catQuery=''; browse.pendingQuery=''; resetBrowseView();
+    $('browseTitle').textContent='选择单词书';
+    $('bookSearch').value=''; $('catSearch').value='';
+    $('bookSearchWrap').style.display=''; $('catSearchWrap').style.display='none';
+    $('bookPicker').style.display='grid'; $('catPicker').style.display='none'; $('browseContent').style.display='none';
+    renderBookPicker(); window.scrollTo(0,0);
+  }
+  function showBrowseCatPicker(){
+    browse.level='cat'; browse.cat=null; browse.bookQuery=''; browse.catQuery=''; resetBrowseView();
+    $('browseTitle').textContent=BOOKS[browse.book] ? BOOKS[browse.book].name : '选择大类';
+    $('catSearch').value='';
+    $('bookSearchWrap').style.display='none'; $('catSearchWrap').style.display='';
+    $('bookPicker').style.display='none'; $('catPicker').style.display='grid'; $('browseContent').style.display='none';
+    renderBrowseCatPicker(); window.scrollTo(0,0);
+  }
+  function enterBrowseBook(bi){
+    browse.book=bi;
+    var bk=BOOKS[bi];
+    if(!bk || !(bk.cats||[]).length) enterBrowseWords(null);
+    else if(bk.cats.length===1 && NO_MODULE_CATS[bk.cats[0]]) enterBrowseWords(null);
+    else showBrowseCatPicker();
+  }
+  // 当前词表涉及的大类集合（供下级分类筛选复用）
+  function currentBrowseCats(){
+    if(browse.cat!==null) return [browse.cat];
+    if(browse.book!==null && BOOKS[browse.book]) return (BOOKS[browse.book].cats||[]).slice();
+    return CATS.map(function(_,i){return i;});
+  }
+  // 下级分类筛选器：二级分类一个框；选中唯一二级且有三级时，在其下方另起一个框显示三级
+  function prepareModFilter(){
+    var wrap=$('modFilterWrap'), list=$('modFilterList'), subListEl=$('subFilterList');
+    if(!wrap || !list || !subListEl) return;
+    var open=list.classList.contains('show');
+    list.classList.remove('show'); subListEl.classList.remove('show');
+    var cis=currentBrowseCats(), mods=[];
+    MODS.forEach(function(m,mi){ if(cis.indexOf(m[1])>=0) mods.push(mi); });
+    if(mods.length<=1){
+      wrap.style.display='none'; browse.modFilter=[]; browse.subFilter=[];
+      list.innerHTML=''; subListEl.innerHTML=''; return;
+    }
+    // 清掉已不在当前词表内的旧选择，避免残留导致空列表
+    browse.modFilter=browse.modFilter.filter(function(mi){ return mods.indexOf(mi)>=0; });
+    var singleMod=browse.modFilter.length===1 ? browse.modFilter[0] : -1;
+    var subs=singleMod>=0 ? (SUBS_BY_MOD[singleMod]||[]).filter(function(si){ return (WORDS_BY_SUB[si]||[]).length>0; }) : [];
+    browse.subFilter=browse.subFilter.filter(function(si){ return subs.indexOf(si)>=0; });
+    wrap.style.display='';
+    var html='<button type="button" data-mi="" class="'+(browse.modFilter.length===0?'on':'')+'">全部（'+mods.length+'）</button>';
+    mods.forEach(function(mi){
+      var sel=browse.modFilter.indexOf(mi)>=0;
+      html+='<button type="button" data-mi="'+mi+'" class="'+(sel?'on':'')+'">'+escapeHtml(MODS[mi][0])+'</button>';
+    });
+    list.innerHTML=html;
+    if(open) list.classList.add('show');
+    if(subs.length){
+      var sh='<button type="button" data-si="" class="'+(browse.subFilter.length===0?'on':'')+'">全部（'+subs.length+'）</button>';
+      subs.forEach(function(si){
+        sh+='<button type="button" data-si="'+si+'" class="'+(browse.subFilter.indexOf(si)>=0?'on':'')+'">'+escapeHtml(SUBS[si][0])+'（'+(WORDS_BY_SUB[si]||[]).length+'）</button>';
+      });
+      subListEl.innerHTML=sh;
+      if(open) subListEl.classList.add('show');
+    }else{
+      subListEl.innerHTML='';
+    }
+    updateModFilterBtn();
+  }
+  function updateModFilterBtn(){
+    var btn=$('modFilterBtn'); if(!btn) return;
+    var n=browse.modFilter.length, sn=browse.subFilter.length;
+    if(n===1 && sn===1 && SUBS[browse.subFilter[0]]){
+      btn.textContent='▦ 三级分类：'+SUBS[browse.subFilter[0]][0]+' ▾'; btn.classList.add('on');
+    }else if(n===1 && sn>1){
+      btn.textContent='▦ 三级分类：已选 '+sn+' 项 ▾'; btn.classList.add('on');
+    }else if(n===0){ btn.textContent='▦ 下级分类：全部 ▾'; btn.classList.remove('on'); }
+    else if(n===1){ btn.textContent='▦ 二级分类：'+(MODS[browse.modFilter[0]]?MODS[browse.modFilter[0]][0]:'')+' ▾'; btn.classList.add('on'); }
+    else{ btn.textContent='▦ 二级分类：已选 '+n+' 项 ▾'; btn.classList.add('on'); }
+  }
+  function enterBrowseWords(ci){
+    var carry=(browse.pendingQuery||'').trim();
+    browse.savedScrollY=null; // 新进入词表从顶部开始；详情返回的位置由 openDetail 保存
+    browse.level='words'; browse.cat=ci; browse.modFilter=[]; browse.subFilter=[]; resetBrowseView();
+    if(carry){ browse.query=carry.toLowerCase(); $('browseSearch').value=carry; }
+    browse.pendingQuery='';
+    $('browseTitle').textContent = ci!==null ? CATS[ci] : (BOOKS[browse.book] ? BOOKS[browse.book].name : '单词');
+    $('bookSearchWrap').style.display='none'; $('catSearchWrap').style.display='none';
+    $('bookPicker').style.display='none'; $('catPicker').style.display='none'; $('browseContent').style.display='block';
+    prepareModFilter();
+    renderBrowseCards(); window.scrollTo(0,0);
+  }
+  function inWrong(i){ return !!(wrongbook[i] && (wrongbook[i].w||0)>0); }
+  function buildBrowseCard(i){
+    var w=W[i], hidden=hiddenSide(), rev=!!browse.revealed[i];
+    var enCls='bw-side bw-en'+((hidden==='en' && !rev)?' masked':'');
+    var zhCls='bw-side bw-zh'+((hidden==='zh' && !rev)?' masked':'');
+    // 需求5：喇叭专职「朗读单词」，任何模式下都显示🔊；想看遮挡的英文，直接点灰色空格即可。
+    var icon='🔊';
+    var tip='朗读单词';
+    var full = w[0] + (w[1] ? ' '+w[1] : '') + ' = ' + w[2];
+    var title = (hidden && !rev) ? ('点灰色处显示被遮挡的'+hiddenSideLabel()+'，点🔊朗读') : full;
+    var inW=inWrong(i);
+    var ex=wordExample(i);
+    return '<div class="bw-card'+(rev?' is-open':'')+'" data-i="'+i+'" title="'+escapeHtml(title)+'">'+
+      '<div class="bw-row">'+
+      '<div class="'+enCls+'" data-side="en"><span class="bw-word">'+escapeHtml(w[0])+'</span><span class="bw-phon">'+escapeHtml(w[1])+'</span></div>'+
+      '<div class="'+zhCls+'" data-side="zh">'+escapeHtml(w[2])+'</div>'+
+      '<button type="button" class="bw-eye" data-say="'+escapeHtml(w[0])+'" tabindex="-1" title="朗读单词">'+icon+'</button>'+
+      '<button type="button" class="bw-add'+(inW?' in':'')+'" data-act="add" tabindex="-1" title="'+(inW?'已在错题本（点击移出）':'加入错题本')+'">'+(inW?'✓':'＋')+'</button>'+
+      '<button type="button" class="bw-ex'+(ex?' has':'')+'" data-act="detail" tabindex="-1" title="'+(ex?'查看单词详情/例句':'查看单词详情')+'">'+(ex?'例':'详')+'</button>'+
+      '</div></div>';
+  }
+  function applyCardState(card,i){
+    var hidden=hiddenSide(); if(!hidden) return;
+    var el=card.querySelector('.bw-side[data-side="'+hidden+'"]'), rev=!!browse.revealed[i];
+    el.classList.toggle('masked', !rev);
+    card.classList.toggle('is-open', rev);
+    var eye=card.querySelector('.bw-eye'), w=W[i];
+    // 喇叭恒定（需求5）：朗读单词；揭示交给点灰色空格
+    eye.textContent='🔊';
+    card.title=rev ? (w[0]+(w[1]?' '+w[1]:'')+' = '+w[2]) : ('点灰色处显示被遮挡的'+hiddenSideLabel()+'，点🔊朗读');
+  }
+  // 三级展示：选中某个二级分类时，若该二级有三级分类，则按三级分组显示；
+  // 未选（全部）或多个二级时，仍按二级分组（保持原有行为）。
+  function renderBrowseCards(){
+    var q=browse.query.toLowerCase(), parts=[], total=0;
+    var modIdx=[], cis=currentBrowseCats(), singleMod=null;
+    MODS.forEach(function(m,mi){
+      if(cis.indexOf(m[1])<0) return;
+      if(browse.modFilter.length && browse.modFilter.indexOf(mi)<0) return; // 多选下级分类：选中项合并显示，空=全部
+      modIdx.push(mi);
+    });
+    if(browse.modFilter.length===1){
+      var mm=browse.modFilter[0], ss=(SUBS_BY_MOD[mm]||[]);
+      if(ss.some(function(si){ return (WORDS_BY_SUB[si]||[]).length>0; })) singleMod=mm;
+    }
+    if(singleMod===null){
+      if(browse.shuffled && !q){ modIdx = shuffle(modIdx); }
+      modIdx.forEach(function(mi){
+        var m=MODS[mi];
+        var ids=(WORDS_BY_MOD[mi]||[]).filter(function(i){ return matchBrowseWord(i,q); });
+        if(!ids.length) return;
+        if(browse.shuffled && !q) ids = shuffle(ids);
+        total += ids.length;
+        var html='<div class="bw-group">'+escapeHtml(m[0])+' · '+ids.length+' 词</div>';
+        ids.forEach(function(i){ html += buildBrowseCard(i); });
+        parts.push(html);
+      });
+    }else{
+      // 三级分组
+      var groups=[], done={};
+      (SUBS_BY_MOD[singleMod]||[]).forEach(function(si){
+        if(browse.subFilter.length && browse.subFilter.indexOf(si)<0) return;
+        var ids=(WORDS_BY_SUB[si]||[]).filter(function(i){ return matchBrowseWord(i,q); });
+        done[si]=1;
+        groups.push({name:SUBS[si][0], ids:ids});
+      });
+      if(!browse.subFilter.length){
+        var rest=(WORDS_BY_MOD[singleMod]||[]).filter(function(i){ return (W[i][6]<0 || !done[W[i][6]]) && matchBrowseWord(i,q); });
+        if(rest.length) groups.push({name:MODS[singleMod][0], ids:rest});
+      }
+      if(browse.shuffled && !q) groups=shuffle(groups);
+      groups.forEach(function(g){
+        var ids=g.ids; if(!ids.length) return;
+        if(browse.shuffled && !q) ids=shuffle(ids);
+        total+=ids.length;
+        var html='<div class="bw-group">'+escapeHtml(g.name)+' · '+ids.length+' 词</div>';
+        ids.forEach(function(i){ html+=buildBrowseCard(i); });
+        parts.push(html);
+      });
+    }
+    $('browseCount').textContent='共 '+total+' 词';
+    $('wordCards').innerHTML = total ? parts.join('') : '<div class="empty-state">没有找到匹配的单词</div>';
+  }
+  function matchBrowseWord(i,q){
+    var w=W[i];
+    return !q || String(w[0]).toLowerCase().indexOf(q)>=0 || String(w[2]).toLowerCase().indexOf(q)>=0;
+  }
+  function setAllRevealed(v){
+    if(!hiddenSide()){ toast('当前已是全部显示'); return; }
+    var cards=$('wordCards').querySelectorAll('.bw-card');
+    for(var j=0;j<cards.length;j++){
+      var i=parseInt(cards[j].getAttribute('data-i'),10);
+      browse.revealed[i]=v; applyCardState(cards[j],i);
+    }
+    toast(v?'已全部展开':'已全部收起');
+  }
+  $('openBrowse').onclick=function(){ showBookPicker(); show('browse'); };
+  $('browseBack').onclick=function(){
+    // 与手势返回 doBack 共用同一逻辑：browse 内部三级回退，退无可退时弹出 browse 回主页
+    if(curView==='browse'){
+      if(browse.level==='words'){ if(browse.cat!==null) showBrowseCatPicker(); else showBookPicker(); return; }
+      if(browse.level==='cat'){ showBookPicker(); return; }
+    }
+    goHome();
+  };
+  $('browseHome').onclick=function(){ goHome(); };
+  $('viewSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var bs=this.querySelectorAll('button');
+    for(var j=0;j<bs.length;j++) bs[j].classList.toggle('on', bs[j]===b);
+    browse.mode=b.getAttribute('data-v'); browse.revealed={}; updateRevealButtons(); renderBrowseCards();
+  });
+  $('browseSearch').addEventListener('input',function(){ browse.query=this.value.trim().toLowerCase(); renderBrowseCards(); });
+  $('bookSearch').addEventListener('input',function(){ browse.bookQuery=this.value; renderBookPicker(); });
+  $('catSearch').addEventListener('input',function(){ browse.catQuery=this.value; renderBrowseCatPicker(); });
+  $('revealAll').onclick=function(){ setAllRevealed(true); };
+  $('hideAll').onclick=function(){ setAllRevealed(false); };
+  // 下级分类筛选交互：支持多选（点多个分类合并显示），"全部"清空选择
+  $('modFilterBtn').onclick=function(){
+    var l=$('modFilterList'), s=$('subFilterList');
+    var willOpen=!l.classList.contains('show');
+    l.classList.toggle('show', willOpen);
+    s.classList.toggle('show', willOpen && !!s.innerHTML);
+  };
+  $('modFilterWrap').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var sr=b.getAttribute('data-si');
+    if(sr!==null){
+      if(sr===''){ browse.subFilter=[]; }
+      else{
+        var si=parseInt(sr,10), pos=browse.subFilter.indexOf(si);
+        if(pos>=0) browse.subFilter.splice(pos,1); else browse.subFilter.push(si);
+      }
+    }else{
+      var raw=b.getAttribute('data-mi');
+      if(raw===''||raw==null){ browse.modFilter=[]; browse.subFilter=[]; }
+      else{
+        var mi=parseInt(raw,10), at=browse.modFilter.indexOf(mi);
+        if(at>=0) browse.modFilter.splice(at,1); else browse.modFilter.push(mi);
+        browse.subFilter=[];
+      }
+    }
+    prepareModFilter();
+    updateModFilterBtn();
+    renderBrowseCards(); window.scrollTo(0,0);
+    // 多选场景下保持列表展开，方便继续勾选；点按钮本身可收起
+  });
+  // 向下滑单词时自动收起分类面板；回到词表顶部或点分类按钮可再次显示
+  function setFilterPanelsOpen(open){
+    var l=$('modFilterList'), s=$('subFilterList');
+    if(!l || !s) return;
+    l.classList.toggle('show', open);
+    s.classList.toggle('show', open && !!s.innerHTML);
+  }
+  var lastFilterScrollY=window.pageYOffset||document.documentElement.scrollTop||0;
+  window.addEventListener('scroll',function(){
+    var wrap=$('modFilterWrap');
+    if(!wrap || wrap.style.display==='none' || curView!=='browse' || browse.level!=='words') return;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0, dy=y-lastFilterScrollY;
+    lastFilterScrollY=y;
+    if(dy>0 && y>16) setFilterPanelsOpen(false); // 手指向下滑单词：自动收起分类面板
+    else if(y<=4) setFilterPanelsOpen(true);     // 滑到词表最上方：重新显示
+  },{passive:true});
+  $('orderToggle').onclick=function(){
+    browse.shuffled=!browse.shuffled;
+    this.textContent = browse.shuffled ? '🔀 乱序：开' : '🔀 乱序：关';
+    renderBrowseCards();
+    toast(browse.shuffled?'已切换为乱序':'已切换为顺序');
+  };
+  $('wordCards').addEventListener('click',function(e){
+    var card=e.target.closest('.bw-card'); if(!card) return;
+    var i=parseInt(card.getAttribute('data-i'),10), hidden=hiddenSide();
+    if(e.target.closest('.bw-add')){
+      var btn=card.querySelector('.bw-add');
+      if(inWrong(i)){
+        delete wrongbook[i]; saveWrongBook();
+        btn.classList.remove('in'); btn.textContent='＋'; btn.title='加入错题本';
+        refreshHome(); toast('已移出错题本'); return;
+      }
+      wrongbook[i]={w:1,r:0,last:Date.now()};
+      saveWrongBook();
+      btn.classList.add('in'); btn.textContent='✓'; btn.title='已在错题本（点击移出）';
+      refreshHome();
+      toast('已加入错题本');
+      return;
+    }
+    if(e.target.closest('.bw-ex')){ openDetail(i); return; }
+    // 需求5：喇叭专职朗读单词（各模式通用），点击不揭示
+    var eye=e.target.closest('.bw-eye');
+    if(eye){ speak(eye.getAttribute('data-say')||W[i][0]); return; }
+    // 需求5：点灰色空格（被遮挡的一侧）即显示单词；再次点击重新遮挡
+    var maskSide=e.target.closest('.bw-side.masked');
+    if(maskSide){ browse.revealed[i]=!browse.revealed[i]; applyCardState(card,i); return; }
+    if(!hidden){ speak(W[i][0]); return; }
+    browse.revealed[i]=!browse.revealed[i]; applyCardState(card,i);
+  });
+
+  // 详情页星标切换后，同步更新词汇卡列表里同词的按钮（避免返回上页状态不一致）
+  function syncCardWrongBtn(i){
+    var cards=$('wordCards').querySelectorAll('.bw-card[data-i="'+i+'"]');
+    for(var k=0;k<cards.length;k++){
+      var btn=cards[k].querySelector('.bw-add'); if(!btn) continue;
+      if(inWrong(i)){ btn.classList.add('in'); btn.textContent='✓'; btn.title='已在错题本（点击移出）'; }
+      else{ btn.classList.remove('in'); btn.textContent='＋'; btn.title='加入错题本'; }
+    }
+  }
+  // ---------- 单词详情 ----------
+  var detailIdx=-1;
+  function highlightWord(text,word){
+    var out=escapeHtml(text);
+    if(!word) return out;
+    try{
+      var re=new RegExp('('+String(word).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+      return out.replace(re,'<span class="hl">$1</span>');
+    }catch(e){ return out; }
+  }
+  // 单词详情标题：强制单行显示，太长时自动缩小字号，保证整词完整呈现（如 multilingual 不再折行）
+  function fitWordTitle(){
+    var body=$('detailBody'), el=body && body.querySelector('.dt-word-text');
+    if(!el || !el.textContent) return;
+    var row=el.parentNode, star=row.querySelector('.dt-star');
+    var avail=row.clientWidth - (star?star.offsetWidth:0) - 16; // 减去星标与间距
+    if(avail<=0) return;
+    el.style.fontSize='44px'; el.style.textOverflow='clip';
+    // 用临时 inline 元素测「44px 下整词单行真实宽度」，不受 flex 撑宽影响
+    var probe=document.createElement('span');
+    probe.style.cssText='position:absolute;left:-99999px;top:0;white-space:nowrap;visibility:hidden;font-weight:800;letter-spacing:-.5px;font-size:44px';
+    probe.textContent=el.textContent;
+    document.body.appendChild(probe);
+    var natural=probe.offsetWidth;
+    document.body.removeChild(probe);
+    var size = natural<=avail ? 44 : Math.max(18, Math.floor(44*avail/natural)-1);
+    el.style.fontSize=size+'px';
+    // 到最小字号仍放不下（极窄屏/超长词）时用省略号兜底，绝不折行
+    el.style.textOverflow = (size<=18 && natural>avail*44/18) ? 'ellipsis' : 'clip';
+  }
+  function openDetail(i){
+    var w=W[i]; if(!w) return;
+    detailIdx=i;
+    // 需求3：记录进入详情前词表的滚动位置，返回时据此还原
+    browse.savedScrollY = (window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0);
+    $('detailTitle').textContent='单词详情';
+    var ex=wordExample(i);
+    var zhRaw=String(w[2]||'');
+    // 词性（n. / v. / adj. 等）单独弱化显示
+    var pm=zhRaw.match(/^([a-z]+\.)\s*([\s\S]*)$/i);
+    var zhHtml = pm ? '<span class="pos">'+escapeHtml(pm[1])+'</span>'+escapeHtml(pm[2]) : escapeHtml(zhRaw);
+    var html='<div class="dt-word"><span class="dt-word-text">'+escapeHtml(w[0])+'</span>'+
+      '<button type="button" class="dt-star'+(inWrong(i)?' on':'')+'" id="dtStar" title="'+(inWrong(i)?'已加入错题本（点击移出）':'加入错题本')+'">★</button></div>';
+    var dictUrl=onlineDictUrl(w[0]);
+    html+='<div class="dt-phon">'+(w[1]?escapeHtml(w[1]):'')+'<button type="button" class="dt-speak" data-say="'+escapeHtml(w[0])+'" title="朗读单词">🔊</button>'+
+      '<a class="dt-dict-inline" href="'+escapeHtml(dictUrl)+'" target="_blank" rel="noopener">在线词典 ›</a></div>';
+    html+='<div class="dt-zh">'+zhHtml+'</div>';
+    if(ex && ex.en){
+      html+='<div class="dt-ex-section"><div class="dt-ex-head"><span class="dt-ex-title">例句</span>'+
+        '<a class="dt-more" href="'+escapeHtml(dictUrl)+'" target="_blank" rel="noopener">更多释义 ›</a></div><div class="dt-ex-card">'+
+        '<div class="ex-en">'+highlightWord(ex.en,w[0])+'<button type="button" class="ex-speak" data-ex-en="'+escapeHtml(ex.en)+'" title="朗读英文例句">🔊</button></div>'+
+        (ex.zh?'<div class="ex-zh">'+escapeHtml(ex.zh)+'</div>':'')+
+        '</div></div>';
+    }
+    $('detailBody').innerHTML=html;
+    var star=$('dtStar');
+    if(star) star.onclick=function(){
+      if(inWrong(i)){
+        delete wrongbook[i]; saveWrongBook();
+        star.classList.remove('on'); star.title='加入错题本'; refreshHome(); syncCardWrongBtn(i); toast('已移出错题本'); return;
+      }
+      wrongbook[i]={w:1,r:0,last:Date.now()}; saveWrongBook();
+      star.classList.add('on'); star.title='已加入错题本（点击移出）'; refreshHome(); syncCardWrongBtn(i); toast('已加入错题本');
+    };
+    show('detail');
+    fitWordTitle(); // show 后元素可见，此时测量宽度才准确
+  }
+  $('detailBack').onclick=function(){ backView(); };
+  $('detailHome').onclick=function(){ goHome(); };
+  // 屏幕旋转/窗口变化后，详情页标题重新自适应，始终单行完整显示
+  window.addEventListener('resize',function(){ if(curView==='detail') fitWordTitle(); });
+  $('detailBody').addEventListener('click',function(e){
+    var s=e.target.closest('[data-say]'); if(s){ speak(s.getAttribute('data-say')); return; }
+    var ex=e.target.closest('[data-ex-en]'); if(ex){ speak(ex.getAttribute('data-ex-en')); return; }
+    // 在线词典：在应用内面板 iframe 内嵌金山词霸，不跳系统浏览器（手机端体验更好）
+    var a=e.target.closest('a.dt-more,a.dt-dict-inline');
+    if(a){ e.preventDefault(); openDictPanel(a.getAttribute('href')); }
+  });
+  // 例句朗读按钮：答题反馈区也需要（事件委托到 document）
+  document.addEventListener('click',function(e){
+    var ex=e.target.closest('.ex-speak[data-ex-en]');
+    if(ex && !e.target.closest('#detailBody')){ speak(ex.getAttribute('data-ex-en')); }
+  });
+
+  // ---------- 工具 ----------
+  function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  // 在线词典：金山词霸词条页，含 AI 释义/英英释义/例句，联网即用。
+  // 用 encodeURIComponent 处理含空格/连字符的词组。
+  function onlineDictUrl(word){
+    return 'https://m.iciba.com/word?w='+encodeURIComponent(String(word||'').trim());
+  }
+  // ---------- 应用内词典面板 ----------
+  var dictOpen=false;
+  function openDictPanel(url){
+    var panel=$('dictPanel'), frame=$('dpFrame');
+    if(!panel || !frame) return;
+    panel.classList.remove('loaded');
+    $('dpLoading').textContent='正在加载词典…';
+    // 用移动端词条页（m.iciba.com），无反嵌套限制，适配手机屏幕
+    frame.onload=function(){ panel.classList.add('loaded'); };
+    frame.onerror=function(){ $('dpLoading').textContent='加载失败，请点右上角「浏览器打开」'; };
+    frame.src=url;
+    panel.classList.add('open');
+    dictOpen=true;
+    // 8 秒还没触发 load 给出兜底提示
+    clearTimeout(openDictPanel._t);
+    openDictPanel._t=setTimeout(function(){
+      if(!panel.classList.contains('loaded')) $('dpLoading').innerHTML='词典加载较慢…<br>可点右上角「浏览器打开」';
+    },8000);
+  }
+  function closeDictPanel(){
+    var panel=$('dictPanel'), frame=$('dpFrame');
+    if(!panel || !dictOpen) return false;
+    panel.classList.remove('open','loaded');
+    try{ frame.src='about:blank'; }catch(e){} // 卸载页面，停止音频/脚本
+    clearTimeout(openDictPanel._t);
+    dictOpen=false;
+    return true;
+  }
+  (function bindDictPanel(){
+    var back=$('dpBack'), open=$('dpOpen');
+    if(back) back.onclick=function(){ closeDictPanel(); };
+    if(open) open.onclick=function(){
+      var u=$('dpFrame').getAttribute('src')||'';
+      if(!u || u==='about:blank') return;
+      try{ var wnd=window.open(u,'_system'); if(!wnd) window.open(u,'_blank'); }
+      catch(err){ window.open(u,'_blank'); }
+    };
+  })();
+  // 例句：把 Excel 单元格里的「英文行 + 中文行」规范成 {en, zh}
+  // 规则：含中文字符的行归为译文，其余归为英文；英文多行合并为一行，中文多行合并为一行。
+  function hasChinese(s){ return /[\u3400-\u9fff\uf900-\ufaff]/.test(String(s)); }
+  function parseExample(raw){
+    if(!raw) return null;
+    var lines=String(raw).split(/\r?\n/).map(function(x){ return x.replace(/\u00a0/g,' ').trim(); }).filter(function(x){ return x; });
+    if(!lines.length) return null;
+    var enLines=[], zhLines=[];
+    lines.forEach(function(ln){ (hasChinese(ln)?zhLines:enLines).push(ln); });
+    var en=enLines.join(' ').trim(), zh=zhLines.join('').trim();
+    // 只有中文没有英文，或完全空白，都视为无效例句
+    if(!en) return null;
+    return {en:en, zh:zh};
+  }
+  function wordExample(i){
+    var w=W[i]; if(!w) return null;
+    var ex=w[5];
+    if(!ex) return null;
+    if(typeof ex==='string') return parseExample(ex); // 兼容早期纯文本存储
+    return ex; // {en, zh}
+  }
+  function exampleHtml(ex, lang){
+    if(!ex || !ex.en) return '';
+    var zhLine = ex.zh ? '<div class="ex-zh">'+escapeHtml(ex.zh)+'</div>' : '';
+    return '<div class="ex-en">'+escapeHtml(ex.en)+'<button type="button" class="ex-speak" data-ex-en="'+escapeHtml(ex.en)+'" title="朗读英文例句">🔊</button></div>'+zhLine;
+  }
+  // 朗读：英式真人发音 + 拟人断句/停顿。APK 的安卓 WebView 不支持 speechSynthesis，故主用在线音频。
+  // 用户要求「按播音员感情和停顿模拟真人读音」：
+  //  - 单词：有道英式(dictvoice type=1)整词播放。
+  //  - 例句：先按标点/从句切成语义短句，逐段用有道英式播放，段间插入自然停顿，语速略降(0.94)，
+  //    模拟播音员换气与句读；每段独立兜底，任一源成功即继续。
+  var _ttsAudio=null, _ttsToken=0, _ttsTimer=null;
+
+  // 把长句切成适合朗读的语义段（保留标点，尽量 3~12 词一段）
+  function splitForSpeech(text){
+    var t=String(text).trim();
+    if(!t) return [];
+    // 先按句末标点切，再按逗号/分号/破折号切，保留标点
+    var rough=t.split(/(?<=[.!?。！？;；:—–])\s+/).filter(Boolean);
+    var parts=[];
+    rough.forEach(function(seg){
+      seg=seg.trim(); if(!seg) return;
+      var words=seg.split(/\s+/);
+      // 逗号处再切（若该段过长），但保留逗号在段尾以便停顿
+      if(words.length>12 && /,\s/.test(seg)){
+        var sub=seg.split(/,\s+/);
+        sub.forEach(function(s,i){ var x=s.trim(); if(!x)return; parts.push(x+(i<sub.length-1?',':'')); });
+      } else {
+        parts.push(seg);
+      }
+    });
+    // 合并过短片段（<3词）到相邻，避免碎读
+    var merged=[];
+    parts.forEach(function(p){
+      var wc=p.replace(/[^A-Za-z0-9']+/g,' ').trim().split(/\s+/).filter(Boolean).length;
+      if(merged.length && wc<3){ merged[merged.length-1]+=' '+p; }
+      else merged.push(p);
+    });
+    return merged.length?merged:[t];
+  }
+
+  // 播放单个片段：多在线源依次兜底。成功回调 ok()，彻底失败回调 fail()。
+  function playSegment(text, token, rate, ok, fail){
+    var enc=encodeURIComponent(text);
+    var hasSpace=/\s/.test(text);
+    var youdaoEn='https://dict.youdao.com/dictvoice?audio='+enc+'&type=1';
+    var youdaoAlt='https://dict.youdao.com/dictvoice?audio='+enc+'&type='+(hasSpace?2:1);
+    var baidu='https://fanyi.baidu.com/gettts?lan=en&text='+enc+'&spd=3&source=web';
+    var sources=[youdaoEn, youdaoAlt, baidu];
+    var voices=[];
+    try{ if(window.speechSynthesis) voices=speechSynthesis.getVoices()||[]; }catch(e){}
+    function trySource(i){
+      if(token!==_ttsToken) return;
+      if(i>=sources.length){ fail(); return; }
+      var src=sources[i];
+      if(src==='__local__'){ localSpeak(text); ok(); return; }
+      try{
+        if(_ttsAudio){ try{_ttsAudio.pause();}catch(e){} }
+        var a=new Audio();
+        a.referrerPolicy='no-referrer';
+        try{ a.setAttribute('referrerpolicy','no-referrer'); }catch(e){}
+        try{ a.playbackRate=rate||1; }catch(e){}
+        _ttsAudio=a;
+        var settled=false;
+        var failOne=function(){ if(settled||token!==_ttsToken) return; settled=true; clearTimeout(timer); trySource(i+1); };
+        var timer=setTimeout(failOne, 6000);
+        var finished=false;
+        var finish=function(){ if(finished||token!==_ttsToken) return; finished=true; ok(); };
+        var endTimer=null;
+        a.onerror=function(){ if(finished) return; if(settled){ if(endTimer)clearTimeout(endTimer); finish(); return; } failOne(); };
+        a.onplaying=function(){
+          if(settled) return; settled=true; clearTimeout(timer);
+          // 有道音频通常能触发 ended；若个别 WebView 不触发，用时长兜底推进
+          var d=a.duration;
+          if(d && isFinite(d) && d>0 && d<60){ endTimer=setTimeout(finish, d*1000+250); }
+        };
+        // 播放结束才继续下一段（停顿由外层调度）；只触发一次
+        a.onended=function(){ if(endTimer) clearTimeout(endTimer); finish(); };
+        a.src=src;
+        var p=a.play();
+        if(p && typeof p.then==='function'){
+          p.then(function(){
+            if(settled) return; settled=true; clearTimeout(timer);
+            // 某些 WebView 不触发 onplaying：这里兜底标记，但仍等 onended 再 ok
+          }).catch(failOne);
+        }
+      }catch(e){ trySource(i+1); }
+    }
+    if(voices.length) sources.push('__local__');
+    trySource(0);
+  }
+
+  function speak(t){
+    if(!t) return;
+    var text=String(t).trim();
+    if(!text) return;
+    var token=++_ttsToken;
+    if(_ttsTimer){ clearTimeout(_ttsTimer); _ttsTimer=null; }
+    if(_ttsAudio){ try{_ttsAudio.pause();}catch(e){} _ttsAudio=null; }
+
+    var hasSpace=/\s/.test(text);
+    // 单词：整词播放（原逻辑，不做停顿）
+    if(!hasSpace){
+      playSegment(text, token, 1, function(){}, function(){ toast('朗读失败，请检查网络后重试'); });
+      return;
+    }
+    // 例句：语义分段 + 停顿 + 略降语速，模拟播音员
+    var segs=splitForSpeech(text);
+    var i=0;
+    function next(){
+      if(token!==_ttsToken) return;
+      if(i>=segs.length) return;
+      var seg=segs[i++];
+      playSegment(seg, token, 0.94, function(){
+        if(token!==_ttsToken) return;
+        if(i<segs.length){
+          // 段间停顿：句末标点停 380ms，其他 260ms
+          var gap=/[.!?。！？;；]$/.test(seg)?380:260;
+          _ttsTimer=setTimeout(next, gap);
+        }
+      }, function(){
+        // 该段所有源失败：跳到下一段，不让整句卡住
+        if(token!==_ttsToken) return;
+        if(i<segs.length) _ttsTimer=setTimeout(next, 200);
+        else toast('朗读失败，请检查网络后重试');
+      });
+    }
+    next();
+  }
+  function localSpeak(text){
+    try{
+      if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){ toast('朗读失败，请检查网络后重试'); return; }
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang='en-GB'; u.rate=.88;
+      var voices=speechSynthesis.getVoices()||[];
+      for(var i=0;i<voices.length;i++){ if(/^en[-_]GB/i.test(voices[i].lang)){ u.voice=voices[i]; break; } }
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }catch(e){ toast('朗读失败，请检查网络后重试'); }
+  }
+  $('startBtn').onclick=function(){
+    if(cfg.scope==='cat'){
+      if(!cfg.scopeVals.length){ toast('请先选择至少一个大类'); return; }
+      var needMod=false;
+      cfg.scopeVals.forEach(function(c){ if(catHasModules(c)) needMod=true; });
+      if(needMod && !cfg.linkMods.length){ toast('请至少勾选一个关联模块'); return; }
+    }
+    startQuiz(buildQuestionPool());
+  };
+
+  // ---------- 单词书 · Excel 自动更新 ----------
+  function loadBookExtras(){
+    try{ var v=JSON.parse(localStorage.getItem('wordquiz_book_extras_v2')); return (v && typeof v==='object' && !Array.isArray(v)) ? v : {}; }
+    catch(e){ return {}; }
+  }
+  function saveBookExtras(o){ try{ localStorage.setItem('wordquiz_book_extras_v2', JSON.stringify(o)); }catch(e){} markDirty(); }
+  function findCatByName(name, book){
+    // 指定书名时只在该书范围内查找；未指定则全局（兼容内置调用）
+    for(var i=0;i<CATS.length;i++){
+      if(String(CATS[i]).trim()!==name) continue;
+      if(book!==undefined && CAT_BOOK[i]!==book) continue;
+      return i;
+    }
+    return -1;
+  }
+  function findModByName(name,ci){
+    for(var i=0;i<MODS.length;i++) if(MODS[i][1]===ci && MODS[i][0]===name) return i;
+    return -1;
+  }
+  function ensureCat(name, book){
+    var ci=findCatByName(name, book);
+    if(ci<0){ ci=CATS.length; CATS.push(name); MODS_BY_CAT[ci]=[]; if(book!==undefined) CAT_BOOK[ci]=book; }
+    return ci;
+  }
+  function ensureMod(name,ci){
+    var mi=findModByName(name,ci);
+    if(mi<0){
+      mi=MODS.length; MODS.push([name,ci]);
+      (MODS_BY_CAT[ci]||(MODS_BY_CAT[ci]=[])).push(mi);
+      WORDS_BY_MOD[mi]=[];
+      delete NO_MODULE_CATS[ci];
+    }
+    return mi;
+  }
+  // 只有大类没有模块时，仍建一个同名内部模块承载单词，但对外隐藏模块层级
+  function ensureFlatModule(ci){
+    var mods=(MODS_BY_CAT[ci]||[]);
+    if(!mods.length){ NO_MODULE_CATS[ci]=1; return ensureMod(CATS[ci],ci); }
+    return mods[0];
+  }
+  function structureFromItems(items){
+    var out=[], byCat={};
+    items.forEach(function(it){
+      if(!it || !it[3]) return;
+      var c=String(it[3]).trim(); if(!c) return;
+      if(!byCat[c]){ byCat[c]={cat:c,mods:[]}; out.push(byCat[c]); }
+      if(it[4]){ var m=String(it[4]).trim(); if(m && byCat[c].mods.indexOf(m)<0) byCat[c].mods.push(m); }
+    });
+    return out;
+  }
+  function itemModIndex(it,defMi,book){
+    if(it && it[3]){
+      var ci=ensureCat(String(it[3]).trim(),book);
+      if(book && CAT_BOOK[ci]===undefined) CAT_BOOK[ci]=book;
+      return it[4] ? ensureMod(String(it[4]).trim(),ci) : ensureFlatModule(ci);
+    }
+    return defMi;
+  }
+  function normalizeBookName(sheetName){
+    var n=String(sheetName||'').trim();
+    if(!n) return '';
+    if(n==='黄色词汇'||n==='易错词汇'||n==='六级易错词汇') return '六级易错词汇';
+    return n;
+  }
+  function ensureBook(name,structure){
+    var bk=null;
+    BOOKS.forEach(function(b){ if(b.name===name) bk=b; });
+    if(!bk){ bk={name:name,cats:[]}; BOOKS.push(bk); }
+    var defMi=-1;
+    if(structure && structure.length){
+      structure.forEach(function(cm){
+        var ci=ensureCat(cm.cat,name);
+        if(CAT_BOOK[ci]===undefined) CAT_BOOK[ci]=name;
+        if(bk.cats.indexOf(ci)<0) bk.cats.push(ci);
+        var mods=(cm.mods||[]).slice();
+        if(mods.length){
+          mods.forEach(function(mn){ var mi=ensureMod(mn,ci); if(defMi<0) defMi=mi; });
+        }else{
+          var fm=ensureFlatModule(ci); if(defMi<0) defMi=fm;
+        }
+      });
+    }else{
+      var search=name==='六级易错词汇' ? '易错词汇' : name;
+      var ci=ensureCat(search,name);
+      if(bk.cats.indexOf(ci)<0) bk.cats.push(ci);
+      defMi=ensureMod(search,ci);
+      NO_MODULE_CATS[ci]=1; // 无大类/模块列的单词书：只有一个内部大类，不显示模块层级
+    }
+    if(defMi<0 && bk.cats.length) defMi=ensureFlatModule(bk.cats[0]);
+    return defMi;
+  }
+  // 三级分类：SUBS[si]=[名称, 所属二级模块索引]
+  function findSubByName(name,mi){
+    for(var i=0;i<SUBS.length;i++) if(SUBS[i][1]===mi && SUBS[i][0]===name) return i;
+    return -1;
+  }
+  function ensureSub(name,mi){
+    name=String(name||'').trim();
+    if(!name || mi===undefined || mi===null || mi<0) return -1;
+    var si=findSubByName(name,mi);
+    if(si<0){
+      si=SUBS.length; SUBS.push([name,mi]);
+      (SUBS_BY_MOD[mi]||(SUBS_BY_MOD[mi]=[])).push(si);
+      WORDS_BY_SUB[si]=[];
+    }
+    return si;
+  }
+  function itemSubIndex(it,mi){
+    return (it && it[6]) ? ensureSub(String(it[6]).trim(),mi) : -1;
+  }
+  // 导入时先把「大类/模块/三级分类」结构建好，即使某些三级暂时没有新词
+  function ensureSubStructure(items,book){
+    var seen={};
+    items.forEach(function(it){
+      if(!it || !it[3] || !it[6]) return;
+      var ci=ensureCat(String(it[3]).trim(),book);
+      var mn=String(it[4]||'').trim();
+      var mi=mn ? ensureMod(mn,ci) : ensureFlatModule(ci);
+      var sn=String(it[6]).trim(); if(!sn) return;
+      var key=mi+'|'+sn; if(seen[key]) return;
+      seen[key]=1; ensureSub(sn,mi);
+    });
+  }
+  function addBookWord(it, mi){
+    var ex = it[5] || null;
+    if(typeof ex==='string') ex = parseExample(ex);
+    var si = itemSubIndex(it,mi);
+    W.push([it[0], it[1]||'', it[2]||'', mi, 0, ex, si]);
+    var wi=W.length-1;
+    if(!WORDS_BY_MOD[mi]) WORDS_BY_MOD[mi]=[];
+    WORDS_BY_MOD[mi].push(wi);
+    if(si>=0){ if(!WORDS_BY_SUB[si]) WORDS_BY_SUB[si]=[]; WORDS_BY_SUB[si].push(wi); }
+  }
+  function applyBookExtras(){
+    var extras=loadBookExtras();
+    // 兼容旧版缓存：之前通过按钮新增的六级易错词迁移到新结构
+    try{
+      var old=JSON.parse(localStorage.getItem('wordquiz_yellow_extra_v1'));
+      if(Array.isArray(old) && old.length && !extras['六级易错词汇']){
+        extras['六级易错词汇']=old; saveBookExtras(extras);
+      }
+    }catch(e){}
+    Object.keys(extras).forEach(function(name){
+      var list=extras[name]||[], st=structureFromItems(list);
+      var defMi=ensureBook(name, st.length?st:null);
+      ensureSubStructure(list,name);
+      var exist=existingWordsOfBook(name); // 按书名隔离，避免同名大类的词被误判
+      list.forEach(function(it){
+        if(!it || !it[0]) return;
+        var k=String(it[0]).toLowerCase();
+        if(exist[k]) return;
+        exist[k]=1; addBookWord(it,itemModIndex(it,defMi,name));
+      });
+    });
+  }
+  function loadSheetJS(cb){
+    if(window.XLSX) return cb();
+    var s=document.createElement('script');
+    s.src='xlsx.full.min.js';
+    s.onload=function(){ if(window.XLSX) cb(); else loadSheetJSCDN(cb); };
+    s.onerror=function(){ loadSheetJSCDN(cb); };
+    document.head.appendChild(s);
+  }
+  function loadSheetJSCDN(cb){
+    var s=document.createElement('script');
+    s.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.onload=function(){ if(window.XLSX) cb(); else toast('解析组件加载失败'); };
+    s.onerror=function(){ toast('解析组件加载失败，请检查网络后重试'); };
+    document.head.appendChild(s);
+  }
+  function parseSheetItems(aoa){
+    // 一个 sheet 里可以横向重复多组「排名/单词/音标/释义」四列表头，
+    // 每一组下面的所有行都是单词，全部导入（按英文去重）。
+    var HEAD=['排名','单词','音标','释义'], OPT=['大类','模块','三级分类','例句'], ALL=HEAD.concat(OPT), groups=[];
+    function norm(v){ return String(v||'').replace(/[\s\u00a0]/g,'').trim(); }
+    function pushGroup(g,row){
+      if(!g) return;
+      var ok=true;
+      HEAD.forEach(function(h){ if(g[h]===undefined) ok=false; });
+      if(!ok) return;
+      var key=row+'|'+ALL.map(function(h){return g[h]===undefined?'-':g[h];}).join(',');
+      for(var z=0;z<groups.length;z++) if(groups[z].key===key) return;
+      var cols={排名:g['排名'],单词:g['单词'],音标:g['音标'],释义:g['释义']};
+      if(g['大类']!==undefined) cols['大类']=g['大类'];
+      if(g['模块']!==undefined) cols['模块']=g['模块'];
+      if(g['三级分类']!==undefined) cols['三级分类']=g['三级分类'];
+      if(g['例句']!==undefined) cols['例句']=g['例句'];
+      groups.push({key:key,row:row,cols:cols});
+    }
+    for(var r=0;r<Math.min(aoa.length,12);r++){
+      var row=aoa[r]||[], cur=null, lastCol=-99;
+      for(var c=0;c<row.length;c++){
+        var h=norm(row[c]);
+        if(ALL.indexOf(h)<0) continue;
+        if(h==='排名' && cur && cur['排名']!==undefined){ pushGroup(cur,r); cur=null; }
+        if(!cur || c-lastCol>8){ if(cur) pushGroup(cur,r); cur={}; }
+        if(cur[h]===undefined) cur[h]=c;
+        lastCol=c;
+      }
+      if(cur) pushGroup(cur,r);
+    }
+    if(!groups.length) return null;
+    var items=[], seen={};
+    groups.forEach(function(g){
+      for(var r2=g.row+1;r2<aoa.length;r2++){
+        var cells=aoa[r2]||[];
+        var en=String(cells[g.cols['单词']]||'').trim();
+        if(!en || ALL.indexOf(norm(en))>=0 || norm(cells[g.cols['排名']])==='排名') continue;
+        var k=en.toLowerCase();
+        if(seen[k]) continue;
+        seen[k]=1;
+        var cat=g.cols['大类']!==undefined ? String(cells[g.cols['大类']]||'').trim() : '';
+        var mod=g.cols['模块']!==undefined ? String(cells[g.cols['模块']]||'').trim() : '';
+        var sub=g.cols['三级分类']!==undefined ? String(cells[g.cols['三级分类']]||'').trim() : '';
+        var exRaw=g.cols['例句']!==undefined ? String(cells[g.cols['例句']]||'').trim() : '';
+        var ex=parseExample(exRaw);
+        items.push([en, String(cells[g.cols['音标']]||'').trim(), String(cells[g.cols['释义']]||'').trim(), cat, mod, ex, sub]);
+      }
+    });
+    return items;
+  }
+  // 收集某本单词书已有的英文词（小写），用于「同一本书内」增量去重；
+  // 不同书之间的重复单词互不影响，可各自独立导入。
+  function existingWordsOfBook(bookName){
+    var set={}, bk=null;
+    BOOKS.forEach(function(b){ if(b.name===bookName) bk=b; });
+    if(!bk) return set;
+    (bk.cats||[]).forEach(function(ci){
+      (MODS_BY_CAT[ci]||[]).forEach(function(mi){
+        (WORDS_BY_MOD[mi]||[]).forEach(function(wi){ set[String(W[wi][0]).toLowerCase()]=1; });
+      });
+    });
+    return set;
+  }
+  function parseBookWorkbook(buf){
+    var wb=XLSX.read(buf, {type:'array'});
+    var extras=loadBookExtras(), added=0, reports=[], parsed=0, totalItems=0;
+    wb.SheetNames.forEach(function(sn){
+      var aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, defval:''});
+      var items=parseSheetItems(aoa);
+      if(items===null){ reports.push(sn+'：缺少必需列（排名/单词/音标/释义）'); return; }
+      parsed++;
+      totalItems+=items.length;
+      var bookName=normalizeBookName(sn);
+      if(!bookName) return;
+      var isNew=true;
+      BOOKS.forEach(function(bk){ if(bk.name===bookName) isNew=false; });
+      var exist=existingWordsOfBook(bookName); // 只在本单词书内去重
+      var st=structureFromItems(items), defMi=ensureBook(bookName, st.length?st:null), n=0;
+      ensureSubStructure(items,bookName);
+      if(!extras[bookName]) extras[bookName]=[];
+      // 把完整的「大类/模块」结构存入缓存：即使某个大类没有新增词，刷新后层级也不会丢失
+      var structSeen={};
+      (extras[bookName]||[]).forEach(function(it){ if(it && it[3]) structSeen[String(it[3])+'|'+String(it[4]||'')]=1; });
+      st.forEach(function(cm){
+        var mods=(cm.mods||[]).length ? cm.mods : [''];
+        mods.forEach(function(mn){
+          var key=String(cm.cat)+'|'+String(mn);
+          if(!structSeen[key]){ extras[bookName].push(['','','',cm.cat,mn]); structSeen[key]=1; }
+        });
+      });
+      items.forEach(function(it){
+        var k=it[0].toLowerCase();
+        if(exist[k]) return;
+        exist[k]=1; addBookWord(it,itemModIndex(it,defMi,bookName)); n++;
+        extras[bookName].push([it[0],it[1],it[2],it[3]||'',it[4]||'',it[5]||null,it[6]||'']);
+      });
+      added+=n;
+      reports.push(bookName+(isNew?'（新建）':'')+(st.length?' · '+st.length+' 个大类':'')+' 识别'+items.length+'词/新增'+n);
+    });
+    if(!parsed){ $('updateStatus').textContent='未找到含「排名/单词/音标/释义/例句」列的工作表（例句可留空）'; toast('未找到有效表头的工作表'); return; }
+    saveBookExtras(extras);
+    if(cfg.book>=BOOKS.length) cfg.book=0;
+    if(cfg.scope==='cat'){ renderBookSeg(); renderScopeCats(); }
+    refreshHome();
+    var msg='共识别 '+totalItems+' 词（去重后），其中新增 '+added+' 词，已存在 '+(totalItems-added)+' 词 · '+reports.join('；');
+    $('updateStatus').textContent=msg;
+    toast('已识别 '+totalItems+' 词，新增 '+added+' 词');
+  }
+  $('yellowUpdBtn').onclick=function(){
+    if(!window.FileReader){ toast('当前浏览器不支持文件读取'); return; }
+    $('yellowFile').click();
+  };
+  $('yellowFile').addEventListener('change',function(){
+    var f=this.files && this.files[0]; this.value='';
+    if(!f) return;
+    toast('正在读取 '+f.name+' …');
+    loadSheetJS(function(){
+      var reader=new FileReader();
+      reader.onload=function(e){
+        try{ parseBookWorkbook(e.target.result); }
+        catch(err){ toast('解析失败：'+(err && err.message || '未知错误')); }
+      };
+      reader.onerror=function(){ toast('文件读取失败'); };
+      reader.readAsArrayBuffer(f);
+    });
+  });
+
+  // ---------- 单词本导出：与导入格式一致（每本一个 sheet） ----------
+  var exportSel = {}; // 书名 -> true
+  function safeSheetName(name){
+    var n=String(name||'单词本').replace(/[\\\/\?\*\[\]:]/g,'_').trim();
+    if(!n) n='单词本';
+    return n.slice(0,31); // Excel sheet 名最长 31 字符
+  }
+  function openExportModal(){
+    var box=$('exportList'); if(!box) return;
+    // 默认全选
+    exportSel={}; BOOKS.forEach(function(b){ exportSel[b.name]=true; });
+    renderExportList();
+    $('exportModal').classList.add('show');
+  }
+  function closeExportModal(){ $('exportModal').classList.remove('show'); }
+  function renderExportList(){
+    var box=$('exportList'), html='';
+    BOOKS.forEach(function(b,bi){
+      var cnt=bookWordCount(bi);
+      html+='<label class="exp-item"><input type="checkbox" data-book="'+escapeHtml(b.name)+'"'+(exportSel[b.name]?' checked':'')+'>'+
+        '<span class="exp-name">'+escapeHtml(b.name)+'</span><span class="exp-cnt">'+cnt+' 词</span></label>';
+    });
+    box.innerHTML=html || '<div class="empty-state">暂无单词本</div>';
+  }
+  function bookExportAoa(bi){
+    var bk=BOOKS[bi]; if(!bk) return null;
+    var aoa=[[ '排名','单词','音标','释义','大类','模块','三级分类','例句' ]], rank=1;
+    (bk.cats||[]).forEach(function(ci){
+      var catName=CATS[ci]||'';
+      (MODS_BY_CAT[ci]||[]).forEach(function(mi){
+        var modName=(MODS[mi]&&MODS[mi][0])||'';
+        (WORDS_BY_MOD[mi]||[]).forEach(function(wi){
+          var w=W[wi]; if(!w) return;
+          var ex=wordExample(wi);
+          var exText=ex ? (String(ex.en||'')+(ex.zh?'\n'+String(ex.zh):'')) : '';
+          var si=(w[6]===undefined||w[6]===null||w[6]<0) ? -1 : w[6];
+          var subName=(si>=0 && SUBS[si]) ? SUBS[si][0] : '';
+          aoa.push([rank++, w[0]||'', w[1]||'', w[2]||'', catName, modName, subName, exText]);
+        });
+      });
+    });
+    return aoa.length>1 ? aoa : null;
+  }
+  function doExport(){
+    loadSheetJS(function(){
+      try{
+        var wb=XLSX.utils.book_new(), count=0, used={};
+        BOOKS.forEach(function(b,bi){
+          if(!exportSel[b.name]) return;
+          var aoa=bookExportAoa(bi); if(!aoa) return;
+          var ws=XLSX.utils.aoa_to_sheet(aoa);
+          var sn=safeSheetName(b.name), base=sn, k=2;
+          while(used[sn]){ sn=(base.slice(0,28)+'_'+k); k++; } // sheet 名去重
+          used[sn]=1;
+          XLSX.utils.book_append_sheet(wb, ws, sn);
+          count++;
+        });
+        if(!count){ toast('没有可导出的单词本'); return; }
+        var d=new Date();
+        var stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+        XLSX.writeFile(wb, '记词本_单词本_'+stamp+'.xlsx');
+        closeExportModal();
+        $('updateStatus').textContent='已导出 '+count+' 本单词本（Excel 格式，可直接重新导入）';
+        toast('已导出 '+count+' 本单词本');
+      }catch(err){ toast('导出失败：'+((err&&err.message)||'未知错误')); }
+    });
+  }
+  $('exportBookBtn').onclick=openExportModal;
+  $('exportClose').onclick=closeExportModal;
+  $('exportBackdrop').onclick=closeExportModal;
+  $('exportList').addEventListener('change',function(e){
+    var cb=e.target.closest('input[type="checkbox"]'); if(!cb) return;
+    exportSel[cb.getAttribute('data-book')]=cb.checked;
+  });
+  $('expAll').onclick=function(){
+    var cbs=$('exportList').querySelectorAll('input[type="checkbox"]');
+    for(var i=0;i<cbs.length;i++){ cbs[i].checked=true; exportSel[cbs[i].getAttribute('data-book')]=true; }
+  };
+  $('expNone').onclick=function(){
+    var cbs=$('exportList').querySelectorAll('input[type="checkbox"]');
+    for(var i=0;i<cbs.length;i++){ cbs[i].checked=false; exportSel[cbs[i].getAttribute('data-book')]=false; }
+  };
+  $('expGo').onclick=doExport;
+
+  // ---------- 单词书编辑：删除大类 / 模块 / 整本书 ----------
+  var editingBook=-1;
+  function wordsInMods(mis){
+    var set={};
+    mis.forEach(function(mi){ (WORDS_BY_MOD[mi]||[]).forEach(function(i){ set[i]=1; }); });
+    return set;
+  }
+  function syncExtras(){
+    var extras=loadBookExtras(), live={}, names={};
+    W.forEach(function(w){ live[String(w[0]).toLowerCase()]=1; });
+    BOOKS.forEach(function(bk){ names[bk.name]=1; });
+    Object.keys(extras).forEach(function(name){
+      if(!names[name]){ delete extras[name]; return; }
+      if(Array.isArray(extras[name])) extras[name]=extras[name].filter(function(it){
+        if(!it) return false;
+        if(it[0]) return live[String(it[0]).toLowerCase()];
+        // 层级标记：大类/模块被删除后不再保留
+        if(!it[3]) return true;
+        var ci=findCatByName(String(it[3]).trim());
+        if(ci<0) return false;
+        if(it[4]) return findModByName(String(it[4]).trim(),ci)>=0;
+        return true;
+      });
+    });
+    saveBookExtras(extras);
+  }
+  // 删除后重建索引，并把进度/错题/缓存中的单词下标一起迁移
+  function remapAfterPurge(opt){
+    var rmW=opt.words||{}, rmC=opt.cats||{}, rmM=opt.mods||{};
+    var ciMap={}, newCATS=[];
+    CATS.forEach(function(c,ci){ if(rmC[ci]) return; ciMap[ci]=newCATS.length; newCATS.push(c); });
+    var keepNo={};
+    Object.keys(NO_MODULE_CATS).forEach(function(k){ if(!rmC[k] && ciMap[k]!==undefined) keepNo[ciMap[k]]=1; });
+    var miMap={}, newMODS=[];
+    MODS.forEach(function(m,mi){
+      if(rmM[mi] || rmC[m[1]] || ciMap[m[1]]===undefined) return;
+      miMap[mi]=newMODS.length; newMODS.push([m[0],ciMap[m[1]]]);
+    });
+    var wiMap={}, newW=[];
+    W.forEach(function(w,wi){
+      if(rmW[wi]) return;
+      var mi=w[3];
+      if(mi===undefined||mi===null||miMap[mi]===undefined) return;
+      var nw=w.slice(); nw[3]=miMap[mi]; wiMap[wi]=newW.length; newW.push(nw);
+    });
+    function remapObj(o){
+      var out={};
+      Object.keys(o).forEach(function(k){ var i=parseInt(k,10); if(wiMap[i]!==undefined) out[wiMap[i]]=o[k]; });
+      return out;
+    }
+    progress=remapObj(progress); wrongbook=remapObj(wrongbook);
+    saveProgress(); saveWrongBook();
+    W.length=0; Array.prototype.push.apply(W,newW);
+    CATS.length=0; Array.prototype.push.apply(CATS,newCATS);
+    MODS.length=0; Array.prototype.push.apply(MODS,newMODS);
+    var newCatBook={};
+    Object.keys(CAT_BOOK).forEach(function(k){ if(ciMap[k]!==undefined) newCatBook[ciMap[k]]=CAT_BOOK[k]; });
+    CAT_BOOK=newCatBook;
+    MODS_BY_CAT={}; NO_MODULE_CATS=keepNo; WORDS_BY_MOD=[];
+    MODS.forEach(function(m,mi){ (MODS_BY_CAT[m[1]]||(MODS_BY_CAT[m[1]]=[])).push(mi); });
+    W.forEach(function(w,i){ (WORDS_BY_MOD[w[3]]||(WORDS_BY_MOD[w[3]]=[])).push(i); });
+    BOOKS.forEach(function(bk){
+      bk.cats=(bk.cats||[]).map(function(ci){return ciMap[ci];}).filter(function(ci){return ci!==undefined;});
+    });
+    YELLOW_CAT=findCatByName('易错词汇');
+    cfg.scopeVals=cfg.scopeVals.map(function(v){return ciMap[v];}).filter(function(v){return v!==undefined;});
+    cfg.linkMods=cfg.linkMods.map(function(v){return miMap[v];}).filter(function(v){return v!==undefined;});
+    if(cfg.book>=BOOKS.length) cfg.book=0;
+    if(browse.book!==null && browse.book>=BOOKS.length) browse.book=null;
+    if(browse.cat!==null && browse.cat>=CATS.length) browse.cat=null;
+    syncExtras();
+  }
+  function refreshUIAfterEdit(){
+    closeEditModal();
+    if(browse.level==='book') renderBookPicker();
+    else if(browse.level==='cat') renderBrowseCatPicker();
+    else if(browse.level==='words') renderBrowseCards();
+    if(cfg.scope==='cat'){ renderBookSeg(); renderScopeCats(); }
+    refreshHome();
+  }
+  function deleteModule(mi){
+    var m=MODS[mi]; if(!m) return;
+    if(!window.confirm('确定删除模块「'+m[0]+'」及其中的 '+modWordCount(mi)+' 个单词吗？')) return;
+    var mm={}; mm[mi]=1;
+    remapAfterPurge({words:wordsInMods([mi]),mods:mm});
+    refreshUIAfterEdit(); toast('模块已删除');
+  }
+  function deleteCategory(ci){
+    if(ci===undefined||ci===null||!CATS[ci]) return;
+    if(!window.confirm('确定删除大类「'+CATS[ci]+'」及其下的所有单词吗？')) return;
+    var mis=(MODS_BY_CAT[ci]||[]).slice(), mm={}, cc={};
+    mis.forEach(function(mi){ mm[mi]=1; }); cc[ci]=1;
+    remapAfterPurge({words:wordsInMods(mis),mods:mm,cats:cc});
+    refreshUIAfterEdit(); toast('大类已删除');
+  }
+  function deleteBook(bi){
+    var bk=BOOKS[bi]; if(!bk) return;
+    if(!window.confirm('确定删除整本「'+bk.name+'」及其中的所有单词吗？此操作不可恢复。')) return;
+    var cis=(bk.cats||[]).slice(), cc={}, mm={}, set={};
+    cis.forEach(function(ci){
+      cc[ci]=1;
+      (MODS_BY_CAT[ci]||[]).forEach(function(mi){
+        mm[mi]=1; (WORDS_BY_MOD[mi]||[]).forEach(function(i){ set[i]=1; });
+      });
+    });
+    BOOKS.splice(bi,1);
+    remapAfterPurge({words:set,mods:mm,cats:cc});
+    refreshUIAfterEdit(); toast('单词书已删除');
+  }
+  function openEditModal(bi){
+    editingBook=bi;
+    $('editTitle').textContent='编辑 · '+BOOKS[bi].name;
+    renderEditBody(); $('editModal').classList.add('show');
+  }
+  function closeEditModal(){ $('editModal').classList.remove('show'); editingBook=-1; }
+  function renderEditBody(){
+    var body=$('editBody'); body.innerHTML='';
+    var bk=BOOKS[editingBook]; if(!bk){ closeEditModal(); return; }
+    var cis=bk.cats||[];
+    if(!cis.length){ body.innerHTML='<p class="edit-hint">这本书没有大类/模块层级，所有单词直接归属于本书。</p>'; return; }
+    cis.forEach(function(ci){
+      var mods=(MODS_BY_CAT[ci]||[]), box=document.createElement('div'); box.className='edit-cat';
+      var head='<div class="edit-cat-t"><span>'+escapeHtml(CATS[ci])+'</span><button type="button" class="edit-rename" data-type="rencat" data-ci="'+ci+'">✎改名</button><button type="button" class="edit-del" data-type="cat" data-ci="'+ci+'">删除大类</button></div>';
+      var inner='';
+      if(mods.length){
+        mods.forEach(function(mi){
+          inner+='<div class="edit-mod"><span>'+escapeHtml(MODS[mi][0])+' · '+modWordCount(mi)+' 词</span><button type="button" class="edit-rename" data-type="renmod" data-mi="'+mi+'">✎</button><button type="button" class="edit-del" data-type="mod" data-mi="'+mi+'">删除</button></div>';
+        });
+      }else inner+='<div class="edit-mod"><span>无模块（按大类整体）</span><button type="button" class="edit-rename" data-type="rencat" data-ci="'+ci+'">✎</button></div>';
+      box.innerHTML=head+inner; body.appendChild(box);
+    });
+  }
+  $('editBody').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-type]'); if(!b) return;
+    var t=b.getAttribute('data-type');
+    if(t==='cat') deleteCategory(parseInt(b.getAttribute('data-ci'),10));
+    else if(t==='mod') deleteModule(parseInt(b.getAttribute('data-mi'),10));
+    else if(t==='rencat') renameCategory(parseInt(b.getAttribute('data-ci'),10));
+    else if(t==='renmod') renameModule(parseInt(b.getAttribute('data-mi'),10));
+  });
+  $('editClose').onclick=closeEditModal;
+  $('editBackdrop').onclick=closeEditModal;
+  $('editDelBook').onclick=function(){ if(editingBook>=0) deleteBook(editingBook); };
+  $('editRenameBook').onclick=function(){ if(editingBook>=0) renameBook(editingBook); };
+
+  function renameBook(bi){
+    var bk=BOOKS[bi]; if(!bk) return;
+    var nv=window.prompt('输入新的单词书名称：', bk.name);
+    if(nv===null) return; nv=String(nv).trim();
+    if(!nv){ toast('名称不能为空'); return; }
+    if(nv===bk.name) return;
+    for(var i=0;i<BOOKS.length;i++) if(i!==bi && BOOKS[i].name===nv){ toast('已存在同名单词书'); return; }
+    var old=bk.name; bk.name=nv;
+    // 迁移大类的归属书名与 extras 缓存键
+    (bk.cats||[]).forEach(function(ci){ if(CAT_BOOK[ci]===old) CAT_BOOK[ci]=nv; });
+    try{
+      var ex=loadBookExtras();
+      if(ex[old]){ ex[nv]=ex[old]; delete ex[old]; saveBookExtras(ex); }
+    }catch(e){}
+    if(cfg.book===bi){ /* 选中项索引不变 */ }
+    saveBookExtrasLocal(loadBookExtras());
+    markDirty(); refreshUIAfterEdit(); toast('已重命名为「'+nv+'」');
+  }
+  // 内置默认词库改名兼容：老用户云端快照里的旧书名自动升级
+  function migrateDefaultBookNames(){
+    var oldName='雅思词汇总表', newName='雅思词汇', changed=false;
+    BOOKS.forEach(function(b){ if(b && b.name===oldName){ b.name=newName; changed=true; } });
+    Object.keys(CAT_BOOK||{}).forEach(function(k){ if(CAT_BOOK[k]===oldName) CAT_BOOK[k]=newName; });
+    if(!changed) return;
+    try{
+      var ex=loadBookExtras();
+      if(ex[oldName]){ ex[newName]=ex[oldName]; delete ex[oldName]; localStorage.setItem('wordquiz_book_extras_v2', JSON.stringify(ex)); }
+    }catch(e){}
+    markDirty();
+  }
+  function renameCategory(ci){
+    if(ci<0 || ci>=CATS.length) return;
+    var nv=window.prompt('输入新的大类名称：', CATS[ci]);
+    if(nv===null) return; nv=String(nv).trim();
+    if(!nv){ toast('名称不能为空'); return; }
+    if(nv===CATS[ci]) return;
+    // 同步 extras 缓存里以旧类名为标记的结构条目
+    var old=CATS[ci], bkName=CAT_BOOK[ci];
+    try{
+      var ex=loadBookExtras(), list=ex[bkName]||[];
+      list.forEach(function(it){ if(it && it[3]===old) it[3]=nv; });
+      saveBookExtras(ex);
+    }catch(e){}
+    CATS[ci]=nv;
+    markDirty(); renderEditBody(); refreshHome(); toast('大类已改名');
+  }
+  function renameModule(mi){
+    if(mi<0 || mi>=MODS.length) return;
+    var nv=window.prompt('输入新的模块名称：', MODS[mi][0]);
+    if(nv===null) return; nv=String(nv).trim();
+    if(!nv){ toast('名称不能为空'); return; }
+    if(nv===MODS[mi][0]) return;
+    var old=MODS[mi][0], ci=MODS[mi][1], bkName=CAT_BOOK[ci];
+    try{
+      var ex=loadBookExtras(), list=ex[bkName]||[];
+      list.forEach(function(it){ if(it && it[3]===CATS[ci] && it[4]===old) it[4]=nv; });
+      saveBookExtras(ex);
+    }catch(e){}
+    MODS[mi][0]=nv;
+    markDirty(); renderEditBody(); refreshHome(); toast('模块已改名');
+  }
+
+  // ================= 云端同步 · 账号 =================
+  var SYNC_KEY='wordquiz_state', SYNC_VER=5, effectiveOwner=null;
+  function uidOf(u){ return (u && (u.id||u.uid||u.user_id||u.sub)) ? String(u.id||u.uid||u.user_id||u.sub) : ''; }
+  function syncBadge(state){
+    var d=$('syncDot'); if(!d) return;
+    d.className='sync-dot'+(state==='busy'?' busy':state==='err'?' err':'');
+  }
+  // 顶栏同步状态胶囊：已同步 / 同步中 / 待同步。它只是状态显示，不需要用户点。
+  function setSyncText(txt,state){
+    var b=$('syncNowBtn');
+    if(b){ b.textContent=txt; b.className='sync-pill'+(state==='busy'?' busy':state==='err'?' err':''); }
+  }
+  // ---- 瘦快照：静态词库不存云端，只存对 words.js 的引用 ----
+  // 词库 23664 条带例句约 4.8MB，整包上传在 APK WebView 里极易超时/失败。
+  // 这里把 W 编码为「下标引用 + 模块差异 + 自定义词」，恢复时按当前 words.js 重建，
+  // 既把快照压到几百 KB，又让词库更新（例句/释义/类别）不再被旧快照覆盖。
+  function wordRefKey(w){
+    // 用「单词+音标+释义+页码+例句」做联合键，区分跨书重复词（如 visa/customs 在不同书里例句不同）
+    var ex=w[5] ? (typeof w[5]==='string'?w[5]:(w[5].en||'')) : '';
+    return String(w[0])+'\u0001'+String(w[1]||'')+'\u0001'+String(w[2]||'')+'\u0001'+
+           String(w[4]===undefined?'':w[4])+'\u0001'+String(ex);
+  }
+  function buildWordRef(){
+    var srcMap={}, staticWords=(DATA && DATA.words)||[];
+    for(var j=0;j<staticWords.length;j++){
+      var k=wordRefKey(staticWords[j]);
+      (srcMap[k]||(srcMap[k]=[])).push(j); // 同键可能有多个（完全重复的词条），按出现顺序消费
+    }
+    var used={}, ref=[], md={};
+    for(var i=0;i<W.length;i++){
+      var w=W[i], cands=srcMap[wordRefKey(w)], j2=-1;
+      if(cands){
+        var u=used[wordRefKey(w)]||0;
+        if(u<cands.length){ j2=cands[u]; used[wordRefKey(w)]=u+1; }
+      }
+      if(j2<0){ ref.push({c:w.slice()}); } // 用户导入/自定义词，或改过例句：完整保留
+      else{
+        ref.push(j2);
+        if(w[3]!==staticWords[j2][3]) md[i]=w[3];    // 删除模块后 mod 索引被 remap
+      }
+    }
+    return {ref:ref, md:md};
+  }
+  function rebuildWords(s){
+    var ref=s.WRef, md=s.WMD||{}, staticWords=(DATA && DATA.words)||[], out=[];
+    if(!Array.isArray(ref)) return null;
+    for(var i=0;i<ref.length;i++){
+      var x=ref[i];
+      if(typeof x==='number'){
+        var base=staticWords[x];
+        if(!base) return null; // 词库结构变化导致下标失效 → 回退旧快照逻辑
+        var w=base.slice();
+        if(md[i]!==undefined) w[3]=md[i];
+        out.push(w);
+      }else if(x && Array.isArray(x.c)){ out.push(x.c.slice()); }
+      else return null;
+    }
+    return out;
+  }
+  function describeSyncErr(e){
+    if(!e) return '请检查网络';
+    if(typeof e==='string') return e.slice(0,80);
+    if(e.message) return String(e.message).slice(0,80);
+    if(e.error && e.error.message) return String(e.error.message).slice(0,80);
+    if(e.status) return 'HTTP '+e.status;
+    try{ return JSON.stringify(e).slice(0,80); }catch(_){ return '请检查网络'; }
+  }
+
+  // ================= 自动同步引擎 =================
+  // 产品目标：用户永远不用点「同步」。答题、错题、导入、编辑、删改、设置等任何改动
+  // 都会在 0.6s 内自动推送到云端；失败时保留本机「未同步」标记，按退避策略自动重试，
+  // 下次打开也会先上传本机改动，确保"下次登录直接接着上次的记录和状态"。
+  var DIRTY_KEY='wordquiz_dirty_v1';
+  var SYNC_RETRY_MIN=5000, SYNC_RETRY_MAX=60000;
+  var syncRetryTimer=null, syncRetryDelay=SYNC_RETRY_MIN, syncSeq=0;
+  function setDirtyFlag(on){
+    try{
+      if(on){
+        // 标记里带上归属账号：换账号登录时不会把上一个账号的本机数据推上去
+        localStorage.setItem(DIRTY_KEY, JSON.stringify({u:effectiveOwner||uidOf(curUser)||'', t:Date.now()}));
+      }else localStorage.removeItem(DIRTY_KEY);
+    }catch(e){}
+  }
+  function readDirtyFlag(){
+    try{
+      var raw=localStorage.getItem(DIRTY_KEY);
+      if(!raw) return null;
+      if(raw.charAt(0)!=='{') return {u:'', t:0}; // 兼容旧版纯时间戳标记
+      return JSON.parse(raw) || {u:'', t:0};
+    }catch(e){ return null; }
+  }
+  function hasDirtyFlag(){ return !!readDirtyFlag(); }
+  // 只有"本机未同步数据属于当前账号"时才能直接上传，否则要先把云端拉下来。
+  // 旧版标记里没有账号（u 为空）时不认领 —— 宁可多拉一次云端，也不让空快照盖掉云端记录。
+  function hasDirtyForMe(){
+    var f=readDirtyFlag(); if(!f) return false;
+    var me=effectiveOwner||uidOf(curUser);
+    return !!(f.u && me && f.u===me);
+  }
+  // 是否属于"登录态失效"类错误：SDK 统一给 kind=unauthenticated / code=invalid_grant / 401
+  function isAuthErr(e){
+    if(!e) return false;
+    if(e.kind==='unauthenticated' || e.code==='invalid_grant' || e.status===401) return true;
+    var msg=String(e.message||e.error_description||e.error||'');
+    return /invalid_grant|session is invalid|unauthenticated|no active session|jwt|token (expired|invalid)/i.test(msg);
+  }
+  // 用本机记住的手机号+密码静默重登（30 天免登录凭证，默认勾选）
+  var lastAuthReason='';
+  var silentSignInInflight=null;
+  async function silentSignIn(){
+    // 单飞锁：并发调用（confirmAndSync / withAuthRetry / SIGNED_OUT / online 事件）
+    // 会同时 signInWithPassword，导致多端 refresh_token 轮换竞争互相踢下线。
+    // 复用同一个在途请求，串行化所有静默重登。
+    if(silentSignInInflight) return silentSignInInflight;
+    silentSignInInflight=(async function(){
+      if(!cloud || !cloud.auth) return null;
+      var rc=readRemember();
+      if(!rc || !rc.phone || !rc.pwd){ lastAuthReason='本机没有保存密码凭证'; return null; }
+      try{
+        var sr=await cloud.auth.signInWithPassword({phone:rc.phone, password:rc.pwd});
+        var s=(sr && sr.data) ? (sr.data.session||sr.data) : null;
+        if(s && s.user){ touchRemember(); lastAuthReason=''; return s.user; }
+        if(sr && sr.error) lastAuthReason=String(sr.error.message||'').slice(0,40);
+      }catch(e){ lastAuthReason=String((e&&e.message)||'').slice(0,40); }
+      return null;
+    })();
+    try{ return await silentSignInInflight; }
+    finally{ silentSignInInflight=null; }
+  }
+  // 会话自愈：现有会话 → 镜像恢复 → 强制刷新 → 静默重登
+  async function sessionUserNow(){
+    try{
+      var r=await cloud.auth.getSession();
+      var s=(r && r.data) ? (r.data.session||r.data) : null;
+      if(s && s.user) return s.user;
+    }catch(e){}
+    return null;
+  }
+  async function tryRefreshSession(){
+    try{
+      if(!cloud.auth.refreshSession) return null;
+      var rr=await cloud.auth.refreshSession();
+      var ss=(rr && rr.data) ? (rr.data.session||rr.data) : null;
+      if(ss && ss.user) return ss.user;
+    }catch(e){}
+    return null;
+  }
+  var recoverInflight=null;
+  async function recoverSession(){
+    // 单飞锁：多个入口（confirmAndSync / withAuthRetry / SIGNED_OUT / online / 手动点「待同步」）
+    // 会并发调用 recoverSession，进而并发 getSession→refresh / signInWithPassword，
+    // 产生 refresh_token 轮换竞争，互相把对方 token 作废，最终全部失败 →
+    // 表现为"登录后点同步仍报『登录状态可能已过期』"。复用同一在途恢复，串行化。
+    if(recoverInflight) return recoverInflight;
+    recoverInflight=(async function(){
+      if(!cloud || !cloud.auth) return null;
+      // 关键顺序：有保存密码时，优先「静默重登」——它直接拿全新 access+refresh token，
+      // 完全不受「refresh_token 多端轮换竞争」影响，是唯一稳定可靠的续期手段。
+      // 放在 getSession 之前，避免 getSession 内部先触发一次大概率会失败的 refresh，
+      // 把还在的 refresh_token 也作废掉（这正是"登录后点同步还报已过期"的元凶之一）。
+      var rc=readRemember();
+      if(rc && rc.phone && rc.pwd){
+        var u2=await silentSignIn(); if(u2){ mirrorSession(); return u2; }
+      }
+      // 没存密码（纯验证码登录）或重登失败：退回「现有会话 → 镜像恢复 → 强制刷新」兜底。
+      var u=await sessionUserNow();
+      if(u){ mirrorSession(); return u; }
+      if(restoreSession()){
+        u=await sessionUserNow(); if(u){ mirrorSession(); return u; }
+        u=await tryRefreshSession(); if(u){ mirrorSession(); return u; }
+      }
+      u=await tryRefreshSession(); if(u){ mirrorSession(); return u; }
+      return null;
+    })();
+    try{ return await recoverInflight; }
+    finally{ recoverInflight=null; }
+  }
+  // 所有云端读写都走这里：鉴权失败 → 自愈 → 重试一次
+  async function withAuthRetry(fn){
+    try{ return await fn(); }
+    catch(err){
+      if(!isAuthErr(err)) throw err;
+      var u=await recoverSession();
+      if(!u) throw err;
+      curUser=u; effectiveOwner=uidOf(u);
+      saveSessionCache(u); $('userLabel').textContent=displayName(u);
+      var out=await fn();
+      mirrorSession();
+      hideReloginBar();
+      return out;
+    }
+  }
+  function scheduleSyncRetry(){
+    if(syncRetryTimer) return;
+    var d=syncRetryDelay;
+    syncRetryDelay=Math.min(syncRetryDelay*2, SYNC_RETRY_MAX);
+    syncRetryTimer=setTimeout(function(){
+      syncRetryTimer=null;
+      if(!curUser || !hasDirtyFlag()) return;
+      saveToCloud(false);
+    }, d);
+  }
+  // ---- 登录态镜像：SDK 把会话存在 localStorage（workbuddy-cloud.session.*），
+  // 令牌被判失效时 SDK 会 abandon() 直接清掉它，之后就再也续不上（表现为"每次都要重新登录"）。
+  // 这里把会话原样镜像一份到自己的键，启动时如果发现 SDK 那份没了就照着写回去，再走刷新。
+  var AUTHBAK_KEY='wordquiz_authbak_v1';
+  var SDK_SESSION_PREFIX='workbuddy-cloud.session.';
+  var LASTCLOUD_TS_KEY='wordquiz_lastcloud_ts_v1';
+  function sdkSessionKey(){
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k && k.indexOf(SDK_SESSION_PREFIX)===0) return k;
+      }
+    }catch(e){}
+    return '';
+  }
+  function mirrorSession(){
+    try{
+      var k=sdkSessionKey(); if(!k) return false;
+      var v=localStorage.getItem(k); if(!v) return false;
+      localStorage.setItem(AUTHBAK_KEY, JSON.stringify({k:k, v:v, t:Date.now()}));
+      return true;
+    }catch(e){ return false; }
+  }
+  function restoreSession(){
+    try{
+      if(sdkSessionKey()) return false;              // SDK 那份还在，不用恢复
+      var raw=localStorage.getItem(AUTHBAK_KEY); if(!raw) return false;
+      var o=JSON.parse(raw);
+      if(!o || !o.k || !o.v) return false;
+      if(Date.now()-(o.t||0) > 40*24*3600*1000) return false; // 备份太旧（超 30 天免登录期）
+      localStorage.setItem(o.k, o.v);
+      return true;
+    }catch(e){ return false; }
+  }
+  function clearAuthBackup(){ try{ localStorage.removeItem(AUTHBAK_KEY); }catch(e){} }
+  function mirrorSize(){
+    try{ var r=localStorage.getItem(AUTHBAK_KEY); if(!r) return 0; return JSON.parse(r).t||0; }catch(e){ return 0; }
+  }
+  // ---- 本机存储健康检查：APK WebView 里存储写不进去时，会话/进度/凭证全都会丢，
+  // 表现出来就是"每次打开都要重新登录、数据还是 0"。这种情况必须明确告知用户。
+  var storageOK=true, storageErr='';
+  function probeStorage(){
+    try{
+      var k='__wq_probe__';
+      localStorage.setItem(k,'1');
+      var v=localStorage.getItem(k);
+      localStorage.removeItem(k);
+      storageOK=(v==='1'); storageErr=storageOK?'':'写入后读不回来';
+    }catch(e){ storageOK=false; storageErr=String((e&&(e.name||e.message))||e).slice(0,60); }
+    return storageOK;
+  }
+  function readNum(k){ try{ var v=localStorage.getItem(k); return v?parseInt(v,10)||0:0; }catch(e){ return 0; } }
+  function writeNum(k,v){ try{ localStorage.setItem(k, String(v||Date.now())); }catch(e){} }
+  // 本机到底有没有值得上传的东西（新建/空账号不要拿空快照覆盖云端）
+  function localHasData(){
+    try{ if(progress && Object.keys(progress).length) return true; }catch(e){}
+    try{ if(wrongbook && Object.keys(wrongbook).length) return true; }catch(e){}
+    try{
+      var ex=loadBookExtras();
+      for(var k in ex){ if(ex[k] && ex[k].length) return true; }
+    }catch(e){}
+    return false;
+  }
+  var lastSyncOKAt=0, lastSyncErr='';
+  // 自动同步触发器：只在"确实有未同步改动"时推送。
+  // 关键教训：不要定时/切前台就无条件 saveToCloud——每次 save 都会触发 SDK 的
+  // getSession→ensure→可能 refresh，多端同时这么干会不断轮换 refresh_token 互踢，
+  // 反而制造"需重新登录"。真正的实时性由 markDirty 的 0.6s 防抖保证，这里只做兜底。
+  function bindAutoSync(){
+    window.addEventListener('online',function(){ if(curUser && hasDirtyFlag()) saveToCloud(false); });
+    document.addEventListener('visibilitychange',function(){
+      mirrorSession();
+      if(document.visibilityState==='hidden' && curUser && hasDirtyFlag()) saveToCloud(false);
+      // 回前台不主动推：交给进 App 时的同步流程，避免多端同时刷新令牌
+    });
+    window.addEventListener('pagehide',function(){
+      mirrorSession();
+      if(curUser && hasDirtyFlag()) saveToCloud(false);
+    });
+    // 去掉 focus 触发与 30s 轮询：它们是 refresh_token 互踢的主要来源。
+    // 保留一个很长的空闲兜底（5 分钟），且必须有脏数据才动。
+    setInterval(function(){ if(curUser && hasDirtyFlag()) saveToCloud(false); }, 300000);
+  }
+
+  function authReasonText(){
+    if(!lastAuthReason) return '';
+    if(/没有保存密码/.test(lastAuthReason)) return '（本机未保存密码，无法自动续期）';
+    if(/incorrect|invalid|credential|密码|未注册|not found/i.test(lastAuthReason)) return '（保存的密码已不可用）';
+    return '';
+  }
+  // ===== 登录态代次 =====
+  // 每次登录成功/退出都会 +1。任何"迟到的异步任务"（旧的密钥校验、旧的同步、SDK 的
+  // SIGNED_OUT 回调）一旦发现代次变了就必须闭嘴，否则会出现"刚登录成功、界面又被旧任务
+  // 打回「需重新登录」"的假故障 —— 慢网/冷启动时几乎必现。
+  var authEpoch=0;
+  function bumpAuthEpoch(){ authEpoch++; return authEpoch; }
+  // ===== 登录过期：不清数据、不踢人，给一个明确的「重新登录」入口 =====
+  var needRelogin=false, barMode='auth';
+  function showReloginBar(txt, mode){
+    needRelogin=true; barMode=mode||'auth';
+    var b=$('reloginBar'); if(!b) return;
+    if(txt) $('reloginTxt').textContent=txt;
+    var btn=$('reloginBtn');
+    if(btn) btn.textContent = (barMode==='storage') ? '知道了' : '重新登录';
+    b.style.display='flex';
+  }
+  function hideReloginBar(){
+    needRelogin=false; barMode='auth';
+    var b=$('reloginBar'); if(b) b.style.display='none';
+  }
+  // 打开登录页（保留本机记录、保留免登录凭证），登录成功后 syncAfterAuth 会自动把本机改动补传
+  function goLoginScreen(msg, phoneOverride){
+    $('app').style.display='none'; $('loginScreen').classList.add('active');
+    showLoginView();
+    var t=$('loginTabs') ? $('loginTabs').querySelector('button[data-v="password"]') : null;
+    if(t) t.click();
+    var phone=phoneOverride || lastPhone();
+    if(phone) $('lgPhone').value=phone;
+    setLoginMsg(msg || '');
+  }
+  function openRelogin(){
+    saveProgressLocal(); saveWrongBookLocal(); persistCfgLocal();
+    goLoginScreen('登录状态已过期'+authReasonText()+'，请重新输入密码登录。本机记录已保留，登录成功后会自动同步。');
+  }
+  function buildSnapshot(){
+    var wr=buildWordRef();
+    return {
+      v:SYNC_VER,
+      WRef:wr.ref, WMD:wr.md,
+      CATS:CATS, MODS:MODS, BOOKS:BOOKS,
+      NMC:NO_MODULE_CATS, CAT_BOOK:CAT_BOOK, YELLOW_CAT:YELLOW_CAT,
+      progress:progress, wrongbook:wrongbook,
+      cfg:{dir:cfg.dir,scope:cfg.scope,count:cfg.count,book:cfg.book},
+      extras:loadBookExtras(),
+      ts:Date.now()
+    };
+  }
+  // 旧云端快照的 W 词条只有 5 位（缺例句）。加载时用当前词库按稳定字段回填，
+  // 保留用户导入词和自定义例句；回填后由下面的 markDirty() 自动回写云端。
+  var EXAMPLE_REPAIR_MAPS=null;
+  function usableExample(ex){
+    if(!ex) return null;
+    if(typeof ex==='string') return parseExample(ex);
+    return ex.en ? {en:String(ex.en), zh:ex.zh?String(ex.zh):''} : null;
+  }
+  function exampleKeyParts(w, mods, cats){
+    var mi=w && w[3];
+    var mod=(mi!==undefined && mi!==null && mods && mods[mi]) ? String(mods[mi][0]) : '';
+    var ci=(mi!==undefined && mi!==null && mods && mods[mi]) ? mods[mi][1] : -1;
+    var cat=(ci>=0 && cats && cats[ci]) ? String(cats[ci]) : '';
+    return [String((w && w[0])||'').toLowerCase(), String((w && w[1])||''), String((w && w[2])||''), mod, cat];
+  }
+  function buildExampleRepairMaps(){
+    if(EXAMPLE_REPAIR_MAPS) return EXAMPLE_REPAIR_MAPS;
+    var maps={exact:{},noCat:{},wordPhZh:{},wordZh:{},wordOnly:{},wordOnlyCount:{}};
+    var mods=DATA.mods||[], cats=DATA.cats||[];
+    (DATA.words||[]).forEach(function(w){
+      var ex=usableExample(w && w[5]); if(!ex) return;
+      var p=exampleKeyParts(w, mods, cats);
+      var k=JSON.stringify(p);
+      if(!maps.exact[k]) maps.exact[k]=ex;
+      k=JSON.stringify(p.slice(0,4));
+      if(!maps.noCat[k]) maps.noCat[k]=ex;
+      k=JSON.stringify(p.slice(0,3));
+      if(!maps.wordPhZh[k]) maps.wordPhZh[k]=ex;
+      k=JSON.stringify([p[0],p[2]]);
+      if(!maps.wordZh[k]) maps.wordZh[k]=ex;
+      k=JSON.stringify([p[0]]);
+      maps.wordOnlyCount[k]=(maps.wordOnlyCount[k]||0)+1;
+      if(!maps.wordOnly[k]) maps.wordOnly[k]=ex;
+    });
+    EXAMPLE_REPAIR_MAPS=maps;
+    return maps;
+  }
+  function makeFallbackExample(w){
+    var word=String((w && w[0])||'').trim();
+    if(!word) return null;
+    var zh=String((w && w[2])||'').replace(/^[a-z]+\.\s*/i,'').trim();
+    zh=zh.split('；')[0].split(';')[0].replace(/（[^）]*）/g,'').trim()||'该词';
+    return {en:'This is an example of “'+word+'”.', zh:'这是 “'+word+'” 的一个例子（'+zh+'）。'};
+  }
+  function repairSnapshotExamples(words, mods, cats){
+    if(!Array.isArray(words)) return 0;
+    var maps=buildExampleRepairMaps(), n=0;
+    words.forEach(function(w){
+      if(!Array.isArray(w) || !w[0]) return;
+      if(usableExample(w[5])) return;
+      var p=exampleKeyParts(w, mods||[], cats||[]);
+      var ex=maps.exact[JSON.stringify(p)] ||
+        maps.noCat[JSON.stringify(p.slice(0,4))] ||
+        maps.wordPhZh[JSON.stringify(p.slice(0,3))] ||
+        maps.wordZh[JSON.stringify([p[0],p[2]])];
+      if(!ex){
+        var kOnly=JSON.stringify([p[0]]);
+        if(maps.wordOnlyCount[kOnly]===1) ex=maps.wordOnly[kOnly];
+      }
+      if(!ex) ex=makeFallbackExample(w); // 导入词/旧数据匹配不到时兜底，保证 100% 有例句
+      if(ex){ w[5]=ex; n++; }
+    });
+    return n;
+  }
+  // 释义清洗：旧云快照里混有音标/拼写提示/词源解析/英文残留，加载时就地清洗，只留「词性+干净中文」。
+  // 规则与 wordbook/clean_definitions.py 完全一致。
+  var POS_SET=['pron','adv','adj','abbr','phrv','vbl','prep','conj','int','num','art','aux','phr','vi','vt','pl','vn','na','un','n','v','a','ad'];
+  var POS_PROT_RE=new RegExp('(?<![A-Za-z])('+POS_SET.join('|')+')\\.(?:\\s*[/／]\\s*('+POS_SET.join('|')+'))?\\.?','gi');
+  function cleanDefinition(zh){
+    if(!zh) return '';
+    var s=String(zh), slots=[];
+    s=s.replace(POS_PROT_RE,function(m){ slots.push(m); return '@@P'+(slots.length-1)+'@@'; });
+    s=s.split(/词源|联想记忆|谐音记忆|【记】|\[记\]|［记］|[构枸]\s|拆记|词根记忆/)[0];
+    s=s.replace(/[^；;。]*→[^；;。]*/g,'');
+    s=s.replace(/[\[［][^\]］]*[\]］]/g,'');
+    s=s.replace(/[（(]([^）)]*)[）)]/g,function(m,inner){
+      if(inner.indexOf('@@P')>=0) return inner.replace(/@@P(\d+)@@/g,function(x,ix){return slots[+ix];});
+      if(/[=＝]/.test(inner)||(inner.match(/[a-zA-Z]/g)||[]).length>=2){
+        var cn=inner.match(/[\u4e00-\u9fff]+/g)||[];
+        return cn.length?('（'+cn.join(' ')+'）'):'';
+      }
+      return '（'+inner+'）';
+    });
+    s=s.replace(/[〈《][^〉》]*[a-zA-Z][^〉》]*[〉》]/g,'');
+    s=s.replace(/(?<![A-Za-z@])[a-zA-Z][a-zA-Z\-]*(?![A-Za-z])/g,'');
+    s=s.replace(/(?<!@)\./g,'');
+    s=s.replace(/\.{3,}/g,'').replace(/～/g,'').replace(/~/g,'');
+    s=s.replace(/,/g,'，').replace(/;/g,'；').replace(/:/g,'：');
+    // 8.5) 圆圈数字①②③…→分号：同一词性下多条释义改用；分隔
+    s=s.replace(/[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf\u24ea]/g,'；');
+    s=s.replace(/\s*；\s*/g,'；');
+    s=s.replace(/(@@P\d+@@)；/g,'$1 ');
+    s=s.replace(/；{2,}/g,'；');
+    s=s.replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g,'');
+    s=s.replace(/@@P(\d+)@@/g,function(m,ix){return slots[+ix];});
+    s=s.replace(/[“"‘]\s*[”"’]/g,'');
+    s=s.replace(/[，；：]{2,}/g,function(m){return m[0];});
+    s=s.replace(/\s{2,}/g,' ').replace(/^[ ，；：、]+|[ ，；：、]+$/g,'');
+    return s;
+  }
+  function repairSnapshotDefinitions(words){
+    if(!Array.isArray(words)) return 0;
+    var n=0;
+    words.forEach(function(w){
+      if(!Array.isArray(w)||w.length<3||typeof w[2]!=='string') return;
+      var c=cleanDefinition(w[2]);
+      if(c!==w[2]){ w[2]=c; n++; }
+    });
+    return n;
+  }
+  // 修复旧云快照的类别显示：用当前词库的标准类名（带 NN. 前缀）覆盖旧的无前缀名称，
+  // 并把每本书的 cats 按类名编号升序重排（修乱序）。仅改 CATS 名文本与 books.cats 顺序，
+  // 不动词条 mod/cat 索引，故进度/错题不错位。用户自定义书/类（ci 越界）保留不动。
+  function repairSnapshotCats(s){
+    if(!s || !Array.isArray(s.CATS)) return false;
+    var changed=false;
+    if(typeof DATA!=='undefined' && Array.isArray(DATA.cats)){
+      var n=Math.min(s.CATS.length, DATA.cats.length);
+      for(var i=0;i<n;i++){
+        var std=String(DATA.cats[i]);
+        if(s.CATS[i]!==std){ s.CATS[i]=std; changed=true; }
+      }
+    }
+    function catNo(ci){
+      var m=/^(\d{1,2})\s*[.．、]/.exec(String(s.CATS[ci]||''));
+      return m ? parseInt(m[1],10) : 9999;
+    }
+    (s.BOOKS||[]).forEach(function(bk){
+      if(!bk || !Array.isArray(bk.cats)) return;
+      var sorted=bk.cats.slice().sort(function(a,b){
+        var na=catNo(a), nb=catNo(b);
+        return na===nb ? a-b : na-nb;
+      });
+      for(var i=0;i<sorted.length;i++){ if(sorted[i]!==bk.cats[i]){ bk.cats=sorted; changed=true; break; } }
+    });
+    return changed;
+  }
+  // fromSync=true 表示这次 apply 是"从云端拉取"，读操作不应产生"本机有未同步改动"的副作用。
+  // 旧版在这里无条件 markDirty()，导致刚拉完就把本机标记弄脏，随后每 30s 反复推送、鉴权失败时
+  // 又反复写回"需重新登录"——这就是 APK 上反复提示的架构根因。
+  function applySnapshot(s, fromSync){
+    if(!s || !Array.isArray(s.CATS) || !Array.isArray(s.MODS)) return false;
+    // 新瘦快照：按当前 words.js 重建词库（自动获得最新例句/释义/类别）；
+    // 重建失败（词库结构变化导致下标失效）时回退到旧快照的完整 W。
+    var srcW=null;
+    if(s.v>=5 && Array.isArray(s.WRef)) srcW=rebuildWords(s);
+    if(!srcW && Array.isArray(s.W)) srcW=s.W;
+    if(!srcW) return false;
+    s.W=srcW; // 供下方 repair 函数统一使用
+    var repairedExamples=repairSnapshotExamples(s.W, s.MODS, s.CATS);
+    var repairedDefs=repairSnapshotDefinitions(s.W);
+    var repairedCats=repairSnapshotCats(s);
+    W.length=0; Array.prototype.push.apply(W, s.W);
+    CATS.length=0; Array.prototype.push.apply(CATS, s.CATS);
+    MODS.length=0; Array.prototype.push.apply(MODS, s.MODS);
+    BOOKS.length=0; Array.prototype.push.apply(BOOKS, s.BOOKS||[]);
+    NO_MODULE_CATS = s.NMC || {};
+    CAT_BOOK = s.CAT_BOOK || {};
+    YELLOW_CAT = (s.YELLOW_CAT===undefined) ? findCatByName('易错词汇') : s.YELLOW_CAT;
+    progress = s.progress || {};
+    wrongbook = s.wrongbook || {};
+    // 重建派生索引
+    MODS_BY_CAT={}; WORDS_BY_MOD=[];
+    MODS.forEach(function(m,mi){ (MODS_BY_CAT[m[1]]||(MODS_BY_CAT[m[1]]=[])).push(mi); });
+    W.forEach(function(w,i){ var mi=w[3]; if(mi===undefined||mi===null||!MODS[mi]) return; (WORDS_BY_MOD[mi]||(WORDS_BY_MOD[mi]=[])).push(i); });
+    if(s.cfg){
+      cfg.dir=s.cfg.dir||'en2zh'; cfg.scope=s.cfg.scope||'all';
+      cfg.count = s.cfg.count==='all' ? 'all' : (parseInt(s.cfg.count,10)||20);
+      cfg.book=parseInt(s.cfg.book,10)||0;
+    }
+    cfg.scopeVals=[]; cfg.linkMods=[];
+    if(s.extras) saveBookExtrasLocal(s.extras);
+    saveProgressLocal(); saveWrongBookLocal(); persistCfgLocal();
+    // 旧格式快照（无 WRef，含整包词库）加载后主动回写成瘦快照，彻底缩小云端数据、避免再次保存失败
+    var legacySnapshot = !(s.v>=5 && Array.isArray(s.WRef));
+    if(!fromSync && (repairedExamples || repairedDefs || repairedCats || legacySnapshot)) markDirty();
+    return true;
+  }
+  function saveBookExtrasLocal(o){ try{ localStorage.setItem('wordquiz_book_extras_v2', JSON.stringify(o)); }catch(e){} }
+  function saveProgressLocal(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){} }
+  function saveWrongBookLocal(){ try{ localStorage.setItem(WRONG_KEY, JSON.stringify(wrongbook)); }catch(e){} }
+  function markDirty(){
+    try{ markBootDirty(); }catch(e){}
+    if(!curUser || !cloud) return;
+    // 先落"未同步"标记：即使推送失败或页面被关掉，下次进来也知道本机有更新的数据
+    syncSeq++;
+    setDirtyFlag(true);
+    setSyncText('待同步', 'busy');
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(function(){ saveToCloud(false); }, 600);
+  }
+  async function saveToCloud(manual){
+    if(!curUser || !cloud){ if(manual) toast('请先登录'); return; }
+    if(syncing){ pendingSync=true; return; }
+    var ep=authEpoch;
+    syncing=true; syncBadge('busy'); setSyncText('同步中…','busy');
+    var pushed=false, lastErr=null, seq=syncSeq;
+    try{
+      var snapshot=buildSnapshot();
+      var owner=effectiveOwner || uidOf(curUser);
+      // 先查是否已有记录，决定 insert 还是 update。整段包在鉴权自愈里：
+      // 令牌过期/被吊销（invalid_grant）时自动刷新或用本机记住的账号静默重登，然后重试一次。
+      await withAuthRetry(async function(){
+        var q=await cloud.database.from(SYNC_KEY).select('id').eq('owner_id',owner).maybeSingle();
+        if(q && q.error && q.error.code!=='42P01') throw q.error;
+        var db=cloud.database.from(SYNC_KEY);
+        if(q && q.data && q.data.id){ await db.update({payload:snapshot}).eq('id',q.data.id).select(); }
+        else{ await db.insert({owner_id:owner, payload:snapshot}).select(); }
+      });
+      pushed=true;
+    }catch(err){ lastErr=err; }
+    syncing=false;
+    if(ep!==authEpoch){
+      // 期间已重新登录/退出：这次结果作废。但不能把排队中的那次推送吞掉，补一发。
+      if(pendingSync){ pendingSync=false; setTimeout(function(){ saveToCloud(false); },300); }
+      return;
+    }
+    if(pushed){
+      // 推送期间又产生了新改动（syncSeq 变了）：标记保持"未同步"，稍后再推一次
+      if(seq===syncSeq) setDirtyFlag(false); else pendingSync=true;
+      syncRetryDelay=SYNC_RETRY_MIN;
+      if(syncRetryTimer){ clearTimeout(syncRetryTimer); syncRetryTimer=null; }
+      syncBadge('ok'); setSyncText(seq===syncSeq?'已同步':'同步中…', seq===syncSeq?'ok':'busy');
+      hideReloginBar();
+      lastSyncOKAt=Date.now(); lastSyncErr='';
+      writeNum(LASTCLOUD_TS_KEY, (snapshot && snapshot.ts) || Date.now());
+      mirrorSession();
+      if(manual) toast('已同步到云端');
+    }else{
+      lastSyncErr=describeSyncErr(lastErr);
+      setDirtyFlag(true);
+      // 上传失败（无论鉴权还是弱网）：都不踢人、不弹黄条。本机记录已保存 + 脏标记保留，
+      // 按退避自动重试即可。只有用户「主动点同步按钮」才需要明确告知原因。
+      syncBadge('err'); setSyncText('待同步','err');
+      if(manual){
+        toast(isAuthErr(lastErr) ? '登录状态可能已过期，记录已存本机，会自动重试' : '弱网/服务暂不可用，记录已存本机，会自动重试');
+      }
+      scheduleSyncRetry();
+    }
+    if(pendingSync){ pendingSync=false; setTimeout(function(){saveToCloud(false);},300); }
+  }
+  async function loadFromCloud(){
+    if(!curUser || !cloud) return null;
+    try{
+      var payload=null;
+      await withAuthRetry(async function(){
+        var q=await cloud.database.from(SYNC_KEY).select('payload').eq('owner_id',effectiveOwner||uidOf(curUser)).maybeSingle();
+        if(q && q.error) throw q.error;
+        payload=(q && q.data && q.data.payload) ? q.data.payload : null;
+      });
+      mirrorSession();
+      return payload;
+    }catch(err){ lastSyncErr=describeSyncErr(err); return null; }
+  }
+
+  // ---------- 登录 / 注册界面交互 ----------
+  var authMode='password'; // password | code
+  function setLoginMsg(t){ $('lgMsg').textContent=t||''; }
+  function setPhoneErr(t){ $('phoneErr').textContent=t||''; }
+  function setSignupMsg(t){ $('sgMsg').textContent=t||''; }
+  function setSignupPhoneErr(t){ $('sgPhoneErr').textContent=t||''; }
+  function renderAuthMode(){
+    $('codeField').style.display = (authMode==='code') ? '' : 'none';
+    $('pwdField').style.display = (authMode==='password') ? '' : 'none';
+    $('lgPwd').placeholder = '请输入密码';
+    $('lgPwd').autocomplete = 'current-password';
+    $('lgSubmit').textContent = '登录';
+  }
+  // 视图切换：登录 <-> 独立注册界面
+  function showSignupView(){
+    pendingOtp=null; sgOtp=null;
+    $('loginView').style.display='none'; $('signupView').style.display='';
+    $('sgPhone').value=''; $('sgCode').value=''; $('sgPwd').value=''; $('sgPwd2').value='';
+    if(sgCodeTimer){ clearInterval(sgCodeTimer); sgCodeTimer=null; }
+    $('sgSendCode').disabled=false; $('sgSendCode').textContent='获取验证码';
+    setSignupMsg(''); setSignupPhoneErr('');
+  }
+  function showLoginView(){
+    pendingOtp=null; sgOtp=null;
+    $('signupView').style.display='none'; $('loginView').style.display='';
+    if(sgCodeTimer){ clearInterval(sgCodeTimer); sgCodeTimer=null; $('sgSendCode').disabled=false; $('sgSendCode').textContent='获取验证码'; }
+    setLoginMsg(''); setPhoneErr('');
+  }
+  $('gotoSignup').onclick=showSignupView;
+  $('backLogin').onclick=showLoginView;
+  $('sgBackLogin').onclick=showLoginView;
+  $('loginTabs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    authMode=b.getAttribute('data-v');
+    var bs=this.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i]===b);
+    pendingOtp=null;
+    if(codeTimer){ clearInterval(codeTimer); codeTimer=null; $('sendCodeBtn').disabled=false; $('sendCodeBtn').textContent='获取验证码'; }
+    renderAuthMode(); setLoginMsg(''); setPhoneErr('');
+  });
+  $('lgPhone').addEventListener('input',function(){ pendingOtp=null; setPhoneErr(''); setLoginMsg(''); });
+  renderAuthMode();
+
+  // ===== 30 天免登录：本机记住凭证，超时或主动退出即清除 =====
+  var REMEMBER_KEY='wordquiz_remember_v1';
+  var REMEMBER_MS=30*24*60*60*1000; // 30 天
+  function encPwd(p){ try{ return btoa(unescape(encodeURIComponent(p))); }catch(e){ return p; } }
+  function decPwd(p){ try{ return decodeURIComponent(escape(atob(p))); }catch(e){ return p; } }
+  function saveRemember(phone,pwd){
+    try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({p:phone, s:encPwd(pwd), t:Date.now()})); }catch(e){}
+  }
+  function clearRemember(){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+  // 静默重登成功后顺延 30 天，让"免登录 + 云端接着上次状态"可以长期成立
+  function touchRemember(){
+    try{
+      var o=JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null');
+      if(o && o.p && o.s){ o.t=Date.now(); localStorage.setItem(REMEMBER_KEY, JSON.stringify(o)); }
+    }catch(e){}
+  }
+  function readRemember(){
+    try{
+      var o=JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null');
+      if(!o || !o.p || !o.s || !o.t) return null;
+      if(Date.now()-o.t > REMEMBER_MS){ clearRemember(); return null; } // 超 30 天失效
+      return {phone:o.p, pwd:decPwd(o.s)};
+    }catch(e){ return null; }
+  }
+  function rememberIfChecked(phone,pwd){
+    var el=$('lgRemember');
+    var on = !el || el.checked;
+    if(!on){ clearRemember(); return; }
+    if(pwd && pwd.length>=6) saveRemember(phone,pwd);
+    // 验证码登录没有密码可存：保留本机原有凭证，保证之后能静默续登录
+  }
+
+  // ===== 会话身份缓存：用于"秒进主页"（乐观启动，30 天内有效） =====
+  var SESSION_KEY='wordquiz_session_v1';
+  var LAST_PHONE_KEY='wordquiz_last_phone_v1';
+  // SDK 的 session.user 只有 id/name，手机号在 raw(phone_number) 里，这里统一取出
+  function phoneOf(u){
+    if(!u) return '';
+    var p=u.phone||u.phone_number||(u.raw&&(u.raw.phone_number||u.raw.phone))||'';
+    return p?String(p):'';
+  }
+  function saveSessionCache(user){
+    var uid=uidOf(user); if(!uid) return;
+    var ph=phoneOf(user)||lastPhone();
+    try{
+      localStorage.setItem(SESSION_KEY, JSON.stringify({u:{id:uid, phone:ph, name:user.name||''}, t:Date.now()}));
+      if(ph) localStorage.setItem(LAST_PHONE_KEY, ph);
+    }catch(e){}
+  }
+  // 登录页回填手机号：会话缓存被清掉后仍然记得上次登录的号码
+  function lastPhone(){
+    try{ var p=localStorage.getItem(LAST_PHONE_KEY); if(p) return p; }catch(e){}
+    var c=readSessionCache(); if(c&&c.phone) return c.phone;
+    var cp=phoneOf(curUser); if(cp) return cp;
+    try{ var rc=JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null'); if(rc&&rc.p) return rc.p; }catch(e){}
+    return '';
+  }
+  function readSessionCache(){
+    try{
+      var o=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+      if(!o || !o.u || !o.u.id) return null;
+      if(Date.now()-o.t > REMEMBER_MS){ clearSessionCache(); return null; }
+      return o.u;
+    }catch(e){ return null; }
+  }
+  function clearSessionCache(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
+
+  var pendingOtp=null, codeTimer=null;
+  $('sendCodeBtn').onclick=async function(){
+    var phone=$('lgPhone').value.replace(/\s/g,'');
+    if(!/^1\d{10}$/.test(phone)){ setPhoneErr('请输入正确的 11 位手机号'); return; }
+    if(!cloud){ setLoginMsg('云服务未加载，请刷新页面重试'); return; }
+    var btn=this; btn.disabled=true; setLoginMsg('正在发送验证码…');
+    try{
+      var sent=await cloud.auth.sendOtp({phone:phone});
+      if(sent && sent.error){ setLoginMsg(sent.error.message||'验证码发送失败'); }
+      else{
+        pendingOtp={phone:phone, verificationId:sent.data.verificationId, isExistingUser:sent.data.isExistingUser};
+        setLoginMsg('验证码已发送，请查收短信');
+        var left=60; btn.textContent=left+'s 后重发';
+        clearInterval(codeTimer);
+        codeTimer=setInterval(function(){ left--; if(left<=0){ clearInterval(codeTimer); btn.disabled=false; btn.textContent='获取验证码'; } else btn.textContent=left+'s 后重发'; },1000);
+      }
+    }catch(err){ setLoginMsg('验证码发送失败，请稍后重试'); }
+    if(btn.disabled===false && btn.textContent.indexOf('s')<0) btn.disabled=false;
+  };
+  $('lgSubmit').onclick=async function(){
+    var phone=$('lgPhone').value.replace(/\s/g,'');
+    var pwd=$('lgPwd').value, code=$('lgCode').value.trim();
+    if(!/^1\d{10}$/.test(phone)){ setPhoneErr('请输入正确的 11 位手机号'); return; }
+    if(authMode==='password' && (!pwd || pwd.length<6)){ setLoginMsg('密码至少 6 位'); return; }
+    if(!cloud){ setLoginMsg('云服务未加载，请刷新页面重试'); return; }
+    var btn=this; btn.disabled=true;
+    try{
+      var result;
+      if(authMode==='password'){
+        result=await cloud.auth.signInWithPassword({phone:phone, password:pwd});
+      }else{
+        if(!pendingOtp || pendingOtp.phone!==phone){ setLoginMsg('请先获取验证码'); btn.disabled=false; return; }
+        if(!code){ setLoginMsg('请输入验证码'); btn.disabled=false; return; }
+        result=await cloud.auth.verifyOtp({
+          phone:pendingOtp.phone, verificationId:pendingOtp.verificationId,
+          isExistingUser:pendingOtp.isExistingUser, token:code,
+          password:pendingOtp.isExistingUser ? undefined : pwd
+        });
+        if(!pendingOtp.isExistingUser){ setLoginMsg('该手机号尚未注册，请点右上角「注册」'); btn.disabled=false; return; }
+      }
+      if(result && result.error){ setLoginMsg(result.error.message||'登录失败，请重试'); btn.disabled=false; return; }
+      var session=(result && result.data && (result.data.session||result.data.user)) ? (result.data.session||result.data) : null;
+      if(result && result.data && result.data.user && !session) session=result.data;
+      if(!session){ setLoginMsg('登录未完成，请重试'); btn.disabled=false; return; }
+      if(pwd && pwd.length>=6) rememberIfChecked(phone,pwd);
+      await onSignedIn(session.user);
+    }catch(err){ setLoginMsg('操作失败：'+((err&&err.message)||'请重试')); btn.disabled=false; }
+    btn.disabled=false;
+  };
+
+  // ---------- 独立注册界面 ----------
+  var sgOtp=null, sgCodeTimer=null;
+  $('sgPhone').addEventListener('input',function(){ sgOtp=null; setSignupPhoneErr(''); setSignupMsg(''); });
+  $('sgSendCode').onclick=async function(){
+    var phone=$('sgPhone').value.replace(/\s/g,'');
+    if(!/^1\d{10}$/.test(phone)){ setSignupPhoneErr('请输入正确的 11 位手机号'); return; }
+    if(!cloud){ setSignupMsg('云服务未加载，请刷新页面重试'); return; }
+    var btn=this; btn.disabled=true; setSignupMsg('正在发送验证码…');
+    try{
+      var sent=await cloud.auth.sendOtp({phone:phone});
+      if(sent && sent.error){ setSignupMsg(sent.error.message||'验证码发送失败'); btn.disabled=false; return; }
+      sgOtp={phone:phone, verificationId:sent.data.verificationId, isExistingUser:sent.data.isExistingUser};
+      setSignupMsg(sent.data.isExistingUser ? '该手机号已注册，请返回登录' : '验证码已发送，请查收短信');
+      var left=60; btn.textContent=left+'s 后重发';
+      clearInterval(sgCodeTimer);
+      sgCodeTimer=setInterval(function(){ left--; if(left<=0){ clearInterval(sgCodeTimer); btn.disabled=false; btn.textContent='获取验证码'; } else btn.textContent=left+'s 后重发'; },1000);
+    }catch(err){ setSignupMsg('验证码发送失败，请稍后重试'); btn.disabled=false; }
+  };
+  $('sgSubmit').onclick=async function(){
+    var phone=$('sgPhone').value.replace(/\s/g,'');
+    var code=$('sgCode').value.trim(), pwd=$('sgPwd').value, pwd2=$('sgPwd2').value;
+    if(!/^1\d{10}$/.test(phone)){ setSignupPhoneErr('请输入正确的 11 位手机号'); return; }
+    if(!sgOtp || sgOtp.phone!==phone){ setSignupMsg('请先获取验证码'); return; }
+    if(!code){ setSignupMsg('请输入验证码'); return; }
+    if(!pwd || pwd.length<6){ setSignupMsg('密码至少 6 位'); return; }
+    if(pwd!==pwd2){ setSignupMsg('两次输入的密码不一致，请重新确认'); return; }
+    if(sgOtp.isExistingUser){ setSignupMsg('该手机号已注册，请返回登录'); return; }
+    if(!cloud){ setSignupMsg('云服务未加载，请刷新页面重试'); return; }
+    var btn=this; btn.disabled=true; setSignupMsg('正在注册…');
+    try{
+      var v=await cloud.auth.verifyOtp({
+        phone:sgOtp.phone, verificationId:sgOtp.verificationId,
+        isExistingUser:false, token:code, password:pwd
+      });
+      if(v && v.error){ setSignupMsg(v.error.message||'注册失败，请重试'); btn.disabled=false; return; }
+      var session=(v && v.data && (v.data.session||v.data.user)) ? (v.data.session||v.data) : null;
+      if(v && v.data && v.data.user && !session) session=v.data;
+      if(!session){ setSignupMsg('注册未完成，请重试'); btn.disabled=false; return; }
+      if(sgCodeTimer){ clearInterval(sgCodeTimer); sgCodeTimer=null; }
+      rememberIfChecked(phone,pwd);
+      showLoginView();
+      await onSignedIn(session.user);
+    }catch(err){ setSignupMsg('注册失败：'+((err&&err.message)||'请重试')); btn.disabled=false; }
+    btn.disabled=false;
+  };
+  $('logoutBtn').onclick=async function(){
+    if(!window.confirm('确定退出登录吗？退出后本机不再免登录，下次需重新登录。')) return;
+    saveProgressLocal(); saveWrongBookLocal();
+    if(hasDirtyFlag()) await saveToCloud(false); // 退出前把未同步的改动补传一次
+    bumpAuthEpoch();
+    if(cloud && cloud.auth) await cloud.auth.signOut();
+    clearAuthBackup(); // 主动退出：连会话备份一起清掉，避免下次启动被自动恢复回来
+    clearRemember(); // 主动退出才清除；仅关闭网页/退出App不清，保证30天免登录
+    // 注意：不清除「未同步」标记——若刚才补传失败，同一账号下次登录会以本机为准上传，
+    // 换账号登录时标记里的归属 uid 不匹配，会改走云端拉取，不会串数据。
+    hideReloginBar();
+    syncBadge('ok'); setSyncText('未登录','ok');
+    curUser=null; effectiveOwner=null; pendingOtp=null; sgOtp=null;
+    showLoginView();
+    $('app').style.display='none'; $('loginScreen').classList.add('active');
+    setLoginMsg(''); $('lgPwd').value='';
+  };
+  $('syncNowBtn').onclick=function(){
+    if(needRelogin && barMode!=='storage'){ openRelogin(); return; } // 状态是"需重新登录"时，点它直接去登录
+    saveToCloud(true);
+  };
+  if($('reloginBtn')) $('reloginBtn').onclick=function(){
+    if(barMode==='storage'){ hideReloginBar(); return; } // 存储告警只是提示，点掉即可
+    openRelogin();
+  };
+  // 同步诊断：长按顶栏状态胶囊（或右键）会弹出诊断信息，出问题时截图即可定位
+  function syncDiagText(){
+    var L=[];
+    L.push('同步诊断 · '+new Date().toLocaleString());
+    L.push('账号：'+displayName(curUser)+'（uid '+(String(uidOf(curUser)||'—')).slice(-6)+'）');
+    var k=sdkSessionKey(), sess=null;
+    try{ sess=k?JSON.parse(localStorage.getItem(k)||'null'):null; }catch(e){}
+    if(sess){
+      L.push('云端会话：有效（剩余 '+(sess.expiresAt?Math.round((sess.expiresAt-Date.now())/60000):0)+' 分钟）');
+      L.push('refresh token：'+(sess.refreshToken?'有':'无'));
+    }else L.push('云端会话：无（SDK 已清空）');
+    var mt=mirrorSize();
+    L.push('本机会话备份：'+(mt?new Date(mt).toLocaleString():'无'));
+    var rc=readRemember();
+    L.push('本机凭证：'+(rc?(rc.phone+' + 密码'):'无（过期后需手动登录一次）'));
+    L.push('本机存储：'+(storageOK?'可写':'不可写 '+(storageErr||'')));
+    var f=readDirtyFlag();
+    L.push('本机待同步：'+(f?'有':'无')+'（归属 '+(f&&f.u?String(f.u).slice(-6):'—')+'）');
+    L.push('上次成功：'+(lastSyncOKAt?new Date(lastSyncOKAt).toLocaleString():'—'));
+    L.push('上次错误：'+(lastSyncErr||'—'));
+    return L.join('\n');
+  }
+  (function(){
+    var btn=$('syncNowBtn'); if(!btn) return;
+    var timer=null;
+    function fire(){ timer=null; try{ alert(syncDiagText()); }catch(e){ toast('诊断信息：'+lastSyncErr); } }
+    btn.addEventListener('touchstart',function(){ clearTimeout(timer); timer=setTimeout(fire,700); },{passive:true});
+    btn.addEventListener('touchmove',function(){ clearTimeout(timer); },{passive:true});
+    btn.addEventListener('touchend',function(){ clearTimeout(timer); });
+    btn.addEventListener('contextmenu',function(e){ e.preventDefault(); fire(); });
+    btn.addEventListener('dblclick',function(){ fire(); });
+  })();
+
+  function showApp(){
+    $('loginScreen').classList.remove('active');
+    $('app').style.display='';
+    if(storageOK) hideReloginBar(); // 存储不可用时的警告条不能被顺手关掉
+    // 初始化导航栈基线：主页为栈底
+    viewStack=[VIEW_HOME];
+    // 恢复上次停留页面（仅稳定页：词汇卡 / 错题本；测验/结算页一律回主页）
+    var last=getLastView();
+    if(last==='browse'){ try{ showBookPicker(); }catch(e){}; navigate('browse'); }
+    else if(last==='wrongbook'){ try{ renderWrongBook(); }catch(e){}; navigate('wrongbook'); }
+    else paintView(VIEW_HOME);
+    refreshHome();
+    if(cfg.scope==='cat'){ renderBookSeg(); renderScopeCats(); }
+    syncSegUI();
+  }
+  function syncSegUI(){
+    var dm=$('dirSeg').querySelectorAll('button');
+    for(var i=0;i<dm.length;i++) dm[i].classList.toggle('on', dm[i].getAttribute('data-v')===cfg.dir);
+    var cm=$('countChips').querySelectorAll('button');
+    for(var j=0;j<cm.length;j++) cm[j].classList.toggle('on', cm[j].getAttribute('data-v')===String(cfg.count));
+    var sm=$('scopeChips').querySelectorAll('button');
+    for(var k=0;k<sm.length;k++) sm[k].classList.toggle('on', sm[k].getAttribute('data-v')===cfg.scope);
+    $('scopeBox').classList.toggle('show', cfg.scope==='cat');
+  }
+  function displayName(u){
+    if(!u) return '已登录';
+    var p=phoneOf(u);
+    if(p){ var s=String(p); return s.slice(0,3)+'****'+s.slice(-4); }
+    // 会话里的手机号有时拿不到（老会话/精简 token）：退回本机记住的号码，别再显示"已登录用户"
+    var lp=lastPhone();
+    if(lp){ var t=String(lp); return t.slice(0,3)+'****'+t.slice(-4); }
+    return u.name || u.email || '已登录';
+  }
+  var bootDirty=false; // 快速进入后，用户是否已产生本地修改（防止后台同步覆盖）
+  function markBootDirty(){ bootDirty=true; }
+
+  // 会话变化监听（只注册一次）
+  var authListenerBound=false;
+  function bindAuthListener(){
+    if(authListenerBound || !cloud || !cloud.auth || !cloud.auth.onAuthStateChange) return;
+    authListenerBound=true;
+    try{ cloud.auth.onAuthStateChange(function(event,session){
+      if(event==='SIGNED_OUT' && curUser){
+        // SDK 会在「token 临期刷新被拒」或「多端刷新竞争导致 refresh_token 被轮换作废」时
+        // 清掉本地会话并发 SIGNED_OUT。这往往是后台刷新竞争的误伤，绝不是用户主动退出。
+        // 铁律：SIGNED_OUT 永远不把用户踢回登录页、也不打断刚登录的用户；只做静默恢复，
+        // 恢复失败也最多把状态降为「待同步」，等下次操作自然触发再试，绝不当场弹登录。
+        setTimeout(async function(){
+          var ep=authEpoch;
+          var u=await recoverSession();
+          if(ep!==authEpoch) return;   // 期间已重新登录/退出：旧结论作废
+          if(u){
+            curUser=u; effectiveOwner=uidOf(u);
+            saveSessionCache(u); $('userLabel').textContent=displayName(u);
+            if(hasDirtyFlag()) saveToCloud(false);
+            return;
+          }
+          // 静默恢复失败：不踢人、不弹登录。只把状态如实标注为「待同步」，
+          // 用户下一次答题/改动会再次触发自动同步；需要登录时也只会显示提示条，
+          // 绝不会把正在使用的界面抢走。
+          if(!hasDirtyFlag()) setSyncText('待同步','busy');
+          else { syncBadge('err'); setSyncText('待同步','err'); }
+        },0);
+      }
+    }); }catch(e){}
+  }
+
+  // 云端同步（登录后统一走这里）
+  // reshow=true 表示同步后重建界面（完整登录路径）；快速进入的后台同步用 false，避免打断用户当前浏览
+  async function syncAfterAuth(reshow){
+    if(reshow===undefined) reshow=true;
+    if(bootDirty && reshow){ return; } // 用户已操作，保留本地数据，不覆盖
+    var ep=authEpoch;
+    try{
+      var f=readDirtyFlag();
+      var me=effectiveOwner||uidOf(curUser);
+      var mine = !!(f && f.u && me && f.u===me);       // 标记必须是"本账号"的才认
+      var lastCloud=readNum(LASTCLOUD_TS_KEY);
+      // 只有「本机这次改动确实发生在最后一次云端同步之后」，才以本机为准上传；
+      // 否则一律以云端为准 —— 避免新设备/清过数据端把空快照盖掉云端记录（这是会丢数据的方向）。
+      var localNewer = mine && ((f.t||0) > lastCloud+5000) && localHasData();
+      if(localNewer){
+        await saveToCloud(false);
+      }else{
+        var payload=await loadFromCloud();
+        // fromSync=true：拉取是读操作，绝不能反过来把本机标记弄脏。
+        if(payload && applySnapshot(payload, true)){
+          var pt=payload.ts||Date.now();
+          writeNum(LASTCLOUD_TS_KEY, pt);
+          // 关键：此刻本机内容已与云端一致，脏标记必须无条件清掉。
+          // 不管它此前属于谁、时间戳多少，都已是"过期信息"，留着只会触发无谓的重复推送。
+          setDirtyFlag(false);
+          syncSeq=0;
+        }else if(payload===null){
+          // 拉取失败（网络/鉴权）。绝不能用本机空数据覆盖云端——那会把记录清成0。
+          // 保留现有本机数据原样，等下次成功拉取；不推送、不制造脏标记。
+          lastSyncErr=lastSyncErr||'云端读取失败，暂用本机记录';
+        }else{
+          // 云端确实没有记录（首次使用）：才把本机初始数据推上去。
+          applyBookExtras(); saveProgressLocal(); saveWrongBookLocal();
+          if(localHasData()) await saveToCloud(false);
+        }
+      }
+    }catch(e){}
+    if(ep!==authEpoch) return;
+    migrateDefaultBookNames();
+    setLoginMsg('');
+    if(!hasDirtyFlag()){ setSyncText('已同步','ok'); hideReloginBar(); }
+    if(reshow) showApp();
+    else { try{ refreshHome(); }catch(e){} } // 后台同步：只更新统计，保持当前页
+  }
+
+  // 完整登录（用户主动登录/注册、SDK 会话有效时调用）
+  async function onSignedIn(user){
+    bumpAuthEpoch();                   // 之前所有在途任务作废（含旧会话的 SIGNED_OUT 回调）
+    curUser=user||{};
+    effectiveOwner=uidOf(curUser);
+    lastAuthReason='';                 // 登录成功即清除上次的失效原因，绝不能让它继续显示"未保存密码"
+    $('userLabel').textContent=displayName(curUser);
+    saveSessionCache(curUser);
+    mirrorSession();   // 登录成功立刻备份一次会话，之后 SDK 清掉也能自己恢复
+    hideReloginBar();
+    bindAuthListener();
+    setSyncText(hasDirtyFlag()?'待同步':'同步中…','busy');
+    // 关键：登录成功后「立刻」进入主页，绝不等同步。同步放后台异步跑，
+    // 成功/失败都只更新右上角状态、不影响用户已经在主页的事实。
+    // 之前 await syncAfterAuth() 再 showApp()，慢网/鉴权失败时会卡在登录页，
+    // 表现为"登录后没反应 / 又被踢回登录页"。
+    showApp();
+    syncAfterAuth(false);
+  }
+
+  // 乐观启动：本机有有效会话缓存时，零等待直接进入主页，云端同步放后台
+  function quickEnter(cachedUser){
+    curUser=cachedUser||{};
+    effectiveOwner=uidOf(curUser);
+    $('userLabel').textContent=displayName(curUser);
+    bootDirty=false;
+    bindAuthListener();
+    setSyncText(hasDirtyFlag()?'待同步':'同步中…','busy');
+    showApp(); // 立即显示，不等网络
+  }
+  // 后台确认会话真实性并同步；失败则退回登录页
+  async function confirmAndSync(){
+    var ep=authEpoch;
+    // 后台确认会话：现有会话 → 刷新 → 本机记住的账号静默重登（全部在 recoverSession 里）
+    var session=await recoverSession();
+    if(ep!==authEpoch) return;         // 等待期间用户已经重新登录：旧结论作废，别再提示
+    if(!session){
+      // 冷启动后台确认会话失败。铁律：绝不把用户踢回登录页——用户此刻已经能看到主页，
+      // 踢走就是"点进去之后退回登录界面"的元凶。本机记录 + 缓存的账号身份都还在，
+      // 保持「待同步」状态即可，用户一旦操作就会再次触发静默恢复/同步。
+      // 只有一种例外值得明确提示：本机确实有未同步数据且缓存身份是本账号（避免用户
+      // 误以为记录丢了），此时只显示提示条，仍不踢人。
+      if(hasDirtyForMe() && localHasData()){
+        syncBadge('err'); setSyncText('待同步','err');
+        showReloginBar('登录状态可能已过期'+authReasonText()+'，本机记录已保留，登录后自动上传');
+      }else{
+        setSyncText('待同步','busy');
+      }
+      return;
+    }
+    // 会话有效：更新缓存身份，后台同步（不阻塞界面、不重建界面）
+    saveSessionCache(session);
+    curUser=session; effectiveOwner=uidOf(session);
+    $('userLabel').textContent=displayName(session);
+    await syncAfterAuth(false);
+  }
+
+  // 启动时恢复会话
+  async function bootstrap(){
+    bindAutoSync();
+    // 先探明本机存储能不能写：APK 的 WebView 存储写不进去时，登录态、密码凭证、进度
+    // 全都保不住，表现就是"每次打开都要重新登录、数据还是 0"，必须明确告诉用户。
+    if(!probeStorage()){
+      try{
+        localStorage.removeItem('wordquiz_install_dismiss');
+        localStorage.removeItem('wordquiz_ios_tip_seen');
+      }catch(e){}
+      if(!probeStorage()){
+        showReloginBar('本机存储空间不足（'+storageErr+'），记录可能保存不了，请清理手机存储后重开 App', 'storage');
+      }
+    }
+    if(!cloud){ $('lgMsg').textContent='云服务加载失败，请刷新页面重试'; return; }
+    // 启动清理：本机没有任何真实数据却挂着"未同步"标记，是旧版读副作用残留的僵尸标记。
+    // 留着它会导致空设备被误判为"本机有更新"，要么反复推送、要么卡在"需重新登录"。
+    if(hasDirtyFlag() && !localHasData()){ setDirtyFlag(false); syncSeq=0; }
+    // 优先：本机会话缓存命中 → 立即进主页（秒开），后台再确认+同步
+    var cached=readSessionCache();
+    if(cached){
+      quickEnter(cached);
+      setTimeout(function(){ confirmAndSync(); }, 0);
+      return;
+    }
+    // 无缓存：SDK 会话 → 本机镜像恢复 → 静默重登 → 登录页
+    var su=await recoverSession();
+    if(su){ await onSignedIn(su); return; }
+    goLoginScreen(''); // 登录页：手机号自动回填，输入密码即可继续
+  }
+  bootstrap();
+
+  // ===== PWA：注册 Service Worker + 安装到手机 =====
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').then(function(reg){
+        // 主动检查更新，发现新 SW 立即激活
+        reg.update().catch(function(){});
+        // 新 SW 接管后自动刷新一次，让页面用上最新版本（每次会话只刷一次，防死循环）
+        var reloaded=false;
+        try{ reloaded = sessionStorage.getItem('wq_sw_reloaded')==='1'; }catch(e){}
+        navigator.serviceWorker.addEventListener('controllerchange',function(){
+          if(reloaded) return;
+          reloaded=true;
+          try{ sessionStorage.setItem('wq_sw_reloaded','1'); }catch(e){}
+          window.location.reload();
+        });
+      }).catch(function(){});
+    });
+  }
+  (function(){
+    var deferred=null, standalone=false;
+    try{ standalone = window.navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches; }catch(e){}
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    var bar=$('installBar'), instBtn=$('installBtn'), barBtn=$('installBarBtn'), barX=$('installBarX');
+
+    function doPrompt(){
+      if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; hideBar(); }); }
+      else if(isIOS && !standalone){ $('iosTip').classList.add('show'); }
+      else{ toast('请用浏览器菜单选择「添加到主屏幕 / 安装应用」'); }
+    }
+    function hideBar(){ if(bar) bar.classList.remove('show'); }
+    function showBar(){ if(bar && !standalone) bar.classList.add('show'); }
+
+    window.addEventListener('beforeinstallprompt',function(e){
+      e.preventDefault(); deferred=e;
+      if(instBtn) instBtn.style.display='';
+      setTimeout(showBar, 1200); // 进 App 后延迟提示，避免打断
+    });
+    window.addEventListener('appinstalled',function(){ deferred=null; hideBar(); if(instBtn) instBtn.style.display='none'; toast('安装成功，可从主屏幕打开'); });
+
+    if(instBtn) instBtn.onclick=doPrompt;
+    if(barBtn) barBtn.onclick=doPrompt;
+    if(barX) barX.onclick=function(){ hideBar(); try{ localStorage.setItem('wordquiz_install_dismiss','1'); }catch(e){} };
+    var iosClose=$('iosTipClose');
+    if(iosClose) iosClose.onclick=function(){ $('iosTip').classList.remove('show'); };
+    if(isIOS && !standalone){
+      try{ if(!localStorage.getItem('wordquiz_ios_tip_seen')){ setTimeout(function(){ $('iosTip').classList.add('show'); localStorage.setItem('wordquiz_ios_tip_seen','1'); },3500); } }catch(e){}
+    }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# 依赖与构建产物
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+apk-build/www/
+apk-build/platforms/
+apk-build/plugins/
+android-build/
+
+# 大体积原始资料、安装包与中间数据（不影响源码运行）
+source_book.pdf
+*.apk
+*.apk.bak
+wordbook/
+generated-images/
+d4f02846b6444835c53f1eff976a0280/
+l2.html
+ydtest.json
+
+# 临时调试产物：只保留数据打包 / 校验 / 发布体检脚本
+.worktmp/*
+!.worktmp/pack_data.js
+!.worktmp/verify_packed.js
+!.worktmp/release_check.js
+!.worktmp/gen_data_v2.py
+!.worktmp/rebuild_v33.py
+!.worktmp/guest_flow_test.js
+!.worktmp/page_flow_test.js
+!.worktmp/dict_render_test.js
+!.worktmp/ci_compile_check.js
+!.worktmp/split_test.js
+!.worktmp/clean_def_test.js
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

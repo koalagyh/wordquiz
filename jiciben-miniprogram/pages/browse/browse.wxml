@@ -1,0 +1,74 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">加载中…</view>
+  <block wx:else>
+    <!-- ===== 第1级：单词书 ===== -->
+    <block wx:if="{{level==='book'}}">
+      <view class="picker-search"><input placeholder="搜索单词书，或书中英文单词" value="{{bookQuery}}" bindinput="onBookSearch" confirm-type="search"/></view>
+      <view class="cat-picker">
+        <view class="cat-card" wx:for="{{bookList}}" wx:key="bi" data-bi="{{item.bi}}" bindtap="enterBook">
+          <view class="cc-name">{{item.name}}</view>
+          <view class="cc-meta">{{item.count}} 词 · {{item.catCount}} 类</view>
+        </view>
+        <view wx:if="{{!bookList.length}}" class="empty-state">没有找到匹配的单词书</view>
+      </view>
+    </block>
+
+    <!-- ===== 第2级：大类 ===== -->
+    <block wx:elif="{{level==='cat'}}">
+      <view class="picker-search"><input placeholder="搜索大类，或中英文单词" value="{{catQuery}}" bindinput="onCatSearch" confirm-type="search"/></view>
+      <view class="cat-picker">
+        <view class="cat-card" wx:for="{{catList}}" wx:key="ci" data-ci="{{item.ci}}" bindtap="enterCat">
+          <view class="cc-name">{{item.name}}</view>
+          <view class="cc-meta">{{item.count}} 词</view>
+        </view>
+        <view wx:if="{{!catList.length}}" class="empty-state">没有找到匹配的大类</view>
+      </view>
+    </block>
+
+    <!-- ===== 第3级：词表 ===== -->
+    <block wx:else>
+      <view class="browse-tools">
+        <view class="browse-count">{{countText}}</view>
+        <input class="browse-search" placeholder="在本类中搜索英文或中文" value="{{query}}" bindinput="onWordSearch" confirm-type="search"/>
+        <view class="seg">
+          <view class="seg-item {{viewMode==='both'?'on':''}}" data-v="both" bindtap="setViewMode">全部显示</view>
+          <view class="seg-item {{viewMode==='zh'?'on':''}}" data-v="zh" bindtap="setViewMode">只看中文</view>
+          <view class="seg-item {{viewMode==='en'?'on':''}}" data-v="en" bindtap="setViewMode">只看英文</view>
+        </view>
+        <view class="mini-actions">
+          <view class="mini" bindtap="toggleOrder">{{shuffled?'🔀 乱序：开':'🔀 乱序：关'}}</view>
+          <view class="mini" wx:if="{{hiddenSide}}" bindtap="revealAll">全部展开</view>
+          <view class="mini" wx:if="{{hiddenSide}}" bindtap="hideAll">全部收起</view>
+        </view>
+        <view class="mod-filter-wrap" wx:if="{{modList.length>1}}">
+          <view class="mod-filter-btn {{modFilter.length>0?'on':''}}" bindtap="toggleModList">▦ 下级分类：{{modFilterLabel}} ▾</view>
+          <view class="mod-filter-list" wx:if="{{modListOpen}}">
+            <view class="mf-item {{modFilter.length===0?'on':''}}" data-mi="" bindtap="pickMod">全部（{{modList.length}}）</view>
+            <view class="mf-item {{item.on?'on':''}}" wx:for="{{modList}}" wx:key="mi" data-mi="{{item.mi}}" bindtap="pickMod">{{item.name}}</view>
+          </view>
+          <view class="mod-filter-list sub-filter-box" wx:if="{{modListOpen && subList.length}}">
+            <view class="mf-item {{subFilter.length===0?'on':''}}" data-si="" bindtap="pickSub">全部（{{subList.length}}）</view>
+            <view class="mf-item {{s.on?'on':''}}" wx:for="{{subList}}" wx:for-item="s" wx:key="si" data-si="{{s.si}}" bindtap="pickSub">{{s.name}}（{{s.count}}）</view>
+          </view>
+        </view>
+      </view>
+      <view class="word-cards">
+        <block wx:for="{{groups}}" wx:key="key">
+          <view class="bw-group">{{item.name}} · {{item.count}} 词</view>
+          <view class="bw-card {{item.revealed?'is-open':''}}" wx:for="{{item.words}}" wx:for-item="wd" wx:key="i" data-i="{{wd.i}}" bindtap="tapCard">
+            <view class="bw-row">
+              <view class="bw-side bw-en {{hiddenSide==='en' && !wd.revealed?'masked':''}}" data-i="{{wd.i}}" data-side="en" catchtap="tapMask">
+                <text class="bw-word">{{wd.en}}</text><text class="bw-phon">{{wd.phonetic}}</text>
+              </view>
+              <view class="bw-side bw-zh {{hiddenSide==='zh' && !wd.revealed?'masked':''}}" data-i="{{wd.i}}" data-side="zh" catchtap="tapMask">{{wd.zh}}</view>
+              <view class="bw-eye" data-en="{{wd.en}}" catchtap="speakWord">🔊</view>
+              <view class="bw-add {{wd.inWrong?'in':''}}" data-i="{{wd.i}}" catchtap="addWrong">{{wd.inWrong?'✓':'＋'}}</view>
+              <view class="bw-ex {{wd.hasEx?'has':''}}" data-i="{{wd.i}}" catchtap="goDetail">{{wd.hasEx?'例':'详'}}</view>
+            </view>
+          </view>
+        </block>
+        <view wx:if="{{!countTextTotal}}" class="empty-state">没有找到匹配的单词</view>
+      </view>
+    </block>
+  </block>
+</view>

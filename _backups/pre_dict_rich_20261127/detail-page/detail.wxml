@@ -1,0 +1,57 @@
+<view class="page">
+  <view wx:if="{{!ready}}" class="state">加载中…</view>
+  <block wx:else>
+    <view class="word-card">
+      <view class="word-row">
+        <text class="word" style="font-size:{{wordSize}}rpx">{{word}}</text>
+        <text class="speak" bindtap="speak">🔊</text>
+      </view>
+      <view class="phonetic-row"><view class="phonetic">{{phonetic}}</view><view class="dict-inline" bindtap="openDict">在线词典 ›</view></view>
+    </view>
+    <view class="block">
+      <view class="block-title">释义</view>
+      <view class="meaning"><text class="pos" wx:if="{{pos}}">{{pos}}</text>{{meaning}}</view>
+    </view>
+    <view class="block" wx:if="{{hasEx}}">
+      <view class="ex-head"><view class="block-title">例句</view><view class="dict-more" bindtap="openDict">AI 词典 ›</view></view>
+      <view class="ex-card">
+        <view class="ex-en">{{exampleEn}}<text class="ex-speak" bindtap="speakEx">🔊</text></view>
+        <view class="ex-zh" wx:if="{{exampleZh}}">{{exampleZh}}</view>
+      </view>
+    </view>
+
+    <!-- AI 词典：本地缓存 + 云端大模型，应用内自建面板，不跳第三方网页 -->
+    <view class="block dict-block" wx:if="{{dictOpen}}">
+      <view class="ex-head">
+        <view class="block-title">AI 词典</view>
+        <view class="dict-close" bindtap="closeDict">收起 ›</view>
+      </view>
+      <view class="dict-state" wx:if="{{dictState==='loading'}}">正在查询 AI 词典…</view>
+      <view class="dict-state dict-err" wx:elif="{{dictState==='error'}}">查询失败（未登录或网络不佳）<text class="dict-retry" bindtap="retryDict">重试</text></view>
+      <block wx:elif="{{dictEntry}}">
+        <view class="dict-word-row">
+          <text class="dict-word">{{dictEntry.word || word}}</text>
+          <text class="dict-say" bindtap="sayDict">🔊</text>
+        </view>
+        <view class="dict-phons" wx:if="{{dictEntry.uk || dictEntry.us}}">
+          <text class="dict-phon" wx:if="{{dictEntry.uk}}">英 {{dictEntry.uk}}</text>
+          <text class="dict-phon" wx:if="{{dictEntry.us}}">美 {{dictEntry.us}}</text>
+        </view>
+        <view class="dict-src">{{dictFromCache ? 'AI 词典（缓存）' : 'AI 词典 · 云端生成'}}</view>
+        <view class="dict-def" wx:for="{{dictEntry.defs}}" wx:key="index">
+          <text class="dict-pos" wx:if="{{item.pos}}">{{item.pos}}</text>
+          <view class="dict-def-body">
+            <view class="dict-def-en" wx:if="{{item.en}}">{{item.en}}</view>
+            <view class="dict-def-zh">{{item.zh}}</view>
+          </view>
+        </view>
+        <view class="dict-ex" wx:for="{{dictEntry.examples}}" wx:key="index">
+          <view class="dict-ex-en">{{item.en}}<text class="dict-ex-say" data-en="{{item.en}}" bindtap="sayDictEx">🔊</text></view>
+          <view class="dict-ex-zh" wx:if="{{item.zh}}">{{item.zh}}</view>
+        </view>
+      </block>
+    </view>
+
+    <button class="act {{starred?'on':''}}" bindtap="toggleStar">{{starred?'★ 已加入错题本':'☆ 加入错题本'}}</button>
+  </block>
+</view>
