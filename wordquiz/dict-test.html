@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词典测试版 · 牛津在线 + 本地词库</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#1a1d29;line-height:1.6}
+.head{background:linear-gradient(135deg,#4f6ef7,#6b86ff);color:#fff;padding:16px 20px 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(79,110,247,.25)}
+.head h1{margin:0 0 4px;font-size:17px;font-weight:700}
+.head .sub{font-size:11px;opacity:.85;margin-bottom:12px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;border:0;border-radius:10px;padding:11px 14px;font-size:15px;outline:none}
+.searchrow button{border:0;border-radius:10px;padding:0 18px;background:#fff;color:#4f6ef7;font-weight:700;font-size:14px;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(30,40,90,.07);margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 14px;color:#4f6ef7;display:flex;align-items:center;gap:8px}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;background:#eef2ff;color:#4f6ef7;font-weight:600}
+.badge.online{background:#e8f7ee;color:#1a9c55}
+.word{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0 0 4px}
+.phon{color:#6b7280;font-size:14px;margin-bottom:10px}
+.tags span{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;background:#f0f3ff;color:#4f6ef7;margin:0 4px 6px 0}
+.sec{margin-top:16px;padding-top:14px;border-top:1px solid #eef0f6}
+.sec:first-child{border-top:0;margin-top:0;padding-top:0}
+.sec-t{font-size:12px;font-weight:700;color:#4f6ef7;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.item{padding:9px 12px;background:#f7f8fd;border-radius:9px;margin-bottom:7px;font-size:13px}
+.item .en{font-weight:600;color:#1a1d29}
+.item .zh{color:#5b6178;font-size:12px;margin-top:2px}
+.item .meta{font-size:10px;color:#9aa1b8;margin-top:3px}
+.cefr{display:inline-block;font-size:10px;background:#fff3e0;color:#d97706;padding:1px 6px;border-radius:6px;margin-left:6px}
+.say{border:0;background:#eef2ff;color:#4f6ef7;border-radius:6px;padding:1px 7px;font-size:11px;cursor:pointer;margin-left:6px}
+.state{color:#8a90a6;font-size:13px;padding:18px 0;text-align:center}
+.err{color:#c0392b}
+a{color:#4f6ef7}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>词典测试版</h1>
+  <div class="sub">牛津在线（联网、详细）+ 本地词库模块（离线保留）· 与正式版完全隔离 · <a href="index.html" style="color:#fff;text-decoration:underline">返回正式版</a></div>
+  <div class="searchrow">
+    <input id="q" placeholder="输入英文单词，如 cabinet / run" autocomplete="off">
+    <button id="go">查询</button>
+  </div>
+</div>
+<div class="wrap">
+  <div id="msg" class="state">输入单词开始查询</div>
+  <div class="cols" id="cols" style="display:none">
+    <div>
+      <div class="card">
+        <h2>本地词库模块 <span class="badge">离线保留</span></h2>
+        <div id="localBox"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>牛津词典 <span class="badge online">联网详细</span></h2>
+        <div id="oxBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="words.js"></script>
+<script src="sentencepack.js"></script>
+<script src="sentence.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var DICT_SHARDS={};
+function shard(w){var s=String(w||'').toLowerCase().trim(),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))&0x7fffffff;return h%6;}
+function loadShard(w){var n=shard(w);if(window.JC_DICT&&window.JC_DICT['__s'+n])return Promise.resolve(true);if(DICT_SHARDS[n])return DICT_SHARDS[n];DICT_SHARDS[n]=new Promise(function(res){var s=document.createElement('script');s.src='dictdata'+n+'.js';s.onload=function(){window.JC_DICT=window.JC_DICT||{};window.JC_DICT['__s'+n]=1;res(true)};s.onerror=function(){res(false)};document.head.appendChild(s)});return DICT_SHARDS[n];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function findLocal(w){var k=String(w||'').toLowerCase().trim();var D=(typeof DATA!=='undefined'?DATA:{});var W=D.words||D.w||[];for(var i=0;i<W.length;i++){if(W[i]&&String(W[i][0]).toLowerCase()===k)return{w:W[i],i:i}}return null}
+function sec(title,body){return body?'<div class="sec"><div class="sec-t">'+esc(title)+'</div>'+body+'</div>':''}
+function item(en,zh,meta){return '<div class="item"><div class="en">'+esc(en)+(en?'<button class="say" data-say="'+esc(en)+'">🔊</button>':'')+'</div>'+(zh?'<div class="zh">'+esc(zh)+'</div>':'')+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+'</div>'}
+var FORM_LABEL={p:'过去式',d:'过去分词',i:'现在分词','3':'第三人称单数',r:'比较级',t:'最高级',s:'复数'};
+function renderLocal(w,local){
+  var html='<div class="word">'+esc(w)+'</div>';
+  if(!local){ html+='<div class="state">本地词库无此词（可能是新导入词）</div>'; return html; }
+  var d=local.w, ph=String(d[1]||''), zh=String(d[2]||'');
+  html+='<div class="phon">'+esc(ph)+'</div>';
+  html+='<div class="tags"><span>本地朗文词库</span></div>';
+  html+=sec('中文释义',item(d[0],zh));
+  // 例句
+  var ex=d[5];
+  if(ex&&ex.en) html+=sec('例句',item(ex.en,ex.zh||''));
+  // 内置词典扩展板块
+  var e=window.JC_DICT&&window.JC_DICT[String(w).toLowerCase()];
+  if(e){
+    var gpt={};String(e.n||'').split('‖').forEach(function(s){var p=s.split('｜');if(p.length>=2)gpt[p[0].trim()]=p.slice(1).join('｜').trim()});
+    var enDefs=(e.e||[]).map(function(x){var m=String(x).match(/^([a-z]+\.)\s*([\s\S]*)$/i);return item(m?m[2]:x,'',m?m[1]:'')}).join('');
+    html+=sec('英英释义（内置）',enDefs);
+    var phrases=(e.p||[]).map(function(x){return item(x[0],x[1]||'')}).join('');
+    html+=sec('词组搭配',phrases);
+    var forms=[];String(e.x||'').split('/').forEach(function(x){var p=x.split(':');if(p.length===2&&FORM_LABEL[p[0]])forms.push(item(p[1],FORM_LABEL[p[0]]))});
+    html+=sec('词形变化',forms.join(''));
+    var roots=(e.r||[]).map(function(x){var p=String(x).split('｜');return item(p[0],p[1]||'')}).join('');
+    html+=sec('词根词缀',roots);
+    var dw=(e.dw||[]).map(function(x){return Array.isArray(x)?item(x[0],x[1]||''):item(x,'')}).join('');
+    html+=sec('派生词',dw);
+    var exs=(e.j||[]).map(function(x){return item(x[0],x[1]||'')}).join('');
+    html+=sec('扩展例句',exs);
+    ['词源与文化','词根','词缀','助记','小故事'].forEach(function(k){if(gpt[k])html+=sec(k,item(gpt[k]))});
+  } else {
+    html+='<div class="state">内置词典扩展板块：正在加载…</div>';
+  }
+  return html;
+}
+function renderOxford(d,w){
+  if(d.error||!d.senses||!d.senses.length) return '<div class="state err">'+(d.error?'数据暂不可用（'+esc(String(d.error).slice(0,60))+'）':'该词暂无在线数据')+'<br>本地词库模块仍可正常使用</div>';
+  var html='<div class="word">'+esc(w)+'</div>';
+  if(d.phonetics&&d.phonetics.length) html+='<div class="phon">'+esc(d.phonetics.join('  '))+'</div>';
+  html+='<div class="tags"><span>'+esc(d.source||"Oxford Advanced Learner's Dictionary")+'</span>'+(d.pos?'<span>'+esc(d.pos)+'</span>':'')+'</div>';
+  html+='<div class="sec-t">全部释义（'+d.senses.length+' 条）</div>';
+  d.senses.forEach(function(s,i){
+    var meta=(s.grammar||'')+(s.label?' · '+s.label:'');
+    var head=item((i+1)+'. '+s.def,'',meta)+(s.cefr?'<span class="cefr">CEFR '+esc(s.cefr)+'</span>':'');
+    var exs=(s.examples||[]).map(function(x){return item(x,'')}).join('');
+    var cols=(s.collocations||[]).map(function(x){return item(x,'搭配')}).join('');
+    html+='<div class="sec">'+head+exs+cols+'</div>';
+  });
+  return html;
+}
+// dictionaryapi.dev 实时兜底：开放权威词典，CORS 开放，覆盖任意单词
+function renderFreeDict(list,w){
+  if(!list||!list.length) return '<div class="state err">在线词典暂无该词</div>';
+  var e=list[0], html='<div class="word">'+esc(w)+'</div>';
+  var ph=(e.phonetic||'');(e.phonetics||[]).forEach(function(x){if(x.text&&!ph)ph=x.text});
+  if(ph)html+='<div class="phon">'+esc(ph)+'</div>';
+  html+='<div class="tags"><span>Free Dictionary API（开放词典）</span></div>';
+  var total=0;(e.meanings||[]).forEach(function(m){total+=m.definitions.length});
+  html+='<div class="sec-t">全部释义（'+total+' 条）</div>';
+  (e.meanings||[]).forEach(function(m){
+    html+='<div class="sec"><div class="sec-t">'+esc(m.partOfSpeech)+'</div>';
+    m.definitions.forEach(function(d,i){
+      html+=item((i+1)+'. '+d.definition,d.example||'');
+      if(d.synonyms&&d.synonyms.length)html+='<div class="meta">近义：'+esc(d.synonyms.slice(0,6).join(', '))+'</div>';
+    });
+    if(m.synonyms&&m.synonyms.length)html+='<div class="meta">近义词：'+esc(m.synonyms.slice(0,8).join(', '))+'</div>';
+    html+='</div>';
+  });
+  return html;
+}
+function say(en){try{var a=wxAudio();a.src='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(en)+'&type=1';a.play()}catch(e){}}
+var _a=null;function wxAudio(){if(!_a)_a=new Audio();return _a}
+function query(){
+  var w=($('q').value||'').trim();if(!w)return;
+  $('msg').style.display='none';$('cols').style.display='grid';
+  $('localBox').innerHTML='<div class="state">读取本地词库…</div>';
+  $('oxBox').innerHTML='<div class="state">联网读取牛津词典…</div>';
+  var local=findLocal(w);
+  $('localBox').innerHTML=renderLocal(w,local);
+  if(!local&&window.WordSentence){var made=window.WordSentence.makeExamples(w,'');if(made&&made.length)$('localBox').innerHTML+='<div class="sec"><div class="sec-t">自动例句</div>'+made.map(function(x){return item(x.en,x.zh)}).join('')+'</div>'}
+  loadShard(w).then(function(ok){if(ok&&window.JC_DICT&&window.JC_DICT[w.toLowerCase()])$('localBox').innerHTML=renderLocal(w,findLocal(w))});
+  // 先试预抓的牛津数据（更详细，有 CEFR/搭配），没有则实时调开放词典 API
+  fetch('oxford/'+encodeURIComponent(w.toLowerCase())+'.json?t='+Date.now())
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(d&&d.senses&&d.senses.length){$('oxBox').innerHTML=renderOxford(d,w);return true;}
+      return false;
+    })
+    .then(function(hit){
+      if(hit)return;
+      return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(list){$('oxBox').innerHTML=renderFreeDict(list,w)});
+    })
+    .catch(function(e){
+      // 牛津失败也再试开放词典
+      return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(list){$('oxBox').innerHTML=renderFreeDict(list,w)})
+        .catch(function(){ $('oxBox').innerHTML='<div class="state err">联网失败，请检查网络<br>本地词库模块仍可使用</div>'; });
+    });
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(b.getAttribute('data-say'))});
+$('go').onclick=query;
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter')query()});
+var q=new URLSearchParams(location.search).get('w');if(q){$('q').value=q;query()}
+})();
+</script>
+</body>
+</html>
