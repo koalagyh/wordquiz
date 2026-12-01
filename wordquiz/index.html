@@ -728,6 +728,8 @@
 <div class="ios-tip" id="iosTip"><button class="close" id="iosTipClose" aria-label="关闭">×</button><div id="iosTipText">在 Safari 中点击底部「分享」按钮 → 选择「添加到主屏幕」，即可像 App 一样使用。</div></div>
 
 <script src="words.js?v=40"></script>
+<script src="sentencepack.js"></script>
+<script src="sentence.js"></script>
 <script src="cloud-sdk.global.js"></script>
 <script>
 (function(){
@@ -1797,15 +1799,38 @@
     for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))&0x7fffffff; }
     return h%6;
   }
+  // 词典数据版本：从站点 dict-version.json 读取，命中则用 ?v= 绕开旧缓存。
+  // 这样以后只更新站点上的数据文件就能全端生效，无需改代码；离线时自动回退本地缓存。
+  var DICT_DATA_VERSION='20261201-v3';
+  function checkDictVersion(){
+    if(!window.fetch) return;
+    try{
+      fetch('dict-version.json?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){ return r.ok?r.json():null; })
+        .then(function(v){
+          if(v && v.version && v.version!==DICT_DATA_VERSION){
+            DICT_DATA_VERSION=String(v.version);
+            try{ localStorage.setItem('wordquiz_dict_version',DICT_DATA_VERSION); }catch(e){}
+          }
+        }).catch(function(){ /* 离线：用内置版本 */ });
+    }catch(e){}
+  }
   function loadDictShard(word){
     var n=dictShard(word), k=String(word||'').toLowerCase().trim();
     if(window.JC_DICT && (window.JC_DICT[k]||window.JC_DICT['__s'+n])) return Promise.resolve(true);
     if(DICT_SHARDS[n]) return DICT_SHARDS[n];
     DICT_SHARDS[n]=new Promise(function(resolve){
       var s=document.createElement('script');
-      s.src='dictdata'+n+'.js';
+      s.src='dictdata'+n+'.js?v='+encodeURIComponent(DICT_DATA_VERSION);
       s.onload=function(){ try{ window.JC_DICT=window.JC_DICT||{}; window.JC_DICT['__s'+n]=1; }catch(e){} resolve(true); };
-      s.onerror=function(){ DICT_SHARDS[n]=null; resolve(false); };
+      s.onerror=function(){
+        // 带版本号失败（比如站点还没这个文件）：回退不带参数
+        var s2=document.createElement('script');
+        s2.src='dictdata'+n+'.js';
+        s2.onload=function(){ try{ window.JC_DICT=window.JC_DICT||{}; window.JC_DICT['__s'+n]=1; }catch(e){} resolve(true); };
+        s2.onerror=function(){ DICT_SHARDS[n]=null; resolve(false); };
+        document.head.appendChild(s2);
+      };
       document.head.appendChild(s);
     });
     return DICT_SHARDS[n];
@@ -1939,7 +1964,16 @@
         scroll.innerHTML=dictEntryHtml(entry);
         dictRendered=true;
       } else if(!local){
-        scroll.innerHTML='<div class="dp-error">内置词典暂无此词<br><button type="button" class="dp-retry" data-retry="'+escapeHtml(word)+'">重试</button></div>';
+        // 新导入的词不在内置数据包：用朗文释义 + 自动例句构造基础词条，
+        // 保证点开词典详情仍有内容（不再显示空白/暂无此词）
+        var made=window.WordSentence ? window.WordSentence.makeExamples(word,'') : null;
+        var fallback={word:word,phonetic:'',uk:'',us:'',
+          defs:[{pos:'',zh:''}],
+          examples:made||[],local:false,
+          enDefs:[],phrases:[],synonyms:[],antonyms:[],forms:[],roots:[],derivatives:[],dist:[],
+          etymology:'',mnemonic:'',story:'',tags:'',gptRoot:'',gptAffix:''};
+        scroll.innerHTML=dictEntryHtml(fallback);
+        dictRendered=true;
       }
     });
   }
@@ -2368,6 +2402,11 @@
         var sub=g.cols['三级分类']!==undefined ? String(cells[g.cols['三级分类']]||'').trim() : '';
         var exRaw=g.cols['例句']!==undefined ? String(cells[g.cols['例句']]||'').trim() : '';
         var ex=parseExample(exRaw);
+        // 新词没有例句时，参考四六级/商务英语句型离线造 2 条（无需联网/AI）
+        if(!ex && window.WordSentence){
+          var made=window.WordSentence.makeExamples(en, String(cells[g.cols['释义']]||'').trim());
+          if(made && made.length) ex=made[0];
+        }
         items.push([en, String(cells[g.cols['音标']]||'').trim(), String(cells[g.cols['释义']]||'').trim(), cat, mod, ex, sub]);
       }
     });
@@ -4046,6 +4085,7 @@
   // 启动时恢复会话
   async function bootstrap(){
     showApp(); // 先以游客态渲染首页，不等待任何网络/会话恢复
+    try{ checkDictVersion(); }catch(e){} // 静默检查词典数据是否有新版（不影响首屏）
     bindAutoSync();
     // 先探明本机存储能不能写：APK 的 WebView 存储写不进去时，登录态、密码凭证、进度
     // 全都保不住，表现就是"每次打开都要重新登录、数据还是 0"，必须明确告诉用户。

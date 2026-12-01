@@ -3,11 +3,14 @@
    - 静态资源（HTML/CSS/JS/图标/manifest）：预缓存 + 更新时cache；
      HTML 采用 network-first 保证发版后能拿到最新页面，离线回退缓存。
    - 云服务 API / 第三方请求：一律直连网络，永不缓存（保证登录与同步数据实时）。 */
-var CACHE = 'wordquiz-v51';
+var CACHE = 'wordquiz-v53';
 var PRECACHE = [
   './',
   './index.html',
   './words.js?v=40',
+  './dict-version.json',
+  './sentencepack.js',
+  './sentence.js',
   './dictdata0.js',
   './dictdata1.js',
   './dictdata2.js',

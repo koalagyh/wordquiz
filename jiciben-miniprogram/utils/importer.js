@@ -3,6 +3,7 @@
 // 唯一入口是 wx.chooseMessageFile（用户先把文件发到聊天/文件传输助手）。
 const state = require('./state.js')
 const wd = require('./worddata.js')
+const sentence = require('./sentence.js')
 
 const HEAD = ['排名', '单词', '音标', '释义']
 const OPT = ['大类', '模块', '三级分类', '例句']
@@ -64,7 +65,13 @@ function parseSheetItems(aoa) {
       const mod = g.cols['模块'] !== undefined ? String(cells[g.cols['模块']] || '').trim() : ''
       const sub = g.cols['三级分类'] !== undefined ? String(cells[g.cols['三级分类']] || '').trim() : ''
       const exRaw = g.cols['例句'] !== undefined ? String(cells[g.cols['例句']] || '').trim() : ''
-      const ex = exRaw ? wd.parseExample(exRaw) : null
+      let ex = exRaw ? wd.parseExample(exRaw) : null
+      // 新词没有例句时，参考四六级/商务英语句型离线造 2 条（无需联网/AI）
+      if (!ex) {
+        const zh = String(cells[g.cols['释义']] || '').trim()
+        const made = sentence.makeExamples(en, zh)
+        if (made && made.length) ex = made[0]
+      }
       items.push([en, String(cells[g.cols['音标']] || '').trim(), String(cells[g.cols['释义']] || '').trim(), cat, mod, ex, sub])
     }
   })

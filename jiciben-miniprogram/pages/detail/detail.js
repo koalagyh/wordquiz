@@ -5,6 +5,7 @@ const ui = require('../../utils/wxui.js')
 const qz = require('../../utils/quiz.js')
 const packed = require('../../utils/packed.js')
 const share = require('../../utils/share.js')
+const sentence = require('../../utils/sentence.js')
 
 // 6 个词典分包：路径必须是「静态字符串字面量」，且相对路径要相对本文件（pages/detail/）算，
 // 所以是 ../../pkgDictN/dict.js。曾经写成 '../pkgDict' + n + '/dict.js'，踩了两个坑：
@@ -240,7 +241,24 @@ Page({
       }
       const entry = builtinEntry(word, local, mod)
       if (entry) this.setData({ dictEntry: entry, dictLoading: false, dictErr: '' })
-      else this.setData({ dictLoading: false, dictErr: local ? '' : '内置词典暂无此词' })
+      else {
+        // 新导入的词不在内置数据包：用朗文释义 + 自动例句构造基础词条，
+        // 保证点开词典详情仍有内容（不再空白/暂无此词）
+        let examples = local && local.examples ? local.examples.slice() : []
+        if (!examples.length) {
+          const made = sentence.makeExamples(word, local && local.defs && local.defs[0] ? local.defs[0].zh : '')
+          if (made && made.length) examples = made
+        }
+        this.setData({
+          dictEntry: {
+            word, phonetic: local ? local.phonetic : '', uk: '', us: '',
+            defs: local && local.defs ? local.defs : [], examples, local: !!local,
+            enDefs: [], phrases: [], synonyms: [], antonyms: [], forms: [], roots: [], derivatives: [], dist: [],
+            etymology: '', mnemonic: '', story: '', tags: [], gptRoot: '', gptAffix: '',
+          },
+          dictLoading: false, dictErr: '',
+        })
+      }
     }.bind(this)).catch(function () {
       if (String(this.data.word).toLowerCase() !== word.toLowerCase()) return
       this.setData({ dictLoading: false, dictErr: '扩展词条加载失败，点此重试' })
