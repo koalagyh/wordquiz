@@ -40,9 +40,9 @@ a{color:#4f6ef7}
 <body>
 <div class="head">
   <h1>词典测试版</h1>
-  <div class="sub">牛津在线（联网、详细）+ 本地词库模块（离线保留）· 与正式版完全隔离 · <a href="index.html" style="color:#fff;text-decoration:underline">返回正式版</a></div>
+  <div class="sub">在线词典（联网、全字段）+ 本地词库模块（离线保留）· 与正式版完全隔离 · <a href="index.html" style="color:#fff;text-decoration:underline">返回正式版</a></div>
   <div class="searchrow">
-    <input id="q" placeholder="输入英文单词，如 cabinet / run" autocomplete="off">
+    <input id="q" placeholder="输入英文单词，如 enhance / cabinet / run" autocomplete="off">
     <button id="go">查询</button>
   </div>
 </div>
@@ -57,7 +57,7 @@ a{color:#4f6ef7}
     </div>
     <div>
       <div class="card">
-        <h2>牛津词典 <span class="badge online">联网详细</span></h2>
+        <h2>在线词典 <span class="badge online">联网详细</span></h2>
         <div id="oxBox"></div>
       </div>
     </div>
@@ -110,74 +110,75 @@ function renderLocal(w,local){
   }
   return html;
 }
-function renderOxford(d,w){
-  if(d.error||!d.senses||!d.senses.length) return '<div class="state err">'+(d.error?'数据暂不可用（'+esc(String(d.error).slice(0,60))+'）':'该词暂无在线数据')+'<br>本地词库模块仍可正常使用</div>';
-  var html='<div class="word">'+esc(w)+'</div>';
-  if(d.phonetics&&d.phonetics.length) html+='<div class="phon">'+esc(d.phonetics.join('  '))+'</div>';
-  html+='<div class="tags"><span>'+esc(d.source||"Oxford Advanced Learner's Dictionary")+'</span>'+(d.pos?'<span>'+esc(d.pos)+'</span>':'')+'</div>';
-  html+='<div class="sec-t">全部释义（'+d.senses.length+' 条）</div>';
-  d.senses.forEach(function(s,i){
-    var meta=(s.grammar||'')+(s.label?' · '+s.label:'');
-    var head=item((i+1)+'. '+s.def,'',meta)+(s.cefr?'<span class="cefr">CEFR '+esc(s.cefr)+'</span>':'');
-    var exs=(s.examples||[]).map(function(x){return item(x,'')}).join('');
-    var cols=(s.collocations||[]).map(function(x){return item(x,'搭配')}).join('');
-    html+='<div class="sec">'+head+exs+cols+'</div>';
-  });
-  return html;
-}
-// dictionaryapi.dev 实时兜底：开放权威词典，CORS 开放，覆盖任意单词
+// 在线词典：dictionaryapi.dev 全字段展示（音标+发音、释义+例句+近反义词、词性近反义、来源许可）
 function renderFreeDict(list,w){
-  if(!list||!list.length) return '<div class="state err">在线词典暂无该词</div>';
+  if(!list||!list.length) return '<div class="state err">在线词典暂无该词（可检查拼写）<br>本地词库模块仍可正常使用</div>';
   var e=list[0], html='<div class="word">'+esc(w)+'</div>';
-  var ph=(e.phonetic||'');(e.phonetics||[]).forEach(function(x){if(x.text&&!ph)ph=x.text});
-  if(ph)html+='<div class="phon">'+esc(ph)+'</div>';
-  html+='<div class="tags"><span>Free Dictionary API（开放词典）</span></div>';
-  var total=0;(e.meanings||[]).forEach(function(m){total+=m.definitions.length});
-  html+='<div class="sec-t">全部释义（'+total+' 条）</div>';
+  // 音标：每条带发音按钮（优先用 API 自带音频 URL）
+  var phs=[];
+  (e.phonetics||[]).forEach(function(x){ if(x.text) phs.push({t:x.text,a:x.audio||''}); });
+  if(!phs.length&&e.phonetic)phs=[{t:e.phonetic,a:''}];
+  if(phs.length)html+='<div class="phon">'+phs.map(function(p){
+    return esc(p.t)+(p.a?' <button class="say" data-audio="'+esc(p.a)+'">🔊</button>':' <button class="say" data-say="'+esc(w)+'">🔊</button>');
+  }).join('　')+'</div>';
+  html+='<div class="tags"><span>开放词典 API（Wiktionary · CC BY-SA）</span></div>';
+  var total=0;(e.meanings||[]).forEach(function(m){total+=(m.definitions||[]).length});
+  html+='<div class="sec-t">全部释义（'+total+' 条 / '+(e.meanings||[]).length+' 个词性）</div>';
   (e.meanings||[]).forEach(function(m){
-    html+='<div class="sec"><div class="sec-t">'+esc(m.partOfSpeech)+'</div>';
-    m.definitions.forEach(function(d,i){
-      html+=item((i+1)+'. '+d.definition,d.example||'');
-      if(d.synonyms&&d.synonyms.length)html+='<div class="meta">近义：'+esc(d.synonyms.slice(0,6).join(', '))+'</div>';
+    var body='';
+    (m.definitions||[]).forEach(function(d,i){
+      var meta=[];
+      if(d.synonyms&&d.synonyms.length)meta.push('近义：'+d.synonyms.slice(0,8).join(', '));
+      if(d.antonyms&&d.antonyms.length)meta.push('反义：'+d.antonyms.slice(0,8).join(', '));
+      body+=item((i+1)+'. '+d.definition,d.example||'',meta.join(' ｜ '));
     });
-    if(m.synonyms&&m.synonyms.length)html+='<div class="meta">近义词：'+esc(m.synonyms.slice(0,8).join(', '))+'</div>';
-    html+='</div>';
+    if(m.synonyms&&m.synonyms.length)body+='<div class="meta">词性近义词：'+esc(m.synonyms.slice(0,10).join(', '))+'</div>';
+    if(m.antonyms&&m.antonyms.length)body+='<div class="meta">词性反义词：'+esc(m.antonyms.slice(0,10).join(', '))+'</div>';
+    html+='<div class="sec"><div class="sec-t">'+esc(m.partOfSpeech||'')+'</div>'+body+'</div>';
   });
+  // 相关词容器（datamuse 异步填充）
+  html+='<div class="sec" id="relBox"><div class="sec-t">关联词汇</div><div class="state" style="padding:6px 0">联网读取同义/反义/相关词…</div></div>';
+  // 来源与许可
+  var src=(e.sourceUrls||[]).map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">来源</a>'}).join(' ');
+  if(src||e.license)html+='<div class="sec"><div class="meta">数据：'+src+(e.license?' · '+esc(e.license.name||'')+(e.license.url?' · <a href="'+esc(e.license.url)+'" target="_blank" rel="noopener">许可</a>':''):'')+'</div></div>';
   return html;
 }
-function say(en){try{var a=wxAudio();a.src='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(en)+'&type=1';a.play()}catch(e){}}
+// datamuse：同义/反义/相关/搭配词，补充 API 的稀疏字段
+function loadRelated(w){
+  var box=document.getElementById('relBox'); if(!box)return;
+  var rels=[['rel_syn','同义词'],['rel_ant','反义词'],['rel_trg','相关词'],['rel_jja','常见形容词搭配'],['rel_jjb','常见修饰名词']];
+  var done=0,parts=[];
+  rels.forEach(function(r){
+    fetch('https://api.datamuse.com/words?'+r[0]+'='+encodeURIComponent(w)+'&max=12')
+      .then(function(resp){return resp.ok?resp.json():[]})
+      .then(function(arr){ if(arr&&arr.length)parts.push('<div class="meta">'+r[1]+'：'+arr.map(function(x){return esc(x.word)}).join(' · ')+'</div>'); })
+      .catch(function(){})
+      .then(function(){ if(++done===rels.length) box.innerHTML='<div class="sec-t">关联词汇（Datamuse）</div>'+(parts.length?parts.join(''):'<div class="meta">该词暂无关联词数据</div>'); });
+  });
+}
+function say(en,audio){try{var a=wxAudio();a.src=audio||'https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(en)+'&type=1';a.play()}catch(e){}}
 var _a=null;function wxAudio(){if(!_a)_a=new Audio();return _a}
 function query(){
   var w=($('q').value||'').trim();if(!w)return;
   $('msg').style.display='none';$('cols').style.display='grid';
   $('localBox').innerHTML='<div class="state">读取本地词库…</div>';
-  $('oxBox').innerHTML='<div class="state">联网读取牛津词典…</div>';
+  $('oxBox').innerHTML='<div class="state">联网读取在线词典…</div>';
   var local=findLocal(w);
   $('localBox').innerHTML=renderLocal(w,local);
   if(!local&&window.WordSentence){var made=window.WordSentence.makeExamples(w,'');if(made&&made.length)$('localBox').innerHTML+='<div class="sec"><div class="sec-t">自动例句</div>'+made.map(function(x){return item(x.en,x.zh)}).join('')+'</div>'}
   loadShard(w).then(function(ok){if(ok&&window.JC_DICT&&window.JC_DICT[w.toLowerCase()])$('localBox').innerHTML=renderLocal(w,findLocal(w))});
-  // 先试预抓的牛津数据（更详细，有 CEFR/搭配），没有则实时调开放词典 API
-  fetch('oxford/'+encodeURIComponent(w.toLowerCase())+'.json?t='+Date.now())
+  fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
     .then(function(r){return r.ok?r.json():null})
-    .then(function(d){
-      if(d&&d.senses&&d.senses.length){$('oxBox').innerHTML=renderOxford(d,w);return true;}
-      return false;
+    .then(function(list){
+      $('oxBox').innerHTML=renderFreeDict(list,w);
+      if(list&&list.length)loadRelated(w.toLowerCase());
     })
-    .then(function(hit){
-      if(hit)return;
-      return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
-        .then(function(r){return r.ok?r.json():null})
-        .then(function(list){$('oxBox').innerHTML=renderFreeDict(list,w)});
-    })
-    .catch(function(e){
-      // 牛津失败也再试开放词典
-      return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()))
-        .then(function(r){return r.ok?r.json():null})
-        .then(function(list){$('oxBox').innerHTML=renderFreeDict(list,w)})
-        .catch(function(){ $('oxBox').innerHTML='<div class="state err">联网失败，请检查网络<br>本地词库模块仍可使用</div>'; });
-    });
+    .catch(function(){ $('oxBox').innerHTML='<div class="state err">联网失败，请检查网络<br>本地词库模块仍可使用</div>'; });
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(b.getAttribute('data-say'))});
+document.addEventListener('click',function(e){
+  var au=e.target.closest('[data-audio]');if(au){say('',au.getAttribute('data-audio'));return;}
+  var b=e.target.closest('[data-say]');if(b)say(b.getAttribute('data-say'));
+});
 $('go').onclick=query;
 $('q').addEventListener('keydown',function(e){if(e.key==='Enter')query()});
 var q=new URLSearchParams(location.search).get('w');if(q){$('q').value=q;query()}
