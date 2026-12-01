@@ -1944,6 +1944,64 @@
     if(entry.story) html+=dpSection('小故事','<div class="dp-note">'+escapeHtml(entry.story)+'</div>');
     return html;
   }
+  // 在线词典（dictionaryapi.dev + datamuse）：联网全字段，追加在本地模块下方，本地内容始终保留
+  function onlineEntryHtml(list,w){
+    if(!list||!list.length) return '<div class="dp-sec-title" style="margin-top:26px">在线词典 · 开放词典 API</div><div class="dp-note">在线词典暂无该词（可检查拼写）</div>';
+    var e=list[0], html='<div class="dp-sec-title" style="margin-top:26px">在线词典 · 开放词典 API</div>';
+    // 音标 + 发音（优先 API 自带音频）
+    var phs=[];
+    (e.phonetics||[]).forEach(function(x){ if(x.text) phs.push({t:x.text,a:x.audio||''}); });
+    if(!phs.length&&e.phonetic)phs=[{t:e.phonetic,a:''}];
+    html+='<div class="dp-phons">'+phs.map(function(p){
+      return '<span class="dp-phon">'+escapeHtml(p.t)+(p.a?'<button type="button" data-audio="'+escapeHtml(p.a)+'">🔊</button>':'<button type="button" data-say="'+escapeHtml(w)+'">🔊</button>')+'</span>';
+    }).join('')+'</div>';
+    var total=0;(e.meanings||[]).forEach(function(m){total+=(m.definitions||[]).length});
+    (e.meanings||[]).forEach(function(m){
+      var body='';
+      (m.definitions||[]).forEach(function(d,i){
+        var meta=[];
+        if(d.synonyms&&d.synonyms.length)meta.push('近义：'+d.synonyms.slice(0,8).join(', '));
+        if(d.antonyms&&d.antonyms.length)meta.push('反义：'+d.antonyms.slice(0,8).join(', '));
+        body+='<div class="dp-ex"><div class="dp-ex-en">'+(i+1)+'. '+escapeHtml(d.definition)+'</div>'
+          +(d.example?'<div class="dp-ex-zh">例：'+escapeHtml(d.example)+'</div>':'')
+          +(meta.length?'<div class="dp-ex-zh">'+escapeHtml(meta.join(' ｜ '))+'</div>':'')+'</div>';
+      });
+      if(m.synonyms&&m.synonyms.length)body+='<div class="dp-note">词性近义词：'+escapeHtml(m.synonyms.slice(0,10).join(', '))+'</div>';
+      if(m.antonyms&&m.antonyms.length)body+='<div class="dp-note">词性反义词：'+escapeHtml(m.antonyms.slice(0,10).join(', '))+'</div>';
+      html+=dpSection(m.partOfSpeech||'释义（'+total+' 条）',body);
+    });
+    html+='<div class="dp-sec" id="dpRelBox"><div class="dp-sec-title">关联词汇</div><div class="dp-note">联网读取同义/反义/相关词…</div></div>';
+    var src=(e.sourceUrls||[]).map(function(u){ return '<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener">来源</a>'; }).join(' ');
+    if(src||e.license)html+='<div class="dp-note" style="margin-top:14px">数据：'+src+(e.license?' · '+escapeHtml(e.license.name||'')+(e.license.url?' · <a href="'+escapeHtml(e.license.url)+'" target="_blank" rel="noopener">许可</a>':''):'')+'</div>';
+    return html;
+  }
+  function loadOnlineRelated(w){
+    var box=document.getElementById('dpRelBox'); if(!box)return;
+    var rels=[['rel_syn','同义词'],['rel_ant','反义词'],['rel_trg','相关词'],['rel_jja','常见形容词搭配'],['rel_jjb','常见修饰名词']];
+    var done=0,parts=[];
+    rels.forEach(function(r){
+      fetch('https://api.datamuse.com/words?'+r[0]+'='+encodeURIComponent(w)+'&max=12')
+        .then(function(resp){return resp.ok?resp.json():[]})
+        .then(function(arr){ if(arr&&arr.length)parts.push('<div class="dp-note" style="margin-bottom:6px">'+r[1]+'：'+escapeHtml(arr.map(function(x){return x.word;}).join(' · '))+'</div>'); })
+        .catch(function(){})
+        .then(function(){ if(++done===rels.length) box.innerHTML='<div class="dp-sec-title">关联词汇（Datamuse）</div>'+(parts.length?parts.join(''):'<div class="dp-note">该词暂无关联词数据</div>'); });
+    });
+  }
+  function appendOnlineDict(word){
+    var scroll=$('dpScroll');
+    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(String(word).toLowerCase()))
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(list){
+        if(dictWord!==word || !scroll) return; // 已关闭或切词，丢弃
+        if(!scroll.querySelector('#dpOnlineBlock')){
+          var holder=document.createElement('div'); holder.id='dpOnlineBlock';
+          holder.innerHTML=onlineEntryHtml(list,word);
+          scroll.appendChild(holder);
+        }
+        if(list&&list.length) loadOnlineRelated(String(word).toLowerCase());
+      })
+      .catch(function(){ /* 断网静默降级：本地模块仍完整显示 */ });
+  }
   function openDictPanel(word){
     word=String(word||'').trim();
     var panel=$('dictPanel'), scroll=$('dpScroll');
@@ -1975,6 +2033,8 @@
         scroll.innerHTML=dictEntryHtml(fallback);
         dictRendered=true;
       }
+      // 联网追加在线词典全字段（本地模块已在上方完整显示，断网不影响）
+      appendOnlineDict(word);
     });
   }
   function closeDictPanel(){
@@ -1994,6 +2054,7 @@
       else toast('未识别到单词，请返回详情页再试');
     };
     if(scroll) scroll.addEventListener('click',function(e){
+      var a=e.target.closest('[data-audio]'); if(a){ try{ var au=new Audio(); au.src=a.getAttribute('data-audio'); au.play(); }catch(err){} return; }
       var s=e.target.closest('[data-say]'); if(s){ speak(s.getAttribute('data-say')); return; }
       var r=e.target.closest('[data-retry]'); if(r){ openDictPanel(r.getAttribute('data-retry')); }
     });
