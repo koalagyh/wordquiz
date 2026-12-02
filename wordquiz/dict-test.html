@@ -138,9 +138,6 @@ function renderFreeDict(list,w){
   });
   // 相关词容器（datamuse 异步填充）
   html+='<div class="sec" id="relBox"><div class="sec-t">关联词汇</div><div class="state" style="padding:6px 0">联网读取同义/反义/相关词…</div></div>';
-  // 来源与许可
-  var src=(e.sourceUrls||[]).map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">来源</a>'}).join(' ');
-  if(src||e.license)html+='<div class="sec"><div class="meta">数据：'+src+(e.license?' · '+esc(e.license.name||'')+(e.license.url?' · <a href="'+esc(e.license.url)+'" target="_blank" rel="noopener">许可</a>':''):'')+'</div></div>';
   return html;
 }
 // datamuse：同义/反义/相关/搭配词，补充 API 的稀疏字段
@@ -178,7 +175,7 @@ function query(){
   s.onload=function(){
     var o=window.EC_DETAIL&&window.EC_DETAIL[key];
     if(!o){document.getElementById('ecBox').innerHTML='<div class="state">该词暂无中文详解</div>';return;}
-    var h='';
+    var h='<div class="word" style="font-size:24px">'+esc(key)+'</div>';
     if(o.p)h+='<div class="phon">/'+esc(o.p)+' <button class="say" data-say="'+esc(key)+'">🔊</button></div>';
     if(o.t)h+='<div class="sec"><div class="sec-t">中文释义</div>'+String(o.t).split('\n').filter(function(x){return x.trim()}).map(function(x){return item(x.trim())}).join('')+'</div>';
     if(o.d)h+='<div class="sec"><div class="sec-t">英英释义</div>'+String(o.d).split('\n').filter(function(x){return x.trim()}).map(function(x){return item(x.trim())}).join('')+'</div>';
