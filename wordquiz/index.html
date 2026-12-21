@@ -4230,6 +4230,11 @@
 
   // 启动时恢复会话
   async function bootstrap(){
+    // 关键：先把本机导入的 Excel 词本恢复到内存，再渲染首页。
+    // 之前 applyBookExtras() 只在云端同步分支调用，游客态启动从未恢复，
+    // 导致退出 App 重开后导入的词本"消失"、只剩内置默认词库（数据其实还在 localStorage）。
+    // 若随后云端拉取到快照，applySnapshot 会以云端为准重建，这里的结果会被正确覆盖。
+    try{ applyBookExtras(); }catch(e){}
     showApp(); // 先以游客态渲染首页，不等待任何网络/会话恢复
     try{ checkDictVersion(); }catch(e){} // 静默检查词典数据是否有新版（不影响首屏）
     bindAutoSync();
