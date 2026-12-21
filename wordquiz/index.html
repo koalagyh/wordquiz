@@ -3514,7 +3514,37 @@
       cfg.book=parseInt(s.cfg.book,10)||0;
     }
     cfg.scopeVals=[]; cfg.linkMods=[];
-    if(s.extras) saveBookExtrasLocal(s.extras);
+    // 关键修复：云端快照覆盖本机 extras 前，先按词本合并本机内容（只增不减）。
+    // 场景：用户导入词本后同步失败（云端不可用），本机 extras 有新词本而云端是旧快照；
+    // 重开时 applySnapshot 用云端旧 extras 直接覆盖，导致刚导入的词本"消失"。
+    // 删除场景由 syncExtras() 同步清理本机 extras，不会出现"已删词本被加回"。
+    var mergedExtras=s.extras||{};
+    try{
+      var localEx=loadBookExtras();
+      Object.keys(localEx).forEach(function(k){
+        var l=(localEx[k]||[]).length, r=(mergedExtras[k]||[]).length;
+        if(l>r) mergedExtras[k]=localEx[k];
+      });
+    }catch(e){}
+    saveBookExtrasLocal(mergedExtras);
+    // 合并后若本机词本仍不在词库里（云端快照缺它），补进 W 与结构，避免界面缺失。
+    try{
+      Object.keys(mergedExtras).forEach(function(name){
+        var hasBook=BOOKS.some(function(b){return b.name===name;});
+        if(!hasBook){
+          var st=structureFromItems(mergedExtras[name]||[]);
+          var defMi=ensureBook(name, st.length?st:null);
+          ensureSubStructure(mergedExtras[name]||[],name);
+          var exist=existingWordsOfBook(name);
+          (mergedExtras[name]||[]).forEach(function(it){
+            if(!it||!it[0])return;
+            var k=String(it[0]).toLowerCase();
+            if(exist[k])return; exist[k]=1;
+            addBookWord(it,itemModIndex(it,defMi,name));
+          });
+        }
+      });
+    }catch(e){}
     saveProgressLocal(); saveWrongBookLocal(); persistCfgLocal();
     // 旧格式快照（无 WRef，含整包词库）加载后主动回写成瘦快照，彻底缩小云端数据、避免再次保存失败
     var legacySnapshot = !(s.v>=5 && Array.isArray(s.WRef));
