@@ -3492,15 +3492,29 @@
     if(!srcW && Array.isArray(s.W)) srcW=s.W;
     if(!srcW) return false;
     s.W=srcW; // 供下方 repair 函数统一使用
-    var repairedExamples=repairSnapshotExamples(s.W, s.MODS, s.CATS);
+    // 关键修复：云端旧快照可能带着旧版词库结构（CATS/MODS 比本地 words.js 短很多）。
+    // WRef 是按本地 words.js 下标生成的，词的 w[3]（mod 下标）也是本地结构的值；
+    // 若用云端旧 MODS 覆盖，词的模块归类就会错乱 → 多个词库显示 0 词、导入词本对不上。
+    // 判定：云端结构明显小于本地（<80%）即视为旧结构，改用本地 DATA 结构重建。
+    var useLocalStruct=false;
+    try{
+      if(typeof DATA!=='undefined' && Array.isArray(DATA.cats) && Array.isArray(DATA.mods)){
+        if(s.MODS.length < DATA.mods.length*0.8 || s.CATS.length < DATA.cats.length*0.8) useLocalStruct=true;
+      }
+    }catch(e){}
+    var structCATS = useLocalStruct ? DATA.cats : s.CATS;
+    var structMODS = useLocalStruct ? DATA.mods : s.MODS;
+    var structBOOKS = useLocalStruct ? DATA.books : (s.BOOKS||[]);
+    var repairedExamples=repairSnapshotExamples(s.W, structMODS, structCATS);
     var repairedDefs=repairSnapshotDefinitions(s.W);
-    var repairedCats=repairSnapshotCats(s);
+    // useLocalStruct 时结构已是本地标准，无需 repairSnapshotCats（它只修云端旧类名）
+    var repairedCats = useLocalStruct ? false : repairSnapshotCats(s);
     W.length=0; Array.prototype.push.apply(W, s.W);
-    CATS.length=0; Array.prototype.push.apply(CATS, s.CATS);
-    MODS.length=0; Array.prototype.push.apply(MODS, s.MODS);
-    BOOKS.length=0; Array.prototype.push.apply(BOOKS, s.BOOKS||[]);
-    NO_MODULE_CATS = s.NMC || {};
-    CAT_BOOK = s.CAT_BOOK || {};
+    CATS.length=0; Array.prototype.push.apply(CATS, structCATS.map(function(c){return String(c);}));
+    MODS.length=0; Array.prototype.push.apply(MODS, structMODS.map(function(m){return [m[0],m[1]];}));
+    BOOKS.length=0; Array.prototype.push.apply(BOOKS, (structBOOKS||[]).map(function(b){return {name:b.name,cats:(b.cats||[]).slice()};}));
+    NO_MODULE_CATS = useLocalStruct ? (DATA.nmc||{}) : (s.NMC || {});
+    CAT_BOOK = useLocalStruct ? (DATA.catBook||{}) : (s.CAT_BOOK || {});
     YELLOW_CAT = (s.YELLOW_CAT===undefined) ? findCatByName('易错词汇') : s.YELLOW_CAT;
     progress = s.progress || {};
     wrongbook = s.wrongbook || {};
